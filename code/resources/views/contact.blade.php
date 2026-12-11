@@ -7,8 +7,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/contact" />
-<meta property="og:url" content="https://bombaysalonspa.com/contact" />
+<link rel='canonical' href="http://bombaysalonspa.test/contact" />
+<meta property="og:url" content="http://bombaysalonspa.test/contact" />
 <meta name="title" content="Contact Us - Bombay Salon & Spa">
 <meta property="og:title" content="Contact Us - Bombay Salon & Spa" />
 <meta name="description" content="Our salon is located in Memphis, Southaven, and Cordova. Find location specific contact details here.">

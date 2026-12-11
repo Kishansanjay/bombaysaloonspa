@@ -7,15 +7,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/services/skin-care" />
-<meta property="og:url" content="https://bombaysalonspa.com/services/skin-care" />
+<link rel='canonical' href="http://bombaysalonspa.test/services/skin-care" />
+<meta property="og:url" content="http://bombaysalonspa.test/services/skin-care" />
 <meta name="title" content="Facial Services in Memphis, Southaven, Cordova">
 <meta property="og:title" content="Facial Services in Memphis, Southaven, Cordova" />
 <meta name="description" content="Looking for facial services in Memphis, Southaven, or Cordova? We offer Microneedling, Dermaplane, Microdermabrasion, and other facials for your skin concerns.">
 <meta property="og:description" content="Looking for facial services in Memphis, Southaven, or Cordova? We offer Microneedling, Dermaplane, Microdermabrasion, and other facials for your skin concerns." />
 <meta name="keywords" content="facial service in memphis, facial service in cordova, facial service in southaven, microneedling, dermaplane, microdermabrasion">
-<meta property="og:image" content="https://bombaysalonspa.com/web_site/images/home/skin_thumb.jpg" />
-<meta property="og:image:secure_url" content="https://bombaysalonspa.com/web_site/images/home/skin_thumb.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/skin_thumb.jpg" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/skin_thumb.jpg" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -28,7 +28,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "https://bombaysalonspa.com/web_site/images/home/skin_thumb.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/home/skin_thumb.jpg",
   "address": [
     {
       "@type": "PostalAddress",
@@ -76,7 +76,7 @@
       }
   ],
   "serviceType": "Facial",
-  "url": "https://bombaysalonspa.com/services/skin-care",
+  "url": "http://bombaysalonspa.test/services/skin-care",
   "priceRange": "$25 - $160+"
 }
 </script>
@@ -123,14 +123,14 @@
             <div class="item-content">
                <h2 class="main-h-s"><b>FACIAL SERVICE- A SKINCARE REGIME TO STRENGTHEN YOUR SKIN HEALTH</b></h2>
                <p class="text-justify services">Ever wonder how women in ancient times maintained a healthy skincare regime without knowing tons of products as we do? well, different cultures practiced different regimes, although the common ground was they used products that were easily available. For instance, greeks made their own face pack using some berries and milk. Indians used to apply facemask  ‘ubtan’ made from turmeric, gram flour, sandalwood powder, rosewater, and milk. Facemask like <a href="{{URL::route('heena-and-piercing.view')}}" class="services-i">henna tattoos</a> also belonged to cultural practices in India. These age-old beauty secrets rejuvenate skin and give a long-lasting glow.
-                Keep reading to learn more about our <a href="https://bombaysalonspa.com/blog/how-to-feel-your-absolute-best-before-the-thanksgiving-feast-as-a-hostess" class="services-i">Facial service in Memphis</a> and embrace that beautiful skin today ! you may also combine <a href="https://bombaysalonspa.com/services/waxing" class="services-i">Brazilian waxing</a>  Service and facial service together and relax even more</p>
+                Keep reading to learn more about our <a href="http://bombaysalonspa.test/blog/how-to-feel-your-absolute-best-before-the-thanksgiving-feast-as-a-hostess" class="services-i">Facial service in Memphis</a> and embrace that beautiful skin today ! you may also combine <a href="http://bombaysalonspa.test/services/waxing" class="services-i">Brazilian waxing</a>  Service and facial service together and relax even more</p>
 
             </div>
          </div>
       </div>
       <div class="col-lg-12 css-style">
          <h3>FACIAL SERVICE: LET THE SKIN REVIVE AND REJUVENATE WITH BOMBAY SALON.</h3>
-         <p class="text-justify services">In Bombay Salon & Spa, we bring customized solutions to your dry, oily, or combination skin. our estheticians, after briefly analysing your skin type suggest you a suitable facial for your skin type after taking <a href="https://bombaysalonspa.com/services/threading" class="services-i">face threading</a>; like deep cleansing,hydrafacial, express facial, body bleach, face bleach, chemical peel, diamond facial, facial for sensitive skin, medicated acne treatment, age smart power treatment, skin brightening treatment,de-tan facial and many more. Our surroundings give a vibe to repair and rejuvenate your skin cells and bring back a skin that breathes. Schedule an appointment today to have the <a href="https://www.bombaysalonspa.com/services" class="services-i">Best Facial Services in Memphis.</a></p>
+         <p class="text-justify services">In Bombay Salon & Spa, we bring customized solutions to your dry, oily, or combination skin. our estheticians, after briefly analysing your skin type suggest you a suitable facial for your skin type after taking <a href="http://bombaysalonspa.test/services/threading" class="services-i">face threading</a>; like deep cleansing,hydrafacial, express facial, body bleach, face bleach, chemical peel, diamond facial, facial for sensitive skin, medicated acne treatment, age smart power treatment, skin brightening treatment,de-tan facial and many more. Our surroundings give a vibe to repair and rejuvenate your skin cells and bring back a skin that breathes. Schedule an appointment today to have the <a href="https://www.bombaysalonspa.com/services" class="services-i">Best Facial Services in Memphis.</a></p>
 
          <h3>OUR FACIAL ROUTINE GENERALLY HAS 5 STEPS</h3>
          <ul class="list1" >
@@ -145,7 +145,7 @@
             <div class="col-md-7">
                <h3>HOW OFTEN YOU SHOULD DO A FACIAL?</h3>
                <p class="text-justify services"> The answer lies in multiple factors such as your skin type, age, and how your skin reacts to facials and other skin treatments. But if we ask skincare experts at Bombay Salon & Spa Memphis, you should go for a professional facial once a month since it is the period your skin takes to renew its cell growth and exfoliation. You may select from various options available such as chemical peel, diamond facial, Hydrafacial, facial for dry and combination skin. <br>
-               With oily skin, you need to get facials more frequently. Since your skin is more prone to breakout and acne. It also helps in keeping blackheads and whiteheads at bay. so, scheduling a <a class="services-i" href="https://bombaysalonspa.com/blog/benefits-of-getting-a-facial-in-memphis-once-a-month">facial appointment once a month</a> can help you overcome all your skin problems. And after being consistent for some time you may reduce the frequency.</p>
+               With oily skin, you need to get facials more frequently. Since your skin is more prone to breakout and acne. It also helps in keeping blackheads and whiteheads at bay. so, scheduling a <a class="services-i" href="http://bombaysalonspa.test/blog/benefits-of-getting-a-facial-in-memphis-once-a-month">facial appointment once a month</a> can help you overcome all your skin problems. And after being consistent for some time you may reduce the frequency.</p>
             </div>
             <div class="col-md-5">
                <img src="{{asset('web_site/images/services/skin-1.jpg')}}">

@@ -239,7 +239,7 @@
 
         <center class="wrapper">
             <div class="">
-                <img src="https://bombaysalonspa.com/images/logo.png" alt="" />
+                <img src="http://bombaysalonspa.test/images/logo.png" alt="" />
             </div>
             <table class="top-panel center" width="602" border="0" cellspacing="0" cellpadding="0">
                 <tbody>

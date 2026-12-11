@@ -7,15 +7,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/" />
-<meta property="og:url" content="https://bombaysalonspa.com/" />
+<link rel='canonical' href="http://bombaysalonspa.test/" />
+<meta property="og:url" content="http://bombaysalonspa.test/" />
 <meta name="title" content="Best Beauty Salon in Memphis, Southaven, Cordova">
 <meta property="og:title" content="Best Beauty Salon in Memphis, Southaven, Cordova" />
 <meta name="description" content="You found the best beauty salon in Memphis, Cordova, and Southaven. We offer threading, waxing, facial, lash services and more. Check out our services.">
 <meta property="og:description" content="You found the best beauty salon in Memphis, Cordova, and Southaven. We offer threading, waxing, facial, lash services and more. Check out our services." />
 <meta name="keywords" content="best beauty salon, best salon, beauty salon, best beauty salon in memphis, best beauty salon in cordova, best beauty salon in southaven">
-<meta property="og:image" content="https://bombaysalonspa.com/web_site/images/bombaysalon.webp" />
-<meta property="og:image:secure_url" content="https://bombaysalonspa.com/web_site/images/bombaysalon.webp" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/bombaysalon.webp" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/bombaysalon.webp" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -48,10 +48,10 @@
   "@context": "https://schema.org/",
   "@type": "WebSite",
   "name": "bombaysalonspa",
-  "url": "https://bombaysalonspa.com/",
+  "url": "http://bombaysalonspa.test/",
   "potentialAction": {
     "@type": "SearchAction",
-    "target": "https://bombaysalonspa.com/{search_term_string}https://bombaysalonspa.com/",
+    "target": "http://bombaysalonspa.test/{search_term_string}http://bombaysalonspa.test/",
     "query-input": "required name=search_term_string"
   }
 }
@@ -62,11 +62,11 @@
   "@type": "Article",
   "mainEntityOfPage": {
     "@type": "WebPage",
-    "@id": "https://bombaysalonspa.com/"
+    "@id": "http://bombaysalonspa.test/"
   },
   "headline": "Beauty Salon and Spa In Memphis",
   "description": "Visit salon for elaborate self care.visit bombay salon and spa for eyebrow threading,tinting,brazilian waxing,keratin treatment.visit best salon of memphis today!",
-  "image": "https://bombaysalonspa.com/web_site/images/banner/facial.webp",  
+  "image": "http://bombaysalonspa.test/web_site/images/banner/facial.webp",  
   "author": {
     "@type": "Person",
     "name": "bombaysalonspa"
@@ -509,7 +509,7 @@
                   We are following all the primary rules for our salons. The Salon volume is kept at a minimum of 50% with the stylist working at every assigned place within the distance of 6ft apart. While the client enters the salon, they are allowed to wait in the line followed by checking of their temperature. The stylist at our salons wears plastic shields and masks and the clients are requested to wear the masks. 
                </p>
                <div class="divider-20 d-none d-xl-block"></div>
-               <a class="btn btn-outline-maincolor nav-btn" href="https://bombaysalonspa.com/blog/safety-guidelines-during-covid19-at-bombay-salon-spa">read more</a>
+               <a class="btn btn-outline-maincolor nav-btn" href="http://bombaysalonspa.test/blog/safety-guidelines-during-covid19-at-bombay-salon-spa">read more</a>
             </div>
          </div>
       </div>

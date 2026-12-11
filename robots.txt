@@ -1,3 +1,3 @@
 User-agent: *
 Disallow:
-sitemap: https://bombaysalonspa.com/sitemap.xml
+sitemap: http://bombaysalonspa.test/sitemap.xml

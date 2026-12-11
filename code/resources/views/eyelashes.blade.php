@@ -8,15 +8,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/services/lashes-brows" />
-<meta property="og:url" content="https://bombaysalonspa.com/services/lashes-brows" />
+<link rel='canonical' href="http://bombaysalonspa.test/services/lashes-brows" />
+<meta property="og:url" content="http://bombaysalonspa.test/services/lashes-brows" />
 <meta name="title" content="Lash & Brow Services in Memphis, Southaven, Cordova">
 <meta property="og:title" content="Lash & Brow Services in Memphis, Southaven, Cordova" />
 <meta name="description" content="Our lash & brow services include lash lift, lash tint, lash extension, brow lamination and microblading. Visit our salons in Memphis, Southaven and Cordova.">
 <meta property="og:description" content="Our lash & brow services include lash lift, lash tint, lash extension, brow lamination and microblading. Visit our salons in Memphis, Southaven and Cordova.." />
 <meta name="keywords" content="lash lift, lash tint, lash extension, brow lamination, microblading, microshading">
-<meta property="og:image" content="https://bombaysalonspa.com/web_site/images/services/eyelash-2.jpg" />
-<meta property="og:image:secure_url" content="https://bombaysalonspa.com/web_site/images/services/eyelash-2.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/services/eyelash-2.jpg" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/services/eyelash-2.jpg" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -29,7 +29,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "https://bombaysalonspa.com/web_site/images/services/eyelash-2.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/services/eyelash-2.jpg",
   "address": [
     {
       "@type": "PostalAddress",
@@ -77,7 +77,7 @@
       }
   ],
   "serviceType": "Lashes & Brows",
-  "url": "https://bombaysalonspa.com/services/lashes-brows",
+  "url": "http://bombaysalonspa.test/services/lashes-brows",
   "priceRange": "$15 - $400+"
 }
 </script>
@@ -130,7 +130,7 @@
       </div>
       <div class="col-lg-12 css-style">
           <h3 class="par-serv-h mt-5 ls-5"><b>EYELASH EXTENSION AT BOMBAY SALON & SPA</b></h3>
-               <p class="text-justify services">False eyelashes are becoming more popular day by day. They can give you an awesome glamorous look without too much effort. Combining it with defined eyebrows;<a href="https://bombaysalonspa.com/services/threading" class="services-i"> threaded or waxed</a> <b>Individual eyelashes</b> are guaranteed to last up to two weeks per application depending on how well you take care of them. Otherwise, they can shed off at any given time. You may not need to apply mascara as it may weigh down the lashes and impede eyelash adhesion. If you take proper care of them, they can last even longer. Pairing it with <a href="https://bombaysalonspa.com/services/skin-care" class="services-i">proper skincare</a> it gives amazing results.<br>
+               <p class="text-justify services">False eyelashes are becoming more popular day by day. They can give you an awesome glamorous look without too much effort. Combining it with defined eyebrows;<a href="http://bombaysalonspa.test/services/threading" class="services-i"> threaded or waxed</a> <b>Individual eyelashes</b> are guaranteed to last up to two weeks per application depending on how well you take care of them. Otherwise, they can shed off at any given time. You may not need to apply mascara as it may weigh down the lashes and impede eyelash adhesion. If you take proper care of them, they can last even longer. Pairing it with <a href="http://bombaysalonspa.test/services/skin-care" class="services-i">proper skincare</a> it gives amazing results.<br>
                <b>Strip eyelashes</b> use latex-based adhesive which allows the strip lashes to stay on for several hours up to a full day keep your worries at home once you receive the amazing <b><a href="https://www.bombaysalonspa.com/services" class="services-i">Eyelash Extension session Memphis</a></b> at Bombay Salon & Spa.</p>
          
 
@@ -163,7 +163,7 @@
             </div>
             <div class="col-md-8">
                <h3><a href="https://www.bombaysalonspa.com/contact">BEST EYELASH EXTENSION NEAR ME </a></h3>
-               <p class="text-justify services"> If your lash needs some pampering and your look needs some empowerment, schedule an appointment with the <b>best eyelash extension salon</b> today! Also, try our <a href="https://bombaysalonspa.com/services/threading" class="services-i">eyebrow tinting services</a>. Be it is your first time or you are our frequent guest. After a brief consultation, our expert will help you pick a looks fabulous on you. Ready to look gorgeous? </p>
+               <p class="text-justify services"> If your lash needs some pampering and your look needs some empowerment, schedule an appointment with the <b>best eyelash extension salon</b> today! Also, try our <a href="http://bombaysalonspa.test/services/threading" class="services-i">eyebrow tinting services</a>. Be it is your first time or you are our frequent guest. After a brief consultation, our expert will help you pick a looks fabulous on you. Ready to look gorgeous? </p>
                 <a href="{{url('/')}}#appointment" class="btn btn-outline-maincolor mt-5t css-btn"> Book Now</a>
             </div>
          </div>

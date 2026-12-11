@@ -7,8 +7,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/blog" />
-<meta property="og:url" content="https://bombaysalonspa.com/blog" />
+<link rel='canonical' href="http://bombaysalonspa.test/blog" />
+<meta property="og:url" content="http://bombaysalonspa.test/blog" />
 <meta name="title" content="Blog - Bombay Salon & Spa">
 <meta property="og:title" content="Blog - Bombay Salon & Spa" />
 

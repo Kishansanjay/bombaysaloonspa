@@ -12,14 +12,14 @@ RewriteBase /
 RewriteCond %{HTTP:Authorization} .
 RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
 
-RewriteCond %{HTTPS} off [OR]
-RewriteCond %{HTTP_HOST} ^www\.bombaysalonspa\.com [NC]
-RewriteRule (.*) https://bombaysalonspa.com/$1 [L,R=301]
+# RewriteCond %{HTTPS} off [OR]
+# RewriteCond %{HTTP_HOST} ^www\.bombaysalonspa\.com [NC]
+# RewriteRule (.*) http://bombaysalonspa.test/$1 [L,R=301]
 
 RewriteEngine On
 RewriteBase /
-RewriteCond %{THE_REQUEST} index\.php
-RewriteRule ^index\.php$ https://bombaysalonspa.com/ [R=301,L]
+# RewriteCond %{THE_REQUEST} index\.php
+# RewriteRule ^index\.php$ http://bombaysalonspa.test/ [R=301,L]
 
 RewriteCond %{THE_REQUEST} ^GET.*index\.php [NC]
 RewriteRule (.*?)index\.php /$1 [R=301,NE,L,QSD]
@@ -133,67 +133,67 @@ RewriteRule ^(.*)$ https://www.bombaysalonspa.com/$1 [R,L]
 </IfModule>
 # END cPanel-generated php ini directives, do not edit
 
-Redirect 301 /blog/detail/133/4-MAJOR-BENEFITS-OF-GETTING-EYELASH-EXTENSIONS https://bombaysalonspa.com/blog/4-MAJOR-BENEFITS-OF-GETTING-EYELASH-EXTENSIONS
-Redirect 301 /blog/detail/151/DIY-FACE-MASK-YOU-CAN-TRY-AT-HOME-TO-GET-GLOWING-SKIN https://bombaysalonspa.com/blog/DIY-FACE-MASK-YOU-CAN-TRY-AT-HOME-TO-GET-GLOWING-SKIN
-Redirect 301 /blog/detail/125/Sparkly-And-Amazing-Makeup-Ideas-For-New-Year-Evening https://bombaysalonspa.com/blog/Sparkly-And-Amazing-Makeup-Ideas-For-New-Year-Evening
-Redirect 301 /blog/detail/129/Try-This-Easy-And-Romantic-Valentines-Makeup-Idea-For-2020-Date https://bombaysalonspa.com/blog/Try-This-Easy-And-Romantic-Valentines-Makeup-Idea-For-2020-Date
-Redirect 301 /blog/detail/20/how-to-get-last-long-henna-tattoo https://bombaysalonspa.com/blog/how-to-get-last-long-henna-tattoo
-Redirect 301 /blog/detail/84/Your-First-Brazilian-Wax https://bombaysalonspa.com/blog/Your-First-Brazilian-Wax
-Redirect 301 /blog/detail/144/Dehydrated-Skin-&-Its-Common-Types https://bombaysalonspa.com/blog/Dehydrated-Skin-&-Its-Common-Types
-Redirect 301 /blog/detail/108/Mircoblading-Treatment-For-Eyebrows-And-Its-Benefits https://bombaysalonspa.com/blog/Mircoblading-Treatment-For-Eyebrows-And-Its-Benefits
-Redirect 301 /blog/detail/28/henna-tattoo-designs-that-you-can-try-in-2018 https://bombaysalonspa.com/blog/henna-tattoo-designs-that-you-can-try-in-2018
-Redirect 301 /blog/detail/112/Know-10-Best-Benefits-Of-Diamond-Facial-Treatment https://bombaysalonspa.com/blog/Know-10-Best-Benefits-Of-Diamond-Facial-Treatment
-Redirect 301 /blog/detail/109/How-to-Get-Rid-of-Bags-Under-Eyes-Fast https://bombaysalonspa.com/blog/How-to-Get-Rid-of-Bags-Under-Eyes-Fast
-Redirect 301 /blog/detail/146/Top-piercing-trends-2020 https://bombaysalonspa.com/blog/Top-piercing-trends-2020
-Redirect 301 /blog/detail/101/Do-you-know-what-is-Keratin-treatment-for-hairs,-know-its-benefits https://bombaysalonspa.com/blog/Do-you-know-what-is-Keratin-treatment-for-hairs-know-its-benefits
-Redirect 301 /blog/detail/111/7-Benefits-of-Anti-Tan-Facial-Treatment-That-You-Should-Know https://bombaysalonspa.com/blog/7-Benefits-of-Anti-Tan-Facial-Treatment-That-You-Should-Know
-Redirect 301 /blog/detail/157/Hairstyles-to-try-in-Spring-this-2021 https://bombaysalonspa.com/blog/Hairstyles-to-try-in-Spring-this-2021
-Redirect 301 /blog/detail/132/5-Most-Common-Skin-Problems-During-Spring-Season-And-How-To-Prevent-It https://bombaysalonspa.com/blog/5-Most-Common-Skin-Problems-During-Spring-Season-And-How-To-Prevent-It
-Redirect 301 /blog/detail/31/underarm-waxing-tips-for-smooth-underarms https://bombaysalonspa.com/blog/underarm-waxing-tips-for-smooth-underarms
-Redirect 301 /blog/detail/32/Henna-Tattoo:-Temporary-And-Permanent https://bombaysalonspa.com/blog/Henna-Tattoo:-Temporary-And-Permanent
-Redirect 301 /blog/detail/54/Hair-Steam-For-Healthy-And-Strong-Hair https://bombaysalonspa.com/blog/Hair-Steam-For-Healthy-And-Strong-Hair
-Redirect 301 /blog/detail/98/Jagua-For-Henna-Tattoos https://bombaysalonspa.com/blog/Jagua-For-Henna-Tattoos
-Redirect 301 /blog/detail/53/-Nose-Piercing https://bombaysalonspa.com/blog/Nose-Piercing
-Redirect 301 /blog/detail/19/benefits-of-eyebrow-tinting-at-tennessee https://bombaysalonspa.com/blog/benefits-of-eyebrow-tinting-at-tennessee
-Redirect 301 /blog/detail/82/Trending-Haircuts-That-You-Want-to-Try-in-2019 https://bombaysalonspa.com/blog/Trending-Haircuts-That-You-Want-to-Try-in-2019
-Redirect 301 /blog/detail/89/How-to-Slow-Hair-Growth-Naturally https://bombaysalonspa.com/blog/How-to-Slow-Hair-Growth-Naturally
-Redirect 301 /blog/detail/8/facial-services-and-salon-at-tennessee https://bombaysalonspa.com/blog/facial-services-and-salon-at-tennessee
-Redirect 301 /blog/detail/152/PROTECT-YOUR-HAIRS-AND-SKIN-DURING-WINTER.-HERE’S-HOW https://bombaysalonspa.com/blog/PROTECT-YOUR-HAIRS-AND-SKIN-DURING-WINTER-HERE’S-HOW
-Redirect 301 /blog/detail/136/Make-Your-Skin-Ready-For-Summer https://bombaysalonspa.com/blog/Make-Your-Skin-Ready-For-Summer
-Redirect 301 /blog/detail/106/8-Major-Mistakes-You-Are-Making-With-Your-Eyebrows. https://bombaysalonspa.com/blog/8-Major-Mistakes-You-Are-Making-With-Your-Eyebrows
-Redirect 301 /blog/detail/24/how-to-prepare-for-eyebrow-threading-appointment https://bombaysalonspa.com/blog/how-to-prepare-for-eyebrow-threading-appointment
-Redirect 301 /blog/detail/72/ADVANTAGES-OF-EYELASH-AND-EYEBROW-TINTING https://bombaysalonspa.com/blog/ADVANTAGES-OF-EYELASH-AND-EYEBROW-TINTING
-Redirect 301 /blog/detail/93/-MYTHS-ABOUT-SWIMMING-WITH-LASH-EXTENSIONS https://bombaysalonspa.com/blog/MYTHS-ABOUT-SWIMMING-WITH-LASH-EXTENSIONS
-Redirect 301 /blog/detail/122/This-Christmas,-Get-Eyebrow-Tinting-For-Perfect-New-Year-Celebration-Only-At-Bombay-Salon-Spa https://bombaysalonspa.com/blog/This-Christmas,-Get-Eyebrow-Tinting-For-Perfect-New-Year-Celebration-Only-At-Bombay-Salon-Spa
-Redirect 301 /blog/detail/75/-REMOVE-MAKEUP-WITHOUT-MAKEUP-WIPES https://bombaysalonspa.com/blog/REMOVE-MAKEUP-WITHOUT-MAKEUP-WIPES
-Redirect 301 /blog/detail/159/Skincare-Trends-you-need-to-notice-in-2021 https://bombaysalonspa.com/blog/Skincare-Trends-you-need-to-notice-in-2021
-Redirect 301 /blog/detail/73/Makeup-Tricks-To-Make-Small-Eyes-Look-Bigger https://bombaysalonspa.com/blog/Makeup-Tricks-To-Make-Small-Eyes-Look-Bigger
-Redirect 301 /blog/detail/127/Amazing-Tips-To-Get-Ready-For-Wedding-Season https://bombaysalonspa.com/blog/Amazing-Tips-To-Get-Ready-For-Wedding-Season
-Redirect 301 /blog/detail/80/Forever-Young-with-Gold-Facial https://bombaysalonspa.com/blog/Forever-Young-with-Gold-Facial
-Redirect 301 /blog/detail/131/Microzone-Treatment-And-What-To-Expect-From-It https://bombaysalonspa.com/blogMicrozone-Treatment-And-What-To-Expect-From-It/
-Redirect 301 /blog/detail/114/How-To-Prepare-Your-Skin-For-Autumn https://bombaysalonspa.com/blog/How-To-Prepare-Your-Skin-For-Autumn
-Redirect 301 /blog/detail/85/Experience-The-Brazil-Waxing-Difference https://bombaysalonspa.com/blog/Experience-The-Brazil-Waxing-Difference
-Redirect 301 /blog/detail/156/Try-this-DIY-Scrub-to-Get-Soft-Lips-Ever https://bombaysalonspa.com/blog/Try-this-DIY-Scrub-to-Get-Soft-Lips-Ever
-Redirect 301 /blog/detail/55/10-Tips-To-Get-The-Perfect-Eyebrows https://bombaysalonspa.com/blog/10-Tips-To-Get-The-Perfect-Eyebrows
-Redirect 301 /blog/detail/120/8-WINTER-MAKEUP-LOOKS-TO-TRY-THIS-WINTER https://bombaysalonspa.com/blog/8-WINTER-MAKEUP-LOOKS-TO-TRY-THIS-WINTER
-Redirect 301 /blog/detail/91/Women-Hair-Style:-2019-Summer-Hair-Trends https://bombaysalonspa.com/blog/Women-Hair-Style:-2019-Summer-Hair-Trends
-Redirect 301 /blog/detail/81/THE-BEST-WATERPROOF-MASCARAS-THAT-WILL-STAY-ON-RAIN-OR-SHINE https://bombaysalonspa.com/blog/THE-BEST-WATERPROOF-MASCARAS-THAT-WILL-STAY-ON-RAIN-OR-SHINE
-Redirect 301 /blog/detail/61/7-Tips-To-Get-Beautiful-Natural-Eyebrows https://bombaysalonspa.com/blog/7-Tips-To-Get-Beautiful-Natural-Eyebrows
-Redirect 301 /blog/detail/83/8-Skin-Care-Trends-That-Will-Be-HUGE-in-2019 https://bombaysalonspa.com/blog/8-Skin-Care-Trends-That-Will-Be-HUGE-in-2019
-Redirect 301 /blog/detail/161/How-to-Purify-Your-Acne-and-Get-Clear-Skin https://bombaysalonspa.com/blog/How-to-Purify-Your-Acne-and-Get-Clear-Skin
-Redirect 301 /blog/detail/99/THE-HEALING-BENEFITS-OF-FOOT-SOAKS https://bombaysalonspa.com/blog/THE-HEALING-BENEFITS-OF-FOOT-SOAKS
-Redirect 301 /blog/detail/162/5-Natural-Remedies-to-get-rid-of-Sun-Tan-in-Summer https://bombaysalonspa.com/blog/5-Natural-Remedies-to-get-rid-of-Sun-Tan-in-Summer
-Redirect 301 /blog/detail/69/7-BEST-LIP-CARE-SECRETS-REVEALED https://bombaysalonspa.com/blog/7-BEST-LIP-CARE-SECRETS-REVEALED
-Redirect 301 /blog/detail/128/Tired-Of-Frizzy-Hairs-In-Winter,-Try-This-Tips https://bombaysalonspa.com/blog/Tired-Of-Frizzy-Hairs-In-Winter,-Try-This-Tips
-Redirect 301 /blog/detail/126/This-2020,-Follow-This-Skincare-Routine-Based-On-Different-Skin-Types https://bombaysalonspa.com/blog/This-2020,-Follow-This-Skincare-Routine-Based-On-Different-Skin-Types
-Redirect 301 /blog/detail/139/Get-trendy!--Try-Blurred-Lip-Makeup-Trend https://bombaysalonspa.com/blog/Get-trendy!--Try-Blurred-Lip-Makeup-Trend
-Redirect 301 /blog/detail/150/This-Christmas,-Try-This-Eye-Makeup-for-Your-Eye-Shape https://bombaysalonspa.com/blog/This-Christmas,-Try-This-Eye-Makeup-for-Your-Eye-Shape
-Redirect 301 /blog/detail/158/Summer-Hair-Care-Tips-to-Follow https://bombaysalonspa.com/blog/Summer-Hair-Care-Tips-to-Follow
-Redirect 301 /blog/detail/14/gold-facial-at-cordova-in-tennessee https://bombaysalonspa.com/blog/gold-facial-at-cordova-in-tennessee
-Redirect 301 /blog/detail/130/7-Beauty-Hacks-To-Try-When-Applying-Makeup-In-Winter https://bombaysalonspa.com/blog/7-Beauty-Hacks-To-Try-When-Applying-Makeup-In-Winter
-Redirect 301 /blog/detail/38/5-Reasons-Why-You-Should-Consider-Eyebrow-Threading https://bombaysalonspa.com/blog/5-Reasons-Why-You-Should-Consider-Eyebrow-Threading
-Redirect 301 /blog/detail/145/Easy-&-Trendy-Halloween-2020-Makeup-Ideas https://bombaysalonspa.com/blog/Easy-&-Trendy-Halloween-2020-Makeup-Ideas
-Redirect 301 /blog/detail/166/Everything-You-Need-to-Know-Before-Getting-Your-First-Bikini-Wax-At-Tennessee https://bombaysalonspa.com/blog/Everything-You-Need-to-Know-Before-Getting-Your-First-Bikini-Wax-At-Tennessee
+Redirect 301 /blog/detail/133/4-MAJOR-BENEFITS-OF-GETTING-EYELASH-EXTENSIONS http://bombaysalonspa.test/blog/4-MAJOR-BENEFITS-OF-GETTING-EYELASH-EXTENSIONS
+Redirect 301 /blog/detail/151/DIY-FACE-MASK-YOU-CAN-TRY-AT-HOME-TO-GET-GLOWING-SKIN http://bombaysalonspa.test/blog/DIY-FACE-MASK-YOU-CAN-TRY-AT-HOME-TO-GET-GLOWING-SKIN
+Redirect 301 /blog/detail/125/Sparkly-And-Amazing-Makeup-Ideas-For-New-Year-Evening http://bombaysalonspa.test/blog/Sparkly-And-Amazing-Makeup-Ideas-For-New-Year-Evening
+Redirect 301 /blog/detail/129/Try-This-Easy-And-Romantic-Valentines-Makeup-Idea-For-2020-Date http://bombaysalonspa.test/blog/Try-This-Easy-And-Romantic-Valentines-Makeup-Idea-For-2020-Date
+Redirect 301 /blog/detail/20/how-to-get-last-long-henna-tattoo http://bombaysalonspa.test/blog/how-to-get-last-long-henna-tattoo
+Redirect 301 /blog/detail/84/Your-First-Brazilian-Wax http://bombaysalonspa.test/blog/Your-First-Brazilian-Wax
+Redirect 301 /blog/detail/144/Dehydrated-Skin-&-Its-Common-Types http://bombaysalonspa.test/blog/Dehydrated-Skin-&-Its-Common-Types
+Redirect 301 /blog/detail/108/Mircoblading-Treatment-For-Eyebrows-And-Its-Benefits http://bombaysalonspa.test/blog/Mircoblading-Treatment-For-Eyebrows-And-Its-Benefits
+Redirect 301 /blog/detail/28/henna-tattoo-designs-that-you-can-try-in-2018 http://bombaysalonspa.test/blog/henna-tattoo-designs-that-you-can-try-in-2018
+Redirect 301 /blog/detail/112/Know-10-Best-Benefits-Of-Diamond-Facial-Treatment http://bombaysalonspa.test/blog/Know-10-Best-Benefits-Of-Diamond-Facial-Treatment
+Redirect 301 /blog/detail/109/How-to-Get-Rid-of-Bags-Under-Eyes-Fast http://bombaysalonspa.test/blog/How-to-Get-Rid-of-Bags-Under-Eyes-Fast
+Redirect 301 /blog/detail/146/Top-piercing-trends-2020 http://bombaysalonspa.test/blog/Top-piercing-trends-2020
+Redirect 301 /blog/detail/101/Do-you-know-what-is-Keratin-treatment-for-hairs,-know-its-benefits http://bombaysalonspa.test/blog/Do-you-know-what-is-Keratin-treatment-for-hairs-know-its-benefits
+Redirect 301 /blog/detail/111/7-Benefits-of-Anti-Tan-Facial-Treatment-That-You-Should-Know http://bombaysalonspa.test/blog/7-Benefits-of-Anti-Tan-Facial-Treatment-That-You-Should-Know
+Redirect 301 /blog/detail/157/Hairstyles-to-try-in-Spring-this-2021 http://bombaysalonspa.test/blog/Hairstyles-to-try-in-Spring-this-2021
+Redirect 301 /blog/detail/132/5-Most-Common-Skin-Problems-During-Spring-Season-And-How-To-Prevent-It http://bombaysalonspa.test/blog/5-Most-Common-Skin-Problems-During-Spring-Season-And-How-To-Prevent-It
+Redirect 301 /blog/detail/31/underarm-waxing-tips-for-smooth-underarms http://bombaysalonspa.test/blog/underarm-waxing-tips-for-smooth-underarms
+Redirect 301 /blog/detail/32/Henna-Tattoo:-Temporary-And-Permanent http://bombaysalonspa.test/blog/Henna-Tattoo:-Temporary-And-Permanent
+Redirect 301 /blog/detail/54/Hair-Steam-For-Healthy-And-Strong-Hair http://bombaysalonspa.test/blog/Hair-Steam-For-Healthy-And-Strong-Hair
+Redirect 301 /blog/detail/98/Jagua-For-Henna-Tattoos http://bombaysalonspa.test/blog/Jagua-For-Henna-Tattoos
+Redirect 301 /blog/detail/53/-Nose-Piercing http://bombaysalonspa.test/blog/Nose-Piercing
+Redirect 301 /blog/detail/19/benefits-of-eyebrow-tinting-at-tennessee http://bombaysalonspa.test/blog/benefits-of-eyebrow-tinting-at-tennessee
+Redirect 301 /blog/detail/82/Trending-Haircuts-That-You-Want-to-Try-in-2019 http://bombaysalonspa.test/blog/Trending-Haircuts-That-You-Want-to-Try-in-2019
+Redirect 301 /blog/detail/89/How-to-Slow-Hair-Growth-Naturally http://bombaysalonspa.test/blog/How-to-Slow-Hair-Growth-Naturally
+Redirect 301 /blog/detail/8/facial-services-and-salon-at-tennessee http://bombaysalonspa.test/blog/facial-services-and-salon-at-tennessee
+Redirect 301 /blog/detail/152/PROTECT-YOUR-HAIRS-AND-SKIN-DURING-WINTER.-HERE’S-HOW http://bombaysalonspa.test/blog/PROTECT-YOUR-HAIRS-AND-SKIN-DURING-WINTER-HERE’S-HOW
+Redirect 301 /blog/detail/136/Make-Your-Skin-Ready-For-Summer http://bombaysalonspa.test/blog/Make-Your-Skin-Ready-For-Summer
+Redirect 301 /blog/detail/106/8-Major-Mistakes-You-Are-Making-With-Your-Eyebrows. http://bombaysalonspa.test/blog/8-Major-Mistakes-You-Are-Making-With-Your-Eyebrows
+Redirect 301 /blog/detail/24/how-to-prepare-for-eyebrow-threading-appointment http://bombaysalonspa.test/blog/how-to-prepare-for-eyebrow-threading-appointment
+Redirect 301 /blog/detail/72/ADVANTAGES-OF-EYELASH-AND-EYEBROW-TINTING http://bombaysalonspa.test/blog/ADVANTAGES-OF-EYELASH-AND-EYEBROW-TINTING
+Redirect 301 /blog/detail/93/-MYTHS-ABOUT-SWIMMING-WITH-LASH-EXTENSIONS http://bombaysalonspa.test/blog/MYTHS-ABOUT-SWIMMING-WITH-LASH-EXTENSIONS
+Redirect 301 /blog/detail/122/This-Christmas,-Get-Eyebrow-Tinting-For-Perfect-New-Year-Celebration-Only-At-Bombay-Salon-Spa http://bombaysalonspa.test/blog/This-Christmas,-Get-Eyebrow-Tinting-For-Perfect-New-Year-Celebration-Only-At-Bombay-Salon-Spa
+Redirect 301 /blog/detail/75/-REMOVE-MAKEUP-WITHOUT-MAKEUP-WIPES http://bombaysalonspa.test/blog/REMOVE-MAKEUP-WITHOUT-MAKEUP-WIPES
+Redirect 301 /blog/detail/159/Skincare-Trends-you-need-to-notice-in-2021 http://bombaysalonspa.test/blog/Skincare-Trends-you-need-to-notice-in-2021
+Redirect 301 /blog/detail/73/Makeup-Tricks-To-Make-Small-Eyes-Look-Bigger http://bombaysalonspa.test/blog/Makeup-Tricks-To-Make-Small-Eyes-Look-Bigger
+Redirect 301 /blog/detail/127/Amazing-Tips-To-Get-Ready-For-Wedding-Season http://bombaysalonspa.test/blog/Amazing-Tips-To-Get-Ready-For-Wedding-Season
+Redirect 301 /blog/detail/80/Forever-Young-with-Gold-Facial http://bombaysalonspa.test/blog/Forever-Young-with-Gold-Facial
+Redirect 301 /blog/detail/131/Microzone-Treatment-And-What-To-Expect-From-It http://bombaysalonspa.test/blogMicrozone-Treatment-And-What-To-Expect-From-It/
+Redirect 301 /blog/detail/114/How-To-Prepare-Your-Skin-For-Autumn http://bombaysalonspa.test/blog/How-To-Prepare-Your-Skin-For-Autumn
+Redirect 301 /blog/detail/85/Experience-The-Brazil-Waxing-Difference http://bombaysalonspa.test/blog/Experience-The-Brazil-Waxing-Difference
+Redirect 301 /blog/detail/156/Try-this-DIY-Scrub-to-Get-Soft-Lips-Ever http://bombaysalonspa.test/blog/Try-this-DIY-Scrub-to-Get-Soft-Lips-Ever
+Redirect 301 /blog/detail/55/10-Tips-To-Get-The-Perfect-Eyebrows http://bombaysalonspa.test/blog/10-Tips-To-Get-The-Perfect-Eyebrows
+Redirect 301 /blog/detail/120/8-WINTER-MAKEUP-LOOKS-TO-TRY-THIS-WINTER http://bombaysalonspa.test/blog/8-WINTER-MAKEUP-LOOKS-TO-TRY-THIS-WINTER
+Redirect 301 /blog/detail/91/Women-Hair-Style:-2019-Summer-Hair-Trends http://bombaysalonspa.test/blog/Women-Hair-Style:-2019-Summer-Hair-Trends
+Redirect 301 /blog/detail/81/THE-BEST-WATERPROOF-MASCARAS-THAT-WILL-STAY-ON-RAIN-OR-SHINE http://bombaysalonspa.test/blog/THE-BEST-WATERPROOF-MASCARAS-THAT-WILL-STAY-ON-RAIN-OR-SHINE
+Redirect 301 /blog/detail/61/7-Tips-To-Get-Beautiful-Natural-Eyebrows http://bombaysalonspa.test/blog/7-Tips-To-Get-Beautiful-Natural-Eyebrows
+Redirect 301 /blog/detail/83/8-Skin-Care-Trends-That-Will-Be-HUGE-in-2019 http://bombaysalonspa.test/blog/8-Skin-Care-Trends-That-Will-Be-HUGE-in-2019
+Redirect 301 /blog/detail/161/How-to-Purify-Your-Acne-and-Get-Clear-Skin http://bombaysalonspa.test/blog/How-to-Purify-Your-Acne-and-Get-Clear-Skin
+Redirect 301 /blog/detail/99/THE-HEALING-BENEFITS-OF-FOOT-SOAKS http://bombaysalonspa.test/blog/THE-HEALING-BENEFITS-OF-FOOT-SOAKS
+Redirect 301 /blog/detail/162/5-Natural-Remedies-to-get-rid-of-Sun-Tan-in-Summer http://bombaysalonspa.test/blog/5-Natural-Remedies-to-get-rid-of-Sun-Tan-in-Summer
+Redirect 301 /blog/detail/69/7-BEST-LIP-CARE-SECRETS-REVEALED http://bombaysalonspa.test/blog/7-BEST-LIP-CARE-SECRETS-REVEALED
+Redirect 301 /blog/detail/128/Tired-Of-Frizzy-Hairs-In-Winter,-Try-This-Tips http://bombaysalonspa.test/blog/Tired-Of-Frizzy-Hairs-In-Winter,-Try-This-Tips
+Redirect 301 /blog/detail/126/This-2020,-Follow-This-Skincare-Routine-Based-On-Different-Skin-Types http://bombaysalonspa.test/blog/This-2020,-Follow-This-Skincare-Routine-Based-On-Different-Skin-Types
+Redirect 301 /blog/detail/139/Get-trendy!--Try-Blurred-Lip-Makeup-Trend http://bombaysalonspa.test/blog/Get-trendy!--Try-Blurred-Lip-Makeup-Trend
+Redirect 301 /blog/detail/150/This-Christmas,-Try-This-Eye-Makeup-for-Your-Eye-Shape http://bombaysalonspa.test/blog/This-Christmas,-Try-This-Eye-Makeup-for-Your-Eye-Shape
+Redirect 301 /blog/detail/158/Summer-Hair-Care-Tips-to-Follow http://bombaysalonspa.test/blog/Summer-Hair-Care-Tips-to-Follow
+Redirect 301 /blog/detail/14/gold-facial-at-cordova-in-tennessee http://bombaysalonspa.test/blog/gold-facial-at-cordova-in-tennessee
+Redirect 301 /blog/detail/130/7-Beauty-Hacks-To-Try-When-Applying-Makeup-In-Winter http://bombaysalonspa.test/blog/7-Beauty-Hacks-To-Try-When-Applying-Makeup-In-Winter
+Redirect 301 /blog/detail/38/5-Reasons-Why-You-Should-Consider-Eyebrow-Threading http://bombaysalonspa.test/blog/5-Reasons-Why-You-Should-Consider-Eyebrow-Threading
+Redirect 301 /blog/detail/145/Easy-&-Trendy-Halloween-2020-Makeup-Ideas http://bombaysalonspa.test/blog/Easy-&-Trendy-Halloween-2020-Makeup-Ideas
+Redirect 301 /blog/detail/166/Everything-You-Need-to-Know-Before-Getting-Your-First-Bikini-Wax-At-Tennessee http://bombaysalonspa.test/blog/Everything-You-Need-to-Know-Before-Getting-Your-First-Bikini-Wax-At-Tennessee
 
 RedirectMatch 410 ^/blog/eyebrow-threading-services-at-tennessee
 RedirectMatch 410 ^/blog/is-waxing-good-for-skin

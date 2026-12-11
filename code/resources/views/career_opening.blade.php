@@ -7,8 +7,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/career_opening" />
-<meta property="og:url" content="https://bombaysalonspa.com/career_opening" />
+<link rel='canonical' href="http://bombaysalonspa.test/career_opening" />
+<meta property="og:url" content="http://bombaysalonspa.test/career_opening" />
 <meta name="title" content="Join Our Team - Openings at Bombay Salon & Spa">
 <meta property="og:title" content="Join Our Team - Openings at Bombay Salon & Spa" />
 <meta name="description" content="Explore career opportunities at Bombay Salon & Spa in Memphis, Southaven and Cordova. Join us.">

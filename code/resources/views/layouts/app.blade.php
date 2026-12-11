@@ -12,6 +12,7 @@
       <link rel="stylesheet" href="{{asset('web_site/css/font-awesome.css')}}" type="text/css">
       <link rel="stylesheet" href="{{asset('web_site/css/flaticon.css')}}" type="text/css">
       <link rel="stylesheet" href="{{asset('web_site/css/main.css')}}" type="text/css">
+      <link rel="stylesheet" href="{{asset('web_site/css/footer.css')}}" type="text/css">
       <link rel="shortcut icon" href="{{asset('web_site/images/favicon.webp')}}" />
       <link href="{{asset('panel/assets/libs/jquery-toast/jquery.toast.min.css')}}" rel="stylesheet" type="text/css" />
       <link rel="preconnect" href="https://fonts.googleapis.com/css?family=Poppins:300,400,700">
@@ -30,8 +31,8 @@
           "@type": "Corporation",
           "name": "Bombay Salon & Spa",
           "alternateName": "Bombay Salon",
-          "url": "https://bombaysalonspa.com/",
-          "logo": "https://bombaysalonspa.com/web_site/images/bombaysalon.webp",
+          "url": "http://bombaysalonspa.test/",
+          "logo": "http://bombaysalonspa.test/web_site/images/bombaysalon.webp",
           "sameAs": [
             "https://www.facebook.com/bombaysalonspa/",
             "https://www.instagram.com/bombaysalonspa/"
@@ -73,7 +74,7 @@
       </noscript>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css" integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w==" crossorigin="anonymous" />
 
-      <script src="https://bombaysalonspa.com/web_site/images/parallax/about-us.webp"></script>
+      <script src="http://bombaysalonspa.test/web_site/images/parallax/about-us.webp"></script>
       <style>
           .page_header .btn {
              margin-bottom: 10px;
@@ -161,76 +162,76 @@
                <span class="toggle_menu"><span></span></span>
             </header>
             @yield('content')
-            <footer class="page_footer overflow-hidden ls s-pt-10 s-overlay s-parallax">
-               <div class="container">
-                  <div class="row">
-                    <div class="divider-20  d-none d-xl-block"></div>
-                     
-                     <div class="col-md-4">
-                       <h5 class="bold">Quick Links</h5>
-                          <ul class="list1">
-                              <li><a class="text-white" href="{{url('/')}}">Home</a></li>
-                              <li><a class="text-white" href="{{route('services.view')}}">Services</a></li>
-                              <li><a class="text-white" href="{{URL::route('career_opening.view')}}">Career Opportunity</a></li>
-                              <!--<li><a class="text-white" href="{{route('reward.view')}}">Rewards & Coupons</a></li>-->
-                              <li><a class="text-white" href="{{route('blog.show')}}">Blog</a></li>
-                              <li><a class="text-white" href="{{route('contact.view')}}">Contact us</a></li>
-                          </ul>
-                     </div>
-                     <div class="col-md-4">
-                       <h5 class="bold">Our Services</h5>
-                          <ul class="list1">
+            <footer class="bss-footer">
+               <div class="bss-footer-media" aria-hidden="true">
+                  <div class="bss-footer-media-img" style="background-image: url('{{ asset('web_site/images/footer-salon.jpg') }}');"></div>
+               </div>
+               <div class="bss-footer-container">
+                  <div class="bss-footer-content">
+                     <div class="bss-footer-top">
+                        <div class="bss-footer-brand">
+                           <h4 class="bss-footer-brand-title">BOMBAY</h4>
+                           <p class="bss-footer-brand-sub">SALON &amp; SPA</p>
+                           <div class="bss-footer-brand-line"></div>
+                        </div>
+                        <div class="bss-footer-col-bordered">
+                           <h5 class="bss-footer-heading">Quick Links</h5>
+                           <ul class="bss-footer-links">
+                              <li><a href="{{url('/')}}">Home</a></li>
+                              <li><a href="{{route('services.view')}}">Services</a></li>
+                              <li><a href="{{URL::route('career_opening.view')}}">Career Opportunity</a></li>
+                              <li><a href="{{route('blog.show')}}">Blog</a></li>
+                              <li><a href="{{route('contact.view')}}">Contact Us</a></li>
+                           </ul>
+                        </div>
+                        <div class="bss-footer-col-bordered">
+                           <h5 class="bss-footer-heading">Our Services</h5>
+                           <ul class="bss-footer-links">
                               <li><a href="{{URL::route('threading.view')}}">Threading</a></li>
                               <li><a href="{{URL::route('waxing.view')}}">Waxing</a></li>
                               <li><a href="{{URL::route('skin-care.view')}}">Skin Care</a></li>
                               <li><a href="{{URL::route('hair-cut.view')}}">Hair Services</a></li>
-                              <li><a href="{{URL::route('heena-and-piercing.view')}}">Henna & Piercing</a></li>
-                              <li><a href="{{URL::route('eyelashes.view')}}">Lashes & Brows</a></li>
-                              <li><a href="#">Party & Wedding</a></li>
-                          </ul>
+                              <li><a href="{{URL::route('heena-and-piercing.view')}}">Henna &amp; Piercing</a></li>
+                              <li><a href="{{URL::route('eyelashes.view')}}">Lashes &amp; Brows</a></li>
+                              <li><a href="#">Party &amp; Wedding</a></li>
+                           </ul>
+                        </div>
                      </div>
-                     <div class="col-md-4">
-                       <div class="widget widget_mailchimp">
-                           <h5 class="bold">Subscribe Newsletter</h5>
-                           <form class="signup" method="post" name="subForm" id='subForm'>
+                     <div class="bss-footer-bottom">
+                        <div class="bss-footer-newsletter">
+                           <h5 class="bss-newsletter-title">Subscribe to Our Newsletter</h5>
+                           <p class="bss-newsletter-desc">Be the first to know about special offers, new services and beauty tips.</p>
+                           <form class="bss-newsletter-form" method="post" name="subForm" id="subForm">
                               @csrf
-                              <label for="mailchimp_email1">
-                              <span class="screen-reader-text">Subscribe:</span>
-                              </label>
-                              <i class="flaticon-envelope"></i>
-                              <input id="mailchimp_email1" name="email" type="email" class="form-control mailchimp_email" placeholder="Emailid">
-                              <button type="submit" class="search-submit" id="btn_sub1">
-                              <i class="fa fa-pencil"></i>
-                              </button>
-                              <div class="response"></div>
+                              <label for="mailchimp_email1" class="sr-only">Email address</label>
+                              <div class="bss-newsletter-input-wrap">
+                                 <span class="bss-newsletter-icon" aria-hidden="true">
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+                                 </span>
+                                 <input id="mailchimp_email1" name="email" type="email" class="bss-newsletter-input" placeholder="Enter your email" required>
+                              </div>
+                              <button type="submit" class="bss-newsletter-btn" id="btn_sub1">SUBSCRIBE</button>
                            </form>
+                           <div class="response"></div>
                         </div>
-                        <div class="widget widget_social_buttons">
-                           <a target="_blank" href="https://www.facebook.com/bombaysalonspa/" class="fa fa-facebook " title="facebook" style="color: #fff;"></a>
-                           <a target="_blank" href="https://www.instagram.com/bombaysalonnspa/" class="fa fa-instagram " title="instagram" style="color: #fff;"></a>
-                           <a target="_blank" href="https://www.yelp.com/biz/bombay-salon-and-spa-memphis" class="fa fa-yelp" title="Yelp" style="color: #fff;"></a>
-                            <a target="_blank" href="https://www.tiktok.com/@bombaysalonspa" class="" title="tiktok" style="color: #fff;"><i class="fab fa-tiktok fa-2x"></i></a>
+                        <div class="bss-footer-social">
+                           <a target="_blank" rel="noopener" href="https://www.instagram.com/bombaysalonnspa/" aria-label="Instagram" title="Instagram">
+                              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                           </a>
+                           <a target="_blank" rel="noopener" href="https://www.facebook.com/bombaysalonspa/" aria-label="Facebook" title="Facebook">
+                              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z"/></svg>
+                           </a>
+                           <a target="_blank" rel="noopener" href="https://www.tiktok.com/@bombaysalonspa" aria-label="TikTok" title="TikTok">
+                              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.75a4.85 4.85 0 0 1-1.01-.06z"/></svg>
+                           </a>
                         </div>
                      </div>
-                      <div class="divider-20  d-none d-xl-block"></div>
                   </div>
+               </div>
+               <div class="bss-footer-copyright">
+                  <p>COPYRIGHT &copy; 2022 BOMBAY SALON &amp; SPA. ALL RIGHTS RESERVED.</p>
                </div>
             </footer>
-            <section class="page_copyright ls overflow-visible footercolor">
-               <div class="container">
-                  <div class="row align-items-center">
-                     <div class="fw-divider-space hidden-below-md mt-50"></div>
-                     <div class="fw-divider-space hidden-above-md mt-20"></div>
-                     <div class="col-md-12 text-center animate" data-animation="scaleAppear">
-                        <p>
-                           Copyright &copy; 2022 All Rights Reserved to Bombay Salon & Spa only.
-                        </p>
-                     </div>
-                     <div class="fw-divider-space hidden-below-md mt-50"></div>
-                     <div class="fw-divider-space hidden-above-md mt-20"></div>
-                  </div>
-               </div>
-            </section>
          </div>
       </div>
       <div id="myModal" class="modal fade" role="dialog" data-backdrop="static">

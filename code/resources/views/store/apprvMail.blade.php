@@ -321,7 +321,7 @@
                                     <?php
                                     $id = $id;
                                     ?>
-                                    <a href="https://bombaysalonspa.com/reservation/edit/{{$id}}">https://bombaysalonspa.com/reservation/edit/{{$id}}</a>
+                                    <a href="http://bombaysalonspa.test/reservation/edit/{{$id}}">http://bombaysalonspa.test/reservation/edit/{{$id}}</a>
 
                                     </p>
                                     <p style="color:#555555;font-family:Helvetica Neue, Helvetica, Arial, sans-serif;line-height:1.5;padding-top:10px;padding-right:38px;padding-bottom:10px;padding-left:38px;">Regards,Thanks <br>Bombay Salon & Spa</p>

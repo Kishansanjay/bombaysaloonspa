@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('title') <?php echo ucwords("{$data[0]->blog_title}"); ?>   @endsection
 @section('metatag')
-<link rel="canonical" href="https://bombaysalonspa.com/blog/{!! str_replace(' ', '-', $data[0]->blog_title) !!}" />
+<link rel="canonical" href="http://bombaysalonspa.test/blog/{!! str_replace(' ', '-', $data[0]->blog_title) !!}" />
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="keywords" content="{{$data[0]->meta_keyword}}">
 <meta name="description" content="{{$data[0]->meta_desc}}">

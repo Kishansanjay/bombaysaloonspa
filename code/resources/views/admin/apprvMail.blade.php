@@ -648,7 +648,7 @@
 
                                     ?>
 
-                                    <a style="color:#555555;font-family:Helvetica Neue, Helvetica, Arial, sans-serif;line-height:1.5;padding-right:38px;padding-bottom:10px;padding-left:38px;" href="https://bombaysalonspa.com/reservation/edit/{{$id}}">https://bombaysalonspa.com/reservation/edit/{{$id}}</a>
+                                    <a style="color:#555555;font-family:Helvetica Neue, Helvetica, Arial, sans-serif;line-height:1.5;padding-right:38px;padding-bottom:10px;padding-left:38px;" href="http://bombaysalonspa.test/reservation/edit/{{$id}}">http://bombaysalonspa.test/reservation/edit/{{$id}}</a>
 
                                     <?php
 

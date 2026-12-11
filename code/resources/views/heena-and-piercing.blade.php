@@ -8,15 +8,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/services/henna-and-piercing" />
-<meta property="og:url" content="https://bombaysalonspa.com/services/henna-and-piercing" />
+<link rel='canonical' href="http://bombaysalonspa.test/services/henna-and-piercing" />
+<meta property="og:url" content="http://bombaysalonspa.test/services/henna-and-piercing" />
 <meta name="title" content="Henna Tattoo & Piercing in Memphis, Southaven, Cordova">
 <meta property="og:title" content="Henna Tattoo & Piercing in Memphis, Southaven, Cordova" />
 <meta name="description" content="Get henna tattoos or piercing at our salon in Memphis, Southaven and Corova. Check out our prices.">
 <meta property="og:description" content="Get henna tattoos or piercing at our salon in Memphis, Southaven and Corova. Check out our prices." />
 <meta name="keywords" content="henna tattoo in memphis, henna tattoo in southaven, henna tattoo in cordova, piercing in memphis, memphis in southaven, memphis in cordova, nose piercing, ear piercing">
-<meta property="og:image" content="https://bombaysalonspa.com/web_site/images/home/heena_thumb.jpg" />
-<meta property="og:image:secure_url" content="https://bombaysalonspa.com/web_site/images/home/heena_thumb.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/heena_thumb.jpg" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/heena_thumb.jpg" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -27,7 +27,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "https://bombaysalonspa.com/web_site/images/home/heena_thumb.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/home/heena_thumb.jpg",
   "address": [
     {
       "@type": "PostalAddress",
@@ -75,7 +75,7 @@
       }
   ],
   "serviceType": "Henna & Piercing",
-  "url": "https://bombaysalonspa.com/services/henna-and-piercing",
+  "url": "http://bombaysalonspa.test/services/henna-and-piercing",
   "priceRange": "$25+"
 }
 </script>
@@ -144,7 +144,7 @@
             <li>To have a darker shade tattoo, henna must not get wet for the first 24 hours. It continues to darken until it is touched by water.</li>
             <li>Dip the cotton pad into the sugar syrup and apply it over your henna decoration once it is dried. The sugar ensures deeper penetration of henna into your skin.</li>
             <li>For an appealing look, have all skin cleaned or don’t have any moisturizer or oil or fake tan before making an appointment. We also have detan facial service in Memphis</li>
-            <li>Use these tips after getting the best henna tattoo services in Memphis for better results. try a maternity henna tattoo. And if you are concerned about hair on your belly then  <a href="https://bombaysalonspa.com/services/waxing" class="services-i">waxing during pregnancy </a>  is also something Bombay Salon & Spa holds expertise in.</li>
+            <li>Use these tips after getting the best henna tattoo services in Memphis for better results. try a maternity henna tattoo. And if you are concerned about hair on your belly then  <a href="http://bombaysalonspa.test/services/waxing" class="services-i">waxing during pregnancy </a>  is also something Bombay Salon & Spa holds expertise in.</li>
          </ul>
 
          <div class="row mt-60">

@@ -292,7 +292,7 @@
                                    <?php
                                    $id = $id;
                                    ?>
-                                   <a href="https://bombaysalonspa.com/reservation/edit/{{$id}}">https://bombaysalonspa.com/reservation/edit/{{$id}}</a>
+                                   <a href="http://bombaysalonspa.test/reservation/edit/{{$id}}">http://bombaysalonspa.test/reservation/edit/{{$id}}</a>
                                    <!--<p style="text-align:center;"><a href="#" class="btn" style="    background-color: #780000; border: 1px solid #780000;">EXAMPLE BUTTON</a></p>
                                    <p style="text-align:center;">
                                        <a href="#" class="strong">Example link</a>

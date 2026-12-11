@@ -9,15 +9,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/services" />
-<meta property="og:url" content="https://bombaysalonspa.com/services" />
+<link rel='canonical' href="http://bombaysalonspa.test/services" />
+<meta property="og:url" content="http://bombaysalonspa.test/services" />
 <meta name="title" content="Salon Services in Memphis, Southaven, Cordova">
 <meta property="og:title" content="Salon Services in Memphis, Southaven, Cordova" />
 <meta name="description" content="Bombay Salon & Spa offer the best beauty salon services in Memphis, Cordova and Southaven. Visit our salon and experience it for yourself.">
 <meta property="og:description" content="Bombay Salon & Spa offer the best beauty salon services in Memphis, Cordova and Southaven. Visit our salon and experience it for yourself." />
 <meta name="keywords" content="beauty salon services, salon services, beauty salon services in memphis, beauty salon services in cordova, beauty salon services in southaven">
-<meta property="og:image" content="https://bombaysalonspa.com/web_site/images/services/threading.webp" />
-<meta property="og:image:secure_url" content="https://bombaysalonspa.com/web_site/images/services/threading.webp" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/services/threading.webp" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/services/threading.webp" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 

@@ -7,15 +7,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/services/waxing" />
-<meta property="og:url" content="https://bombaysalonspa.com/services/waxing" />
+<link rel='canonical' href="http://bombaysalonspa.test/services/waxing" />
+<meta property="og:url" content="http://bombaysalonspa.test/services/waxing" />
 <meta name="title" content="Waxing Salon in Memphis, Southaven, Cordova">
 <meta property="og:title" content="Waxing Salon in Memphis, Southaven, Cordova" />
 <meta name="description" content="Visit our waxing salon located in Memphis, Southaven, and Cordova. We offer brazilian waxing, bikini waxing, full body waxing and more.">
 <meta property="og:description" content="Visit our waxing salon located in Memphis, Southaven, and Cordova. We offer brazilian waxing, bikini waxing, full body waxing and more." />
 <meta name="keywords" content="waxing in memphis, waxing in southaven, waxing in cordova, brazilian waxing, bikini waxing, eyebrow waxing, men brow waxing, chest waxing ">
-<meta property="og:image" content="https://bombaysalonspa.com/web_site/images/home/wax_thumb.jpg" />
-<meta property="og:image:secure_url" content="https://bombaysalonspa.com/web_site/images/home/wax_thumb.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/wax_thumb.jpg" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/wax_thumb.jpg" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -28,7 +28,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "https://bombaysalonspa.com/web_site/images/home/wax_thumb.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/home/wax_thumb.jpg",
   "address": [
     {
       "@type": "PostalAddress",
@@ -76,7 +76,7 @@
       }
   ],
   "serviceType": "Waxing",
-  "url": "https://bombaysalonspa.com/services/waxing",
+  "url": "http://bombaysalonspa.test/services/waxing",
   "priceRange": "$15 - $200+"
 }
 </script>
@@ -121,7 +121,7 @@
             </div>
             <div class="item-content mt-15">
                <h2 class="main-h-s"><b>WAXING-A HAIR REMOVAL SERVICE THAT IS PROVEN TO BE THE BEST</b></h2>
-               <p class="text-justify services">Do you know ? the art of waxing started back in 1150 BC. Egyptian women used sugaring techniques to get rid of hair? well, times have changed so do the waxing methods and technology. Bombay Salon & Spa sources organic waxing for men and women. We use the traditional Brazilian method, passed down over the generations, to give you the smoothest possible finish! Almost any area of the body can be waxed: Including <a href="https://bombaysalonspa.com/services/threading" class="services-i">Eyebrows</a>, nose, face, bikini area, legs, arms, underarm back, stomach, ears, and toes. Rely on us for all of your hair removal needs visit us to bless yourself with <a href="https://bombaysalonspa.com/blog/things-to-keep-in-mind-before-choosing-a-brazilian-waxing-salon-in-southaven" class="services-i">Brazilian Waxing Service in Memphis</a></p>
+               <p class="text-justify services">Do you know ? the art of waxing started back in 1150 BC. Egyptian women used sugaring techniques to get rid of hair? well, times have changed so do the waxing methods and technology. Bombay Salon & Spa sources organic waxing for men and women. We use the traditional Brazilian method, passed down over the generations, to give you the smoothest possible finish! Almost any area of the body can be waxed: Including <a href="http://bombaysalonspa.test/services/threading" class="services-i">Eyebrows</a>, nose, face, bikini area, legs, arms, underarm back, stomach, ears, and toes. Rely on us for all of your hair removal needs visit us to bless yourself with <a href="http://bombaysalonspa.test/blog/things-to-keep-in-mind-before-choosing-a-brazilian-waxing-salon-in-southaven" class="services-i">Brazilian Waxing Service in Memphis</a></p>
             </div>
          </div>
       </div>
@@ -138,7 +138,7 @@
          <div class="row mt-60">
             <div class="col-md-7">
                <h3>IS BRAZILIAN WAX SAFE DURING PREGNANCY?</h3>
-               <p class="text-justify services">Yes, it is Absolutely Safe To get Waxed During Pregnancy!<br>Getting waxed during pregnancy is generally considered to be safe but you ought to take some precautions too. according to the experts Waxing for hair removal during pregnancy has no proven medical risks because it does not penetrate the skin. Up until the last trimester you are good to go! Experts suggest that Brazilian hair waxing, or <a class="services-i" href="https://bombaysalonspa.com/blog/5-popular-bikini-waxing-styles-to-try-in-cordova">bikini waxes</a>, are not harmful to moms or their babies<br>Hormones produced during pregnancy can cause you to grow unwanted hair. Waxing is generally safe during pregnancy, but there are a few things to keep in mind, such as getting waxed in a hygienic salon and not waxing if you have certain skin issues.
+               <p class="text-justify services">Yes, it is Absolutely Safe To get Waxed During Pregnancy!<br>Getting waxed during pregnancy is generally considered to be safe but you ought to take some precautions too. according to the experts Waxing for hair removal during pregnancy has no proven medical risks because it does not penetrate the skin. Up until the last trimester you are good to go! Experts suggest that Brazilian hair waxing, or <a class="services-i" href="http://bombaysalonspa.test/blog/5-popular-bikini-waxing-styles-to-try-in-cordova">bikini waxes</a>, are not harmful to moms or their babies<br>Hormones produced during pregnancy can cause you to grow unwanted hair. Waxing is generally safe during pregnancy, but there are a few things to keep in mind, such as getting waxed in a hygienic salon and not waxing if you have certain skin issues.
                   Because your skin may be more sensitive during pregnancy, it's a good idea to try the wax on a tiny area before applying it to bigger areas. Consider coming to Bombay Salon & Spa because we take precautionary measures for such treatments. You can also try a <a href="{{URL::route('heena-and-piercing.view')}}" class="services-i">maternity henna tattoo</a> which is getting popular in Memphis.
                </p>
             </div>
@@ -153,7 +153,7 @@
             </div>
             <div class="col-md-8 mt-5">
                <h3>BEST WAXING SALON NEAR ME</h3>
-               <p class="text-justify services">We are one of the most popular <a class="services-i" href="https://bombaysalonspa.com/blog/why-body-waxing-is-the-professional-way-to-remove-unwanted-body-hair">Brazilian Waxing Salons in Memphis</a>. Are you tired of shaving and getting razor burns, cuts, and ingrown hairs? Do you want to unlock the experience of clean and smooth skin you can’t get enough of? Well, your answer lies in taking waxing service in Memphis at Bombay Salon & Spa. make an appointment today!</p>
+               <p class="text-justify services">We are one of the most popular <a class="services-i" href="http://bombaysalonspa.test/blog/why-body-waxing-is-the-professional-way-to-remove-unwanted-body-hair">Brazilian Waxing Salons in Memphis</a>. Are you tired of shaving and getting razor burns, cuts, and ingrown hairs? Do you want to unlock the experience of clean and smooth skin you can’t get enough of? Well, your answer lies in taking waxing service in Memphis at Bombay Salon & Spa. make an appointment today!</p>
                 <a href="{{url('/')}}#appointment" class="btn btn-outline-maincolor mt-5t css-btn"> Book Now</a>
             </div>
          </div>

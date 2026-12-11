@@ -7,8 +7,8 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/reward" />
-<meta property="og:url" content="https://bombaysalonspa.com/reward" />
+<link rel='canonical' href="http://bombaysalonspa.test/reward" />
+<meta property="og:url" content="http://bombaysalonspa.test/reward" />
 <meta name="title" content="Reward & Coupons | Bombay Salon & Spa">
 <meta property="og:title" content="Reward & Coupons | Bombay Salon & Spa" />
 <meta name="description" content="Earn points on every visit! You are rewarded for every services, products, and gift card/ certificate purchase.">

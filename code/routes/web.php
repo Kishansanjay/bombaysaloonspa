@@ -26,7 +26,7 @@ Route::get('/clear-cache', function() {
     Artisan::call('config:cache');
     Artisan::call('view:clear');
     Artisan::call('route:cache');
-    Artisan::call('optimize --force');
+    Artisan::call('optimize');
 });
 
 Auth::routes();

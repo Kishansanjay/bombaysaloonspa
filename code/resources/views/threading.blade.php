@@ -7,15 +7,15 @@
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Bombay Salon & Spa" />
 <meta name="robots" content="index, follow">
-<link rel='canonical' href="https://bombaysalonspa.com/services/threading" />
-<meta property="og:url" content="https://bombaysalonspa.com/services/threading" />
+<link rel='canonical' href="http://bombaysalonspa.test/services/threading" />
+<meta property="og:url" content="http://bombaysalonspa.test/services/threading" />
 <meta name="title" content="Eyebrow Threading in Memphis, Southaven, Cordova">
 <meta property="og:title" content="Eyebrow Threading in Memphis, Southaven, Cordova" />
 <meta name="description" content="Best eyebrow threading salon located in Memphis, Southaven, and Cordova. We offer professional threading services at Bombay Salon & Spa.">
 <meta property="og:description" content="Best eyebrow threading salon located in Memphis, Southaven, and Cordova. We offer professional threading services at Bombay Salon & Spa." />
 <meta name="keywords" content="eyebrow threading in memphis, eyebrow threading in cordova, eyebrow threading in southaven, full face threading, lower lip threading, upper lip threading, chin threading, cheeks threading, brow threading">
-<meta property="og:image" content="https://bombaysalonspa.com/web_site/images/home/threading_thumb.jpg" />
-<meta property="og:image:secure_url" content="https://bombaysalonspa.com/web_site/images/home/threading_thumb.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/threading_thumb.jpg" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/threading_thumb.jpg" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -29,7 +29,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "https://bombaysalonspa.com/web_site/images/home/threading_thumb.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/home/threading_thumb.jpg",
   "address": [
     {
       "@type": "PostalAddress",
@@ -77,7 +77,7 @@
       }
   ],
   "serviceType": "Threading",
-  "url": "https://bombaysalonspa.com/services/threading",
+  "url": "http://bombaysalonspa.test/services/threading",
   "priceRange": "$6 - $45"
 }
 </script>
@@ -123,15 +123,15 @@
             </div>
             <div class="item-content">
                <h2 class="main-h-s"><b>PROFESSIONAL EYEBROW THREADING SERVICES</b></h2>
-               <p class="text-justify services">Threading is an ancient technique of hair removal,other than <a href="https://bombaysalonspa.com/services/waxing" class="services-i"> waxing.</a> It is the most precise form of hair removal, which is common in both women and men. Without using and applying any chemicals to the skin, a simple cotton thread is used to remove unwanted hair. 
-                  <br><br>A thread is twisted in a loop few times, and rolled over the surface of the skin, resulting in the removal of hair at the follicle level. The procedure for <a class="services-i" href="https://bombaysalonspa.com/blog/how-to-slay-with-perfect-korean-eyebrows-inspired-from-k-drama-actresses">threading eyebrows</a> takes approximately 5 to 10 minutes.<br><br><b class="divider-50 p0p0"><a class="services-i" href="https://www.bombaysalonspa.com/services">Get Comfortable Eyebrow Threading Services<br>In Memphis Today!</a></b></p>
+               <p class="text-justify services">Threading is an ancient technique of hair removal,other than <a href="http://bombaysalonspa.test/services/waxing" class="services-i"> waxing.</a> It is the most precise form of hair removal, which is common in both women and men. Without using and applying any chemicals to the skin, a simple cotton thread is used to remove unwanted hair. 
+                  <br><br>A thread is twisted in a loop few times, and rolled over the surface of the skin, resulting in the removal of hair at the follicle level. The procedure for <a class="services-i" href="http://bombaysalonspa.test/blog/how-to-slay-with-perfect-korean-eyebrows-inspired-from-k-drama-actresses">threading eyebrows</a> takes approximately 5 to 10 minutes.<br><br><b class="divider-50 p0p0"><a class="services-i" href="https://www.bombaysalonspa.com/services">Get Comfortable Eyebrow Threading Services<br>In Memphis Today!</a></b></p>
             </div>
          </div>
       </div>
       <div class="col-lg-12 css-style">
          <h3>WE CREATE UNIQUE THREADING EXPERIENCE</h3>
          <p class="text-justify services">Whether it’s your first time or you want to experiment with new trends like higher arches, thin eyebrows, arch-less brows, the full and fluffy brows. Be it any trend, our expert listens to you first and recommend what may enhance your personality, then by adopting a tailor-made approach using their expertise they make sure you get the style you want with minimum discomfort.
-        Brace yourselves with clearly defined and arched brows and also include complementaries such as full face threading, Upper lip threading and lower lip threading and many more. Face threading goes well before <a href="https://bombaysalonspa.com/services/skin-care" class="services-i"> Express Facial at Bombay Salon.</a> Try the best eyebrow threading salon in Memphis today!</p>
+        Brace yourselves with clearly defined and arched brows and also include complementaries such as full face threading, Upper lip threading and lower lip threading and many more. Face threading goes well before <a href="http://bombaysalonspa.test/services/skin-care" class="services-i"> Express Facial at Bombay Salon.</a> Try the best eyebrow threading salon in Memphis today!</p>
          
          <div class="row mt-60">
             <div class="col-md-5">
@@ -152,7 +152,7 @@
          <div class="row mt-60">
             <div class="col-md-7">
                <h3>HOW LONG DOES EYEBROW TINTING LAST?</h3>
-                  <p class="text-justify services">Our experts believe the <a class="services-i" href="https://bombaysalonspa.com/blog/Major-Benefits-of-Tinting-Eyelashes-and-Eyebrows">eyebrow tint</a> usually lasts for 4 to 6 weeks and then gradually fades off. Several other factors count such as the type of your skin and the type of the dye. Many women also go for <a href="{{URL::route('eyelashes.view')}}" class="services-i"> eyelash tinting</a> as well  </p>
+                  <p class="text-justify services">Our experts believe the <a class="services-i" href="http://bombaysalonspa.test/blog/Major-Benefits-of-Tinting-Eyelashes-and-Eyebrows">eyebrow tint</a> usually lasts for 4 to 6 weeks and then gradually fades off. Several other factors count such as the type of your skin and the type of the dye. Many women also go for <a href="{{URL::route('eyelashes.view')}}" class="services-i"> eyelash tinting</a> as well  </p>
                   <h3>HOW DOES MICROBLADING WORK?</h3>
                   <p class="text-justify services">Microblading is a semi-permanent cosmetic procedure that fills in thin brow areas with pigments to make them appear fuller. Microblading can last anywhere between a year to three years. Using handheld microblade tools with needles, our experts will make hair-like strokes with a medical-grade pigment on the outer layer of your skin. We also recommend trying eyelash tinting(interlink) along with eyebrow tinting a paring that looks absolutely gorgeous!</p>
             </div>
