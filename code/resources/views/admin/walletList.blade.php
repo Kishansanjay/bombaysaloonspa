@@ -3,24 +3,20 @@
     <div class="wrapper">
         <div class="container-fluid">
 
-            <br>
+            <div class="row align-items-center mb-4">
+                <div class="col-sm-8">
+                    <h4 class="page-title mb-1">Wallet List</h4>
+                    <p class="text-muted mb-0" style="font-size: 13.5px;">Track customer wallet transactions and reward points.</p>
+                </div>
+            </div>
             <!-- end page title -->
 
             <div class="row">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <div class="row mb-2">
-                                <div class="col-lg-12">
-                                    <div class="header-section mb-0">
-                                        <h4>Wallet List</h4>
-                                    </div>
-                                </div>
-                            </div>
-
                             <div class="table-responsive">
-                                <table class="table table-centered table-bordered mb-0" >
-                                    {{--                                <table id="demo-foo-filtering" class="table table-bordered toggle-circle mb-0" data-page-size="50">--}}
+                                <table class="table table-centered table-bordered mb-0">
                                     <thead class="thead">
                                     <tr>
                                         <th>#</th>
@@ -36,26 +32,37 @@
                                     <?php $i=1;?>
                                     @if(isset($data))
                                         @foreach($data as $dt)
+                                            @php
+                                                $userData = \App\Helper\Helper::getUserData($dt->user_id);
+                                                $serviceIds = json_decode($dt->service, true);
+                                                $serviceNames = [];
+                                                if (is_array($serviceIds)) {
+                                                    foreach ($serviceIds as $st) {
+                                                        $svc = \App\Helper\Helper::getServicesName($st);
+                                                        if ($svc && isset($svc->title)) {
+                                                            $serviceNames[] = $svc->title;
+                                                        }
+                                                    }
+                                                }
+                                            @endphp
                                             <tr>
                                                 <td width="2%" class="text-center">{{$i}}</td>
                                                 <td width="5%" class="text-center">{{$dt->created_at}}</td>
-                                                <td width="10%" class="text-center">{{\App\Helper\Helper::getUserData($dt->user_id)->firstname.' '.\App\Helper\Helper::getUserData($dt->user_id)->lastname}}</td>
+                                                <td width="10%" class="text-center">{{ $userData ? trim($userData->firstname.' '.$userData->lastname) : '-' }}</td>
                                                 <td width="15%" class="text-center">
-                                                    @foreach(json_decode($dt->service, true) as $st)
-                                                        {{\App\Helper\Helper::getServicesName($st)->title.' ,'}}
-                                                    @endforeach
+                                                    {{ count($serviceNames) ? implode(', ', $serviceNames) : '-' }}
                                                 </td>
                                                 <td width="5%" class="text-center">{{$dt->amount}}</td>
                                                 <td width="5%" class="text-center">{{$dt->cashtype}}</td>
 
                                                 <td width="5%" class="text-center">
-                                                    <a href="{{route('signin.edit',[$dt->id])}}" class="action-icon btn btn-icons EditButton"> <i class="mdi mdi-square-edit-outline mr-0"></i></a>
+                                                    <a href="{{route('signin.edit',[$dt->id])}}" class="action-icon btn btn-icons EditButton" title="Edit"> <i class="mdi mdi-square-edit-outline mr-0"></i></a>
 
                                                     <form class="DELETEFORM" style="display:inline-block;">
                                                         @method('DELETE')
                                                         @csrf
                                                         <input type="hidden" name="url" value="{{URL::route('signin.destroy',$dt->id)}}">
-                                                        <button type="submit" class="action-icon btn btn-icons"><i class="mdi mdi-delete mr-0"></i></button>
+                                                        <button type="submit" class="action-icon btn btn-icons" title="Delete"><i class="mdi mdi-delete mr-0"></i></button>
                                                     </form>
                                                 </td>
                                             </tr>
@@ -66,9 +73,9 @@
                                 </table>
                             </div>
 
-                            <ul class="pagination pagination-rounded justify-content-end my-2">
+                            <div class="d-flex justify-content-end mt-3">
                                 {{ $data->links() }}
-                            </ul>
+                            </div>
 
                         </div> <!-- end card-body-->
                     </div> <!-- end card-->
@@ -79,15 +86,6 @@
         </div> <!-- end container -->
     </div>
     <!-- end wrapper -->
-
-    {{----------------------------------------Category Modal---------------------------------}}
-    {{--    <a href="#app-modal" id="CustomId" class="btn btn-danger waves-effect waves-light" data-animation="fadein" data-plugin="custommodal" data-overlaycolor="#38414a" style="display: none"></a>--}}
-    {{--    <div id="app-modal" class="modal-demo ">--}}
-
-    {{--    </div>--}}
-
-
-
 
 @endsection
 @section('stylesheetsection')
@@ -113,12 +111,13 @@
 
         $(".status").on('change',function(e){
             $.post('{{route('signin.status')}}',{id:$(this).val(),_token:'{{ csrf_token() }}'},function(data) {
+            }).fail(function () {
+                $.NotificationApp.send("Error !", "Unable to update status. Please try again.", "top-right", "#3b98b5", "error");
             });
         });
 
         var keys={};
         $(document).keydown(function (e) {
-            //alert(e.which);
             if(e.which==27){ location.href='{{route('Dashboard')}}'; }
             // Shortcut Link
             keys[e.which] = true;
@@ -127,47 +126,52 @@
                 delete keys[78];
                 delete keys[18];
             }
+        }).keyup(function (e) {
+            delete keys[e.which];
         });
 
         /////////////////////////////////////// Delete Form ///////////////////////////////////////
-        $(".DELETEFORM").on('submit',(function(e) {
-            //console.log(e);
-            if(e.isDefaultPrevented())
-            {}
-            else
-            {
-                if(!confirm('Are sure you want to delete ?')){
-                    return false;
-                }
-                var url = $(this).find("input[name=url]").val();
-                e.preventDefault();
-                $.ajax({
-                    url:url, // Url to which the request is send
-                    type: "POST",             // Type of request to be send, called as method
-                    data:new FormData(this), // Data sent to server, a set of key/value pairs (i.e. form fields and values)
-                    contentType: false,       // The content type used when sending data to the server.
-                    cache:false,             // To unable request pages to be cached
-                    processData:false,        // To send DOMDocument or non processed data file it is set to false
-                    success: function(data)   // A function to be called if request succeeds
-                    {
-                        if(data['status']){
-                            $.NotificationApp.send("Congratulation !", data.message, "top-right", "#3b98b5", "success");
-                            setTimeout(function(e){
-                                window.location.href = '{{route('signin.index')}}';
-                            },1000);
+        $(".DELETEFORM").on('submit',function(e) {
+            e.preventDefault();
+            if(!confirm('Are sure you want to delete ?')){
+                return false;
+            }
+            var $form = $(this);
+            var $btn = $form.find('button[type="submit"]');
+            var url = $form.find("input[name=url]").val();
+            $btn.prop('disabled', true);
+
+            $.ajax({
+                url:url,
+                type: "POST",
+                data:new FormData(this),
+                contentType: false,
+                cache:false,
+                processData:false,
+                success: function(data)
+                {
+                    if(data['status']){
+                        $.NotificationApp.send("Congratulation !", data.message, "top-right", "#3b98b5", "success");
+                        setTimeout(function(e){
+                            window.location.href = '{{route('signin.index')}}';
+                        },1000);
+                    }else{
+                        $btn.prop('disabled', false);
+                        if(data['statusCode']=='101'){
+                            $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
+                        }else if(data['statusCode']=='102'){
+                            $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5", "error");
                         }else{
-                            if(data['statusCode']=='101'){
-                                $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
-                            }else if(data['statusCode']=='102'){
-                                $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5", "error");
-                            }else{
-                                $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
-                            }
+                            $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                         }
                     }
-                });
-            }
-        }));
+                },
+                error: function() {
+                    $btn.prop('disabled', false);
+                    $.NotificationApp.send("Error !", "Unable to delete wallet entry. Please try again.", "top-right", "#3b98b5", "error");
+                }
+            });
+        });
 
         setTimeout(function(){
             location.reload();

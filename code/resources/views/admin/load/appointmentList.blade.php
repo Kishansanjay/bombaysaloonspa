@@ -3,33 +3,30 @@
     <div class="wrapper">
         <div class="container-fluid">
 
-            <br>
+            <!-- Page Header -->
+            <div class="row align-items-center mb-4">
+                <div class="col-sm-8">
+                    <h4 class="page-title mb-0">Appointment List</h4>
+                </div>
+            </div>
             <!-- end page title -->
 
             <div class="row">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <div class="row mb-2">
-                                <div class="col-lg-12">
-                                    <div class="header-section mb-0">
-                                        <h4>Appointment List</h4>
-                                    </div>
-                                </div>
-                            </div>
 
-
-                            <div class="form-group row">
+                            <div class="form-row align-items-end mb-3">
                                 <div class="form-group col-md-2">
-                                    <label for="inputCity" class="col-form-label">FROM DATE<span style="color:red;">*</span></label>
+                                    <label for="from_date" class="col-form-label">FROM DATE <span class="text-danger">*</span></label>
                                     <input type="date" name="from_date" id="from_date" class="form-control" value="{{date("Y-m-01")}}" required>
                                 </div>
                                 <div class="form-group col-md-2">
-                                    <label for="inputZip" class="col-form-label">TO DATE<span style="color:red;">*</span></label>
+                                    <label for="to_date" class="col-form-label">TO DATE <span class="text-danger">*</span></label>
                                     <input type="date" name="to_date" id="to_date" class="form-control" value="{{date("Y-m-t")}}" required>
                                 </div>
                                 <div class="form-group col-md-2">
-                                    <label for="inputZip" class="col-form-label">STORE</label>
+                                    <label for="store" class="col-form-label">STORE</label>
                                     <select class="form-control" name="store" id="store">
                                         <option value="">---Select Store---</option>
                                         @foreach(\App\Helper\Helper::getStoreList() as $st)
@@ -38,7 +35,7 @@
                                     </select>
                                 </div>
                                 <div class="form-group col-md-2">
-                                    <label for="inputZip" class="col-form-label">STATUS</label>
+                                    <label for="type" class="col-form-label">STATUS</label>
                                     <select class="form-control aptType" name="type" id="type" required style="cursor: pointer;">
                                         <option value="">---ALL---</option>
                                         <option value="Confirm">Confirm</option>
@@ -48,8 +45,8 @@
                                     </select>
                                 </div>
 
-                                <div class="form-group col-md-3" style="margin: 25px 0px 0px 5px;">
-                                    <button type="button" class="btn btn-info waves-effect waves-light dateSearch" >Search</button>
+                                <div class="form-group col-md-3">
+                                    <button type="button" class="btn btn-info waves-effect waves-light dateSearch"><i class="fe-search mr-1"></i> Search</button>
                                 </div>
 
                             </div>
@@ -99,7 +96,7 @@
     <script src="{{asset('panel/assets/libs/custombox/custombox.min.js')}}"></script>
     <script>
 
-        $(".status").on('change',function(e){
+        $(document).on('change', '.status', function(e){
             $.post('{{route('appointment.status')}}',{id:$(this).val(),_token:'{{ csrf_token() }}'},function(data) {
             });
         });
@@ -147,19 +144,22 @@
 
 
         $(document).on('click', '.pagination a', function (e) {
-            event.preventDefault();
+            e.preventDefault();
             var page = $(this).attr('href').split('page=')[1];
             // alert(all[0]);
             fetch_data(page,all[0],all[1],all[2],all[3]);
         });
 
         function fetch_data(page,text,filter,storeid,status) {
-            var url = window.location.href;
+            var url = window.location.href.split('?')[0];
             url = url.replace('appointment','');
             $.ajax({
                 url: url+"appointment/pagination/fetch_data?page=" + page +"&text="+text+"&filter="+filter+"&storeid="+storeid+"&status="+status,
                 success: function (data) {
                     $('#Loaddata').html(data);
+                },
+                error: function () {
+                    $.NotificationApp.send("Error !", "Failed to load appointment data.", "top-right", "#3b98b5", "error");
                 }
             });
         }
@@ -181,17 +181,17 @@
 
 
         /////////////////////////////////////// Delete Form ///////////////////////////////////////
-        $(".DELETEFORM").on('submit',(function(e) {
-            //console.log(e);
-            if(e.isDefaultPrevented())
-            {}
-            else
+        $(document).on('submit', '.DELETEFORM', function(e) {
+            if(!e.isDefaultPrevented())
             {
                 if(!confirm('Are sure you want to delete ?')){
                     return false;
                 }
-                var url = $(this).find("input[name=url]").val();
+                var $form = $(this);
+                var $btn = $form.find('button[type="submit"]');
+                var url = $form.find("input[name=url]").val();
                 e.preventDefault();
+                $btn.prop('disabled', true);
                 $.ajax({
                     url:url, // Url to which the request is send
                     type: "POST",             // Type of request to be send, called as method
@@ -207,6 +207,7 @@
                                 window.location.href = '{{route('appointment.index')}}';
                             },1000);
                         }else{
+                            $btn.prop('disabled', false);
                             if(data['statusCode']=='101'){
                                 $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                             }else if(data['statusCode']=='102'){
@@ -215,10 +216,15 @@
                                 $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                             }
                         }
+                    },
+                    error: function()
+                    {
+                        $btn.prop('disabled', false);
+                        $.NotificationApp.send("Error !", "Something went wrong. Please try again.", "top-right", "#3b98b5", "error");
                     }
                 });
             }
-        }));
+        });
     </script>
 
 @endsection

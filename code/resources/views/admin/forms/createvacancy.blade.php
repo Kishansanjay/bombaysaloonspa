@@ -1,197 +1,223 @@
 @extends('admin.layout.app')
 @section('content')
-<meta name="csrf-token" content="{{ csrf_token() }}" />
-    <div class="card">
-                            <div class="card-body">
-                                <h4 class="header-title">Bootstrap Validation (Tooltips)</h4>
-                                <p class="sub-header">If your form layout allows it, you can swap the <code>.{valid|invalid}-feedback</code>
-                                    classes for <code>.{valid|invalid}-tooltip</code> classes to display validation feedback
-                                    in a styled tooltip.</p>
+    <div class="wrapper">
+        <div class="container-fluid">
 
-                                 <form name="CreateVacancyfdfd" id="CreateVacancyForm" method="post">
-                                     @csrf
-                                     <div class="row">
-                                    <div class="col-md-4">
-                                        <label for="validationTooltip01">Role</label>
-                                        <input type="text" class="form-control" id="txtRole" placeholder="Role" name="Role" >
-                                        <div class="invalid-tooltip">
-                                            Please enter Role.
+            <!-- Page Header -->
+            <div class="row align-items-center mb-4">
+                <div class="col-sm-8">
+                    <h4 class="page-title mb-1">Vacancies</h4>
+                    <p class="text-muted mb-0" style="font-size: 13.5px;">
+                        Create and manage open job vacancies shown on the career page.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Create Vacancy Form -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card mb-4">
+                        <div class="card-body">
+                            <h5 class="header-title mb-3">Create Vacancy</h5>
+
+                            <form name="CreateVacancyfdfd" id="CreateVacancyForm" class="needs-validation" method="post" novalidate>
+                                @csrf
+                                <div class="form-row align-items-end">
+                                    <div class="form-group col-md-4">
+                                        <label for="txtRole">Role <span class="text-danger">*</span></label>
+                                        <input type="text" class="form-control" id="txtRole" placeholder="Role" name="Role" required>
+                                        <div class="invalid-feedback">
+                                            Please enter role.
                                         </div>
                                     </div>
-                                    <div class="col-md-2">
-                                        <label for="validationTooltip02">Function</label>
-                                        <input type="text" class="form-control" id="txtFunction" placeholder="Function" name="Function"  >
-                                        <div class="invalid-tooltip">
-                                            Please enter Function.
-                                        </div>
+                                    <div class="form-group col-md-2">
+                                        <label for="txtFunction">Function</label>
+                                        <input type="text" class="form-control" id="txtFunction" placeholder="Function" name="Function">
                                     </div>
-                                    <div class="col-md-2">
-                                        <label for="validationTooltip03">Job Type</label>
-                                        <input type="text" class="form-control" id="txtJobType" placeholder="JobType" name="JobType" >
-                                        <div class="invalid-tooltip">
-                                            Please provide Job Type.
-                                        </div>
+                                    <div class="form-group col-md-2">
+                                        <label for="txtJobType">Job Type</label>
+                                        <input type="text" class="form-control" id="txtJobType" placeholder="Job Type" name="JobType">
                                     </div>
-                                    <div class="col-md-2">
-                                        <label for="validationTooltip04">Location</label>
-                                        <input type="text" class="form-control" id="txtLocation" placeholder="Location"  name="Location" >
-                                        <div class="invalid-tooltip">
-                                            Please provide Location.
-                                        </div>
+                                    <div class="form-group col-md-2">
+                                        <label for="txtLocation">Location</label>
+                                        <input type="text" class="form-control" id="txtLocation" placeholder="Location" name="Location">
                                     </div>
-                                    <input type="submit" class="btn btn-primary" id="btnSaveVacancy" value="Submit" /> 
+                                    <div class="form-group col-md-2">
+                                        <button type="submit" class="btn btn-primary btn-block waves-effect waves-light" id="btnSaveVacancy">
+                                            Submit
+                                        </button>
                                     </div>
-                                </form>
-                                <br/>
-                                <br/>
-                                 <div class="table-responsive">
-                                {{--                                <table class="table table-centered table-bordered mb-0" >--}}
-                                <table id="demo-foo-filtering" class="table table-bordered toggle-circle mb-0" data-page-size="50">
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Vacancy List -->
+            <div class="row">
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-body">
+                            <h5 class="header-title mb-3">Vacancy List</h5>
+
+                            <div class="table-responsive">
+                                <table id="demo-foo-filtering" class="table table-bordered table-hover toggle-circle mb-0" data-page-size="50">
                                     <thead class="thead">
-                                    <tr>
-                                        <th>#</th>
-                                        <th>Role</th>
-                                        <th>Function</th>
-                                        <th>Job Type </th>
-                                        <th>Location</th>
-                                        <th>ACTION</th>
-                                    </tr>
+                                        <tr>
+                                            <th class="text-center">#</th>
+                                            <th class="text-center">Role</th>
+                                            <th class="text-center">Function</th>
+                                            <th class="text-center">Job Type</th>
+                                            <th class="text-center">Location</th>
+                                            <th class="text-center">Action</th>
+                                        </tr>
                                     </thead>
                                     <tbody>
-                                    <?php $i=1;?>
-                                    @if(isset($data))
-                                        @foreach($data as $dt)
+                                        @if (isset($data) && count($data) > 0)
+                                            @foreach ($data as $dt)
+                                                <tr>
+                                                    <td width="5%" class="text-center">{{ $dt->Id }}</td>
+                                                    <td width="25%" class="text-center">{{ $dt->Role }}</td>
+                                                    <td width="20%" class="text-center">{{ $dt->Function }}</td>
+                                                    <td width="20%" class="text-center">{{ $dt->JobType }}</td>
+                                                    <td width="20%" class="text-center">{{ $dt->Location }}</td>
+                                                    <td width="10%" class="text-center text-nowrap">
+                                                        <form class="DELETEFORM d-inline-block">
+                                                            @method('DELETE')
+                                                            @csrf
+                                                            <input type="hidden" name="url" value="{{ URL::route('Vacancy.DeleteVacancy', $dt->Id) }}">
+                                                            <button type="submit" class="action-icon btn btn-icons" title="Delete">
+                                                                <i class="mdi mdi-delete mr-0"></i>
+                                                            </button>
+                                                        </form>
+                                                    </td>
+                                                </tr>
+                                            @endforeach
+                                        @else
                                             <tr>
-                                                <td width="2%" class="text-center">{{$dt->Id}}</td>
-                                                <td width="10%" class="text-center">{{$dt->Role}}</td>
-                                                <td width="5%" class="text-center">{{$dt->Function}}</td>
-                                                <td width="5%" class="text-center">{{$dt->JobType}}</td>
-                                                <td width="5%" class="text-center">{{$dt->Location}}</td>
-
-                                                <td width="5%" class="text-center">
-                                                    <form class="DELETEFORM" style="display:inline-block;">
-                                                        @method('DELETE')
-                                                        @csrf
-                                                        <input type="hidden" name="url" value="{{URL::route('Vacancy.DeleteVacancy',$dt->Id)}}">
-                                                        <button type="submit" class="action-icon btn btn-icons"><i class="mdi mdi-delete mr-0"></i></button>
-                                                    </form>
-                                                    
-                                                </td>
-
+                                                <td colspan="6" class="text-center text-muted py-4">No vacancies found.</td>
                                             </tr>
-                                            <?php $i++;?>
-                                        @endforeach
-                                    @endif
+                                        @endif
                                     </tbody>
                                     <tfoot>
-                                    <tr class="active">
-                                        <td colspan="13">
-                                            <div class="text-right">
-                                                <ul class="pagination pagination-rounded justify-content-end footable-pagination m-t-10 mb-0"></ul>
-                                            </div>
-                                        </td>
-                                    </tr>
+                                        <tr class="active">
+                                            <td colspan="6">
+                                                <div class="text-right">
+                                                    <ul class="pagination pagination-rounded justify-content-end footable-pagination m-t-10 mb-0"></ul>
+                                                </div>
+                                            </td>
+                                        </tr>
                                     </tfoot>
                                 </table>
                             </div>
-                            </div> <!-- end card-body-->
-                        </div>
-                        
-        
-@endsection
-@section('stylesheetsection')
-    <link href="{{ asset('panel/assets/libs/select2-4.0.3/dist/css/select2.min.css') }}" rel="stylesheet">
-    <link href="{{asset('/panel/assets/libs/dropzone/dropzone.min.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{asset('/panel/assets/libs/dropify/dropify.min.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{asset('panel/assets/libs/custombox/custombox.min.css')}}" rel="stylesheet">
-@endsection
-@section('scriptsection')
-    <script src="{{ asset('panel/assets/libs/select2-4.0.3/dist/js/select2.min.js') }}"></script>
-    <!-- Plugins js -->
-    <script src="{{asset('/panel/assets/libs/dropzone/dropzone.min.js')}}"></script>
-    <script src="{{asset('/panel/assets/libs/dropify/dropify.min.js')}}"></script>
-    <!-- Init js-->
-    <script src="{{asset('/panel/assets/js/pages/form-fileuploads.init.js')}}"></script>
-    <!-- Plugin js-->
-    <script src="{{asset('/panel/assets/libs/parsleyjs/parsley.min.js')}}"></script>
-    <!-- Validation init js-->
-    <script src="{{asset('/panel/assets/js/pages/form-validation.init.js')}}"></script>
-    <script src="{{asset('panel/assets/libs/custombox/custombox.min.js')}}"></script>
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+                        </div> <!-- end card-body-->
+                    </div> <!-- end card-->
+                </div> <!-- end col -->
+            </div>
 
+        </div> <!-- end container -->
+    </div>
+@endsection
+
+@section('stylesheetsection')
+@endsection
+
+@section('scriptsection')
     <script>
-       
-            
-             $("#CreateVacancyForm").on('submit',function(e){
-        if(e.isDefaultPrevented()){
-        }else{
+        $("#CreateVacancyForm").on('submit', function(e) {
             e.preventDefault();
+            var form = this;
+            $(form).addClass('was-validated');
+            if (form.checkValidity() === false) {
+                e.stopPropagation();
+                return false;
+            }
+
+            var $btn = $("#btnSaveVacancy");
+            var originalHtml = $btn.html();
+            $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin mr-1"></i> Saving...');
+
             $.ajax({
-                url : '{{route('Vacancy.CreateVacancy')}}',
-                type : 'post',
-                data : new FormData(this),
-                contentType : false,
-                cache : false,
-                processData : false,
-                success : function (data) {
-                    if(data['status']){
-                        alert("Congratulation !");
-                        setTimeout(function(e){
-                            window.location.href = '{{route('appointment.Vacancy')}}';
-                        },1000);
-                    }else{
-                        if(data['statusCode']=='101'){
-                            alert("Warning !");
-                        }else if(data['statusCode']=='102'){
-                            alert("Error !");
+                url: '{{ route('Vacancy.CreateVacancy') }}',
+                type: 'POST',
+                data: new FormData(form),
+                contentType: false,
+                cache: false,
+                processData: false,
+                success: function(data) {
+                    if (data['status']) {
+                        $.NotificationApp.send("Congratulation !", data.message || "Vacancy added successfully!",
+                            "top-right", "#3b98b5", "success");
+                        setTimeout(function() {
+                            window.location.href = '{{ route('appointment.Vacancy') }}';
+                        }, 1000);
+                    } else {
+                        $btn.prop('disabled', false).html(originalHtml);
+                        if (data['statusCode'] == '101') {
+                            $.NotificationApp.send("Warning !", data.message || "Please check required fields.",
+                                "top-right", "#3b98b5", "warning");
+                        } else if (data['statusCode'] == '102') {
+                            $.NotificationApp.send("Error !", data.message || "Failed to create vacancy.",
+                                "top-right", "#3b98b5", "error");
+                        } else {
+                            $.NotificationApp.send("Warning !", data.message || "Something went wrong.",
+                                "top-right", "#3b98b5", "warning");
                         }
                     }
                 },
-                error: function(xhr){
-                    if(xhr.status == 500){
-                        alert("Error !");
-                    }
+                error: function(xhr) {
+                    $btn.prop('disabled', false).html(originalHtml);
+                    var errMsg = (xhr.responseJSON && xhr.responseJSON.message)
+                        ? xhr.responseJSON.message
+                        : 'Something went wrong. Please try again.';
+                    $.NotificationApp.send("Error !", errMsg, "top-right", "#3b98b5", "error");
                 }
             });
-        }
-    });
-         $(".DELETEFORM").on('submit',(function(e) {
-            //console.log(e);
-            if(e.isDefaultPrevented())
-            {}
-            else
-            {
-                if(!confirm('Are sure you want to delete ?')){
-                    return false;
-                }
-                var url = $(this).find("input[name=url]").val();
-                e.preventDefault();
-                $.ajax({
-                    url:url, // Url to which the request is send
-                    type: "POST",             // Type of request to be send, called as method
-                    data:new FormData(this), // Data sent to server, a set of key/value pairs (i.e. form fields and values)
-                    contentType: false,       // The content type used when sending data to the server.
-                    cache:false,             // To unable request pages to be cached
-                    processData:false,        // To send DOMDocument or non processed data file it is set to false
-                    success: function(data)   // A function to be called if request succeeds
-                    {
-                        if(data['status']){
-                           alert("Congratulation ! Record Deleted Successfully");
-                            setTimeout(function(e){
-                                window.location.href = '{{route('appointment.Vacancy')}}';
-                            },1000);
-                        }else{
-                            if(data['statusCode']=='101'){
-                                alert("Warning !"+data.message);
-                            }else if(data['statusCode']=='102'){
-                                alert("Error !"+data.message);
-                            }else{
-                                alert("Warning ! "+data.message);
-                            }
+        });
+
+        $(".DELETEFORM").on('submit', function(e) {
+            e.preventDefault();
+            if (!confirm('Are you sure you want to delete ?')) {
+                return false;
+            }
+            var $form = $(this);
+            var $btn = $form.find('button[type="submit"]');
+            var originalHtml = $btn.html();
+            var url = $form.find("input[name=url]").val();
+            $btn.prop('disabled', true).html('<i class="mdi mdi-loading mdi-spin mr-0"></i>');
+
+            $.ajax({
+                url: url,
+                type: "POST",
+                data: new FormData(this),
+                contentType: false,
+                cache: false,
+                processData: false,
+                success: function(data) {
+                    if (data['status']) {
+                        $.NotificationApp.send("Congratulation !", data.message || "Record Deleted Successfully",
+                            "top-right", "#3b98b5", "success");
+                        setTimeout(function() {
+                            window.location.href = '{{ route('appointment.Vacancy') }}';
+                        }, 1000);
+                    } else {
+                        $btn.prop('disabled', false).html(originalHtml);
+                        if (data['statusCode'] == '101') {
+                            $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
+                        } else if (data['statusCode'] == '102') {
+                            $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5", "error");
+                        } else {
+                            $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                         }
                     }
-                });
-            }
-        }));
+                },
+                error: function() {
+                    $btn.prop('disabled', false).html(originalHtml);
+                    $.NotificationApp.send("Error !", "Unable to delete vacancy. Please try again.",
+                        "top-right", "#3b98b5", "error");
+                }
+            });
+        });
     </script>
-@endsection  
+@endsection

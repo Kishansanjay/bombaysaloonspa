@@ -1,165 +1,201 @@
 @extends('admin.layout.app')
 
 @section('content')
-
     <div class="wrapper">
         <div class="container-fluid">
-            <form id="BLOGFORM" >
+
+            <!-- Page Header -->
+            <div class="row align-items-center mb-4">
+                <div class="col-sm-8">
+                    <h4 class="page-title mb-0">Edit SignIn</h4>
+                </div>
+                <div class="col-sm-4 text-sm-right mt-2 mt-sm-0">
+                    <a href="{{ route('signin.index') }}" class="btn btn-light border waves-effect">
+                        <i class="fe-arrow-left mr-1"></i> Back to SignIn List
+                    </a>
+                </div>
+            </div>
+            <!-- end page title -->
+
+            <form id="BLOGFORM">
                 @csrf
-                @if(isset($data))@method('PUT')@endif
-                <br>
+                @if (isset($data))
+                    @method('PUT')
+                @endif
+
                 <div class="row">
                     <div class="col-lg-6">
-                        <div class="card-box">
-                            <h5 class="text-uppercase bg-light p-2 mt-0 mb-3">Customer Info</h5>
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="text-uppercase bg-light p-2 mt-0 mb-3 rounded">Customer Info</h5>
 
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Customer Name <span class="text-danger"></span></label>
-                                    <input type="text" name="name" id="name" class="form-control" value="@if(isset($data)){{$data->name}}@endif" readonly>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="name">Customer Name</label>
+                                        <input type="text" name="name" id="name" class="form-control"
+                                            value="{{ isset($data) ? $data->name : '' }}" readonly>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="mobile">Mobile No.</label>
+                                        <input type="text" name="mobile" id="mobile" class="form-control"
+                                            value="{{ isset($data) ? $data->phone_number : '' }}" readonly>
+                                    </div>
                                 </div>
 
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Mobile No. <span class="text-danger"></span></label>
-                                    <input type="text" name="mobile" id="mobile" class="form-control"  value="@if(isset($data)){{$data->phone_number}}@endif" readonly>
-                                </div>
-                            </div>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6 mb-md-0">
+                                        <label for="date">CheckIn Date</label>
+                                        <input type="text" name="date" id="date" class="form-control"
+                                            value="{{ isset($data) ? $data->res_date : '' }}" readonly>
+                                    </div>
 
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">CheckIn Date <span class="text-danger"></span></label>
-                                    <input type="text" name="date" id="date" class="form-control" value="@if(isset($data)){{$data->res_date}}@endif" readonly>
-                                </div>
-
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Store <span class="text-danger"></span></label>
-                                    <input type="text" name="store" id="store" class="form-control"  value="@if(isset($data)){{\App\Helper\Helper::getStoreName($data->store)->store_no}}@endif" readonly>
-                                </div>
-                            </div>
-
-                        </div> <!-- end card-box -->
-
-                        <div class="card-box">
-                            <h5 class="text-uppercase mt-0 mb-3 bg-light p-2">Details</h5>
-
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Store </label>
-                                    <select class="form-control select2" name="store" id="store" disabled>
-                                        <option value="">---Select Store---</option>
-                                        @foreach(\App\Helper\Helper::getStoreList() as $st)
-                                            <option value="{{$st->id}}" @if(isset($data)) @if($data->store == $st->id) selected @endif @endif>{{$st->title}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Service By(Stylist) </label>
-                                    <select class="form-control select2" name="stylist" id="stylist">
-                                        <option value="">---Select Stylist---</option>
-                                        @foreach(\App\Helper\Helper::getStylistList() as $st)
-                                            <option value="{{$st->id}}" @if(isset($data)) @if($data->stylist == $st->id) selected @endif @endif>{{$st->name}}</option>
-                                        @endforeach
-                                    </select>
+                                    <div class="form-group col-md-6 mb-0">
+                                        <label for="store_no_display">Store</label>
+                                        <input type="text" id="store_no_display" class="form-control"
+                                            value="{{ isset($data) ? optional(\App\Helper\Helper::getStoreName($data->store))->store_no : '' }}"
+                                            readonly>
+                                    </div>
                                 </div>
                             </div>
+                        </div> <!-- end card -->
 
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Appointment <span class="text-danger"></span></label>
-                                    <select class="form-control select2" name="appointment" id="appointment" disabled>
-                                        <option value="Yes" @if(isset($data)) @if($data->appointment == 'Yes') selected @endif @endif>Yes</option>
-                                        <option value="No" @if(isset($data)) @if($data->appointment == 'No') selected @endif @endif>No</option>
-                                    </select>
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="text-uppercase mt-0 mb-3 bg-light p-2 rounded">Details</h5>
+
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="store">Store</label>
+                                        <select class="form-control select2" name="store" id="store" disabled>
+                                            <option value="">---Select Store---</option>
+                                            @foreach (\App\Helper\Helper::getStoreList() as $st)
+                                                <option value="{{ $st->id }}"
+                                                    {{ isset($data) && $data->store == $st->id ? 'selected' : '' }}>{{ $st->title }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="stylist">Service By (Stylist)</label>
+                                        <select class="form-control select2" name="stylist" id="stylist">
+                                            <option value="">---Select Stylist---</option>
+                                            @foreach (\App\Helper\Helper::getStylistList() as $st)
+                                                <option value="{{ $st->id }}"
+                                                    {{ isset($data) && $data->stylist == $st->id ? 'selected' : '' }}>{{ $st->name }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
 
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Stylist Done By <span class="text-danger"></span></label>
-                                    <select class="form-control select2" name="done_by" id="done_by">
-                                        <option value="1" @if(isset($data)) @if($data->done_by == '1') selected @endif @endif>Yes</option>
-                                        <option value="0" @if(isset($data)) @if($data->done_by == '0') selected @endif @endif>No</option>
-                                    </select>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6 mb-md-0">
+                                        <label for="appointment">Appointment</label>
+                                        <select class="form-control select2" name="appointment" id="appointment" disabled>
+                                            <option value="Yes"
+                                                {{ isset($data) && $data->appointment == 'Yes' ? 'selected' : '' }}>Yes</option>
+                                            <option value="No"
+                                                {{ isset($data) && $data->appointment == 'No' ? 'selected' : '' }}>No</option>
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-6 mb-0">
+                                        <label for="done_by">Stylist Done By</label>
+                                        <select class="form-control select2" name="done_by" id="done_by">
+                                            <option value="1"
+                                                {{ isset($data) && $data->done_by == '1' ? 'selected' : '' }}>Yes</option>
+                                            <option value="0"
+                                                {{ isset($data) && $data->done_by == '0' ? 'selected' : '' }}>No</option>
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-
-                        </div> <!-- end col-->
-
+                        </div> <!-- end card -->
                     </div> <!-- end col -->
 
                     <div class="col-lg-6">
+                        @php
+                            $c1 = isset($data) ? (json_decode($data->new_services, true) ?? []) : [];
+                        @endphp
 
-                        @if(isset($data))
-                            <?php
-                            $c1 = json_decode($data->new_services, true);
-                            ?>
-                        @endif
+                        <div class="card mb-4">
+                            <div class="card-body">
+                                <h5 class="text-uppercase mt-0 mb-3 bg-light p-2 rounded">Services</h5>
 
-                        <div class="card-box">
-                            <h5 class="text-uppercase mt-0 mb-3 bg-light p-2">Services</h5>
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Threading </label>
-                                    <select class="form-control select2" multiple="multiple" name="services[]" id="services">
-                                        @foreach(\App\Helper\Helper::getServicesList(1) as $st)
-                                            <option value="{{$st->id}}" @if(isset($data)) @if(!empty($c1)) @if(in_array($st->id,$c1)) selected @endif @endif @endif>{{$st->title}}</option>
-                                        @endforeach
-                                    </select>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="services_threading">Threading</label>
+                                        <select class="form-control select2" multiple="multiple" name="services[]"
+                                            id="services_threading">
+                                            @foreach (\App\Helper\Helper::getServicesList(1) as $st)
+                                                <option value="{{ $st->id }}"
+                                                    {{ !empty($c1) && in_array($st->id, $c1) ? 'selected' : '' }}>{{ $st->title }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="services_waxing">Waxing</label>
+                                        <select class="form-control select2" multiple="multiple" name="services[]"
+                                            id="services_waxing">
+                                            @foreach (\App\Helper\Helper::getServicesList(2) as $st)
+                                                <option value="{{ $st->id }}"
+                                                    {{ !empty($c1) && in_array($st->id, $c1) ? 'selected' : '' }}>{{ $st->title }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
 
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Waxing </label>
-                                    <select class="form-control select2" multiple="multiple" name="services[]" id="services">
-                                        @foreach(\App\Helper\Helper::getServicesList(2) as $st)
-                                            <option value="{{$st->id}}" @if(isset($data)) @if(!empty($c1)) @if(in_array($st->id,$c1)) selected @endif @endif @endif>{{$st->title}}</option>
-                                        @endforeach
-                                    </select>
+                                <div class="form-row">
+                                    <div class="form-group col-md-6">
+                                        <label for="services_facial">Facial</label>
+                                        <select class="form-control select2" multiple="multiple" name="services[]"
+                                            id="services_facial">
+                                            @foreach (\App\Helper\Helper::getServicesList(3) as $st)
+                                                <option value="{{ $st->id }}"
+                                                    {{ !empty($c1) && in_array($st->id, $c1) ? 'selected' : '' }}>{{ $st->title }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-6">
+                                        <label for="services_hair">Hair</label>
+                                        <select class="form-control select2" multiple="multiple" name="services[]"
+                                            id="services_hair">
+                                            @foreach (\App\Helper\Helper::getServicesList(4) as $st)
+                                                <option value="{{ $st->id }}"
+                                                    {{ !empty($c1) && in_array($st->id, $c1) ? 'selected' : '' }}>{{ $st->title }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+                                </div>
+
+                                <div class="form-row">
+                                    <div class="form-group col-md-6 mb-md-0">
+                                        <label for="services_henna">Henna Tattoo</label>
+                                        <select class="form-control select2" multiple="multiple" name="services[]"
+                                            id="services_henna">
+                                            @foreach (\App\Helper\Helper::getServicesList(5) as $st)
+                                                <option value="{{ $st->id }}"
+                                                    {{ !empty($c1) && in_array($st->id, $c1) ? 'selected' : '' }}>{{ $st->title }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
+
+                                    <div class="form-group col-md-6 mb-0">
+                                        <label for="services_other">Other</label>
+                                        <select class="form-control select2" multiple="multiple" name="services[]"
+                                            id="services_other">
+                                            @foreach (\App\Helper\Helper::getServicesList(6) as $st)
+                                                <option value="{{ $st->id }}"
+                                                    {{ !empty($c1) && in_array($st->id, $c1) ? 'selected' : '' }}>{{ $st->title }}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
                                 </div>
                             </div>
-
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Facial </label>
-                                    <select class="form-control select2" multiple="multiple" name="services[]" id="services">
-                                        @foreach(\App\Helper\Helper::getServicesList(3) as $st)
-                                            <option value="{{$st->id}}" @if(isset($data)) @if(!empty($c1)) @if(in_array($st->id,$c1)) selected @endif @endif @endif>{{$st->title}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Hair </label>
-                                    <select class="form-control select2" multiple="multiple" name="services[]" id="services">
-                                        @foreach(\App\Helper\Helper::getServicesList(4) as $st)
-                                            <option value="{{$st->id}}" @if(isset($data)) @if(!empty($c1)) @if(in_array($st->id,$c1)) selected @endif @endif @endif>{{$st->title}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-
-                            <div class="form-row">
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Henna Tattoo </label>
-                                    <select class="form-control select2" multiple="multiple" name="services[]" id="services">
-                                        @foreach(\App\Helper\Helper::getServicesList(5) as $st)
-                                            <option value="{{$st->id}}" @if(isset($data)) @if(!empty($c1)) @if(in_array($st->id,$c1)) selected @endif @endif @endif>{{$st->title}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-
-                                <div class="form-group col-md-6">
-                                    <label for="product-name">Other </label>
-                                    <select class="form-control select2" multiple="multiple" name="services[]" id="services">
-                                        @foreach(\App\Helper\Helper::getServicesList(6) as $st)
-                                            <option value="{{$st->id}}" @if(isset($data)) @if(!empty($c1)) @if(in_array($st->id,$c1)) selected @endif @endif @endif>{{$st->title}}</option>
-                                        @endforeach
-                                    </select>
-                                </div>
-                            </div>
-
-
-                        </div> <!-- end col-->
-
-                    </div> <!-- end col-->
+                        </div> <!-- end card -->
+                    </div> <!-- end col -->
                 </div>
                 <!-- end row -->
 
@@ -167,99 +203,81 @@
                     <div class="col-12">
                         <div class="text-center mb-3">
                             <button type="submit" class="btn w-sm btn-success waves-effect waves-light">Save</button>
-                            <button type="button" class="btn w-sm btn-danger waves-effect waves-light">Delete</button>
+                            <a href="{{ route('signin.index') }}" class="btn w-sm btn-danger waves-effect waves-light ml-2">Cancel</a>
                         </div>
                     </div> <!-- end col -->
                 </div>
                 <!-- end row -->
-
             </form>
+
         </div> <!-- end container -->
     </div>
-
 @endsection
 
-
 @section('stylesheetsection')
-    <!-- Plugins css-->
-    <link href="{{ asset('panel/assets/libs/select2-4.0.3/dist/css/select2.min.css') }}" rel="stylesheet">
-    <link href="{{asset('panel/assets/libs/select2/select2.min.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{asset('panel/assets/libs/summernote/summernote-bs4.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{asset('panel/assets/libs/dropzone/dropzone.min.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{asset('panel/assets/libs/bootstrap-datepicker/bootstrap-datepicker.min.css')}}" rel="stylesheet" type="text/css" />
-    {{--<link href='https://fonts.googleapis.com/css?family=Open+Sans' rel='stylesheet' type='text/css'>--}}
-    <!-- Footable css -->
-    <link href="{{asset('panel/assets/libs/footable/footable.core.min.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{asset('/panel/assets/libs/dropify/dropify.min.css')}}" rel="stylesheet" type="text/css" />
-    <link href="{{asset('panel/assets/libs/custombox/custombox.min.css')}}" rel="stylesheet">
+    <link href="{{ asset('panel/assets/libs/select2/select2.min.css') }}" rel="stylesheet" type="text/css" />
 @endsection
 
 @section('scriptsection')
-
-    <!-- Summernote js -->
-    <script src="{{asset('panel/assets/libs/summernote/summernote-bs4.min.js')}}"></script>
-    <!-- Select2 js-->
-    <script src="{{asset('panel/assets/libs/select2/select2.min.js')}}"></script>
-    <script src="{{ asset('panel/assets/libs/select2-4.0.3/dist/js/select2.min.js') }}"></script>
-    <!-- Dropzone file uploads-->
-    <script src="{{asset('panel/assets/libs/dropzone/dropzone.min.js')}}"></script>
-    <script src="{{asset('/panel/assets/libs/dropify/dropify.min.js')}}"></script>
-
-    <script src="{{asset('panel/assets/libs/bootstrap-datepicker/bootstrap-datepicker.min.js')}}"></script>
-    <!-- Footable js -->
-    <script src="{{asset('panel/assets/libs/footable/footable.all.min.js')}}"></script>
-    <!-- Init js -->
-    <script src="{{asset('panel/assets/js/pages/add-product.init.js')}}"></script>
-    <script src="{{asset('panel/assets/js/pages/foo-tables.init.js')}}"></script>
-    <script src="{{asset('/panel/assets/js/pages/form-fileuploads.init.js')}}"></script>
+    <script src="{{ asset('panel/assets/libs/select2/select2.min.js') }}"></script>
 
     <script>
-        var keys={};
-        $(document).keydown(function (e) {
-            //alert(e.which);
-            if(e.which==27){ location.href='{{route('blog.index')}}'; }
-            // Shortcut Link
-            keys[e.which] = true;
-            if(keys[18] && keys[78]){
-                {{--location.href='{{route('blog.create')}}';--}}
-                {{--delete keys[78];--}}
-                {{--delete keys[18];--}}
+        $(document).keydown(function(e) {
+            if (e.which == 27) {
+                location.href = '{{ route('signin.index') }}';
             }
         });
 
         $('.select2').select2();
 
-        $("#BLOGFORM").on('submit',(function(e) { //alert();
-            if(e.isDefaultPrevented()){
-            }else{
-                e.preventDefault();
-                $.ajax({
-                    url:@if(isset($data))'{{URL::route('signin.update',$data->id)}}'@endif, // Url to which the request is send
-                    type: "POST",             // Type of request to be send, called as method
-                    data:new FormData(this), // Data sent to server, a set of key/value pairs (i.e. form fields and values)
-                    contentType: false,       // The content type used when sending data to the server.
-                    cache:false,             // To unable request pages to be cached
-                    processData:false,        // To send DOMDocument or non processed data file it is set to false
-                    success: function(data)   // A function to be called if request succeeds
-                    {
-                        if(data['status']){
-                            $.NotificationApp.send("Congratulation !", data.message, "top-right", "#3b98b5", "success");
-                            setTimeout(function(e){
-                                window.location.href = '{{route('signin.index')}}';
-                            },1000);
-                        }else{
-                            if(data['statusCode']=='101'){
-                                $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
-                            }else if(data['statusCode']=='102'){
-                                $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5", "error");
-                            }else{
-                                $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
-                            }
+        $("#BLOGFORM").on('submit', function(e) {
+            if (e.isDefaultPrevented()) {
+                return;
+            }
+            e.preventDefault();
+            var $form = $(this);
+            var $btn = $form.find('button[type="submit"]');
+            var origText = $btn.html();
+            $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin mr-1"></i> Saving...');
+
+            $.ajax({
+                url: @if (isset($data))
+                    '{{ URL::route('signin.update', $data->id) }}'
+                @else
+                    '{{ URL::route('signin.store') }}'
+                @endif,
+                type: "POST",
+                data: new FormData(this),
+                contentType: false,
+                cache: false,
+                processData: false,
+                success: function(data) {
+                    if (data['status']) {
+                        $.NotificationApp.send("Congratulation !", data.message, "top-right",
+                            "#3b98b5", "success");
+                        setTimeout(function() {
+                            window.location.href = '{{ route('signin.index') }}';
+                        }, 1000);
+                    } else {
+                        $btn.prop('disabled', false).html(origText);
+                        if (data['statusCode'] == '101') {
+                            $.NotificationApp.send("Warning !", data.message, "top-right",
+                                "#3b98b5", "warning");
+                        } else if (data['statusCode'] == '102') {
+                            $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5",
+                                "error");
+                        } else {
+                            $.NotificationApp.send("Warning !", data.message, "top-right",
+                                "#3b98b5", "warning");
                         }
                     }
-                });
-            }
-        }));
+                },
+                error: function(xhr) {
+                    $btn.prop('disabled', false).html(origText);
+                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : 'Something went wrong! Please try again.';
+                    $.NotificationApp.send("Error !", msg, "top-right", "#3b98b5", "error");
+                }
+            });
+        });
     </script>
-
 @endsection

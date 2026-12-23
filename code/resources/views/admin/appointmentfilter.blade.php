@@ -3,42 +3,44 @@
     <div class="wrapper">
         <div class="container-fluid">
 
-            <br>
+            <!-- Page Header -->
+            <div class="row align-items-center mb-4">
+                <div class="col-sm-8">
+                    <h4 class="page-title mb-0">Appointment List</h4>
+                </div>
+                <div class="col-sm-4 text-sm-right mt-2 mt-sm-0">
+                    <a href="{{ route('appointment.index') }}" class="btn btn-light border waves-effect">
+                        <i class="fe-arrow-left mr-1"></i> Back to Appointments
+                    </a>
+                </div>
+            </div>
             <!-- end page title -->
 
             <div class="row">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <div class="row mb-2">
-                                <div class="col-lg-12">
-                                    <div class="header-section mb-0">
-                                        <h4>Appointment List</h4>
-                                    </div>
-                                </div>
-                            </div>
-
 
                             <div class="table-responsive">
                                 @foreach ($yearlyTotal as $year => $monthlyTotals)
-                                <h2>{{ $year }}</h2>
-                                <table>
-                                    <thead>
-                                        <tr>
-                                            <th>Month</th>
-                                            <th>Total Amount</th>
-                                        </tr>
-                                    </thead>
-                                    <tbody>
-                                        @foreach ($monthlyTotals as $month => $totalAmount)
+                                    <h5 class="font-weight-semibold mt-2 mb-3">{{ $year }}</h5>
+                                    <table class="table table-centered table-bordered table-hover mb-4">
+                                        <thead class="thead-light">
                                             <tr>
-                                                <td>{{ $month }}</td>
-                                                <td>{{ $totalAmount }}</td>
+                                                <th>Month</th>
+                                                <th>Total Amount</th>
                                             </tr>
-                                        @endforeach
-                                    </tbody>
-                                </table>
-                            @endforeach
+                                        </thead>
+                                        <tbody>
+                                            @foreach ($monthlyTotals as $month => $totalAmount)
+                                                <tr>
+                                                    <td>{{ $month }}</td>
+                                                    <td>{{ $totalAmount }}</td>
+                                                </tr>
+                                            @endforeach
+                                        </tbody>
+                                    </table>
+                                @endforeach
                             </div>
 
 
@@ -139,61 +141,59 @@
         });
 
         $(document).on('click', '.pagination a', function (e) {
-            event.preventDefault();
+            e.preventDefault();
             var page = $(this).attr('href').split('page=')[1];
-            // alert(all[0]);
-            
             fetch_data(page,all[0],all[1],all[2],all[3],all[4],all[5]);
             $("#cpage").val(page);
-
         });
 
         function fetch_data(page,text,filter,storeid,status,customer,stype) {
-
-            //debugger;
-            var url = window.location.href;
+            var url = window.location.href.split('?')[0];
             url = url.replace('appointment','');
             $.ajax({
                 url: url+"appointment/pagination/fetch_data?page=" + page +"&text="+text+"&filter="+filter+"&storeid="+storeid+"&status="+status+"&customer="+customer+"&stype="+stype,
                 success: function (data) {
                     $('#Loaddata').html(data);
+                },
+                error: function () {
+                    $.NotificationApp.send("Error !", "Failed to load appointment data.", "top-right", "#3b98b5", "error");
                 }
             });
-            
         }
 
-        var date1 = $("#from_date").val();
-        var date2  = $("#to_date").val();
-        var storeid  = $("#store").val();
-        var st = $("#type").val();
-        var cust = $("#customer").val();
-        var c_check = $.isNumeric(cust);
-        if(c_check==true){
-            var stype = "mobile";
-        }else{
-            var stype = "customer";
+        if ($('#Loaddata').length) {
+            var date1 = $("#from_date").val();
+            var date2  = $("#to_date").val();
+            var storeid  = $("#store").val();
+            var st = $("#type").val();
+            var cust = $("#customer").val();
+            var c_check = $.isNumeric(cust);
+            if(c_check==true){
+                var stype = "mobile";
+            }else{
+                var stype = "customer";
+            }
+
+            var arr2 = [];
+            arr2.push(date1);
+            arr2.push(date2);
+            fetch_data(1,'storeid',arr2,storeid,st,cust,stype);
+            all.length=0;
+            all.push('storeid'); all.push(arr2); all.push(storeid); all.push(st); all.push(cust); all.push(stype);
         }
-        
-        var arr2 = [];
-        arr2.push(date1);
-        arr2.push(date2);
-        // alert(arr2);
-        fetch_data(1,'storeid',arr2,storeid,st,cust,stype);
-        all.length=0;
-        all.push('storeid'); all.push(arr2); all.push(storeid); all.push(st); all.push(cust); all.push(stype);
 
         /////////////////////////////////////// Delete Form ///////////////////////////////////////
-        $(".DELETEFORM").on('submit',(function(e) {
-            //console.log(e);
-            if(e.isDefaultPrevented())
-            {}
-            else
+        $(document).on('submit', '.DELETEFORM', function(e) {
+            if(!e.isDefaultPrevented())
             {
                 if(!confirm('Are sure you want to delete ?')){
                     return false;
                 }
-                var url = $(this).find("input[name=url]").val();
+                var $form = $(this);
+                var $btn = $form.find('button[type="submit"]');
+                var url = $form.find("input[name=url]").val();
                 e.preventDefault();
+                $btn.prop('disabled', true);
                 $.ajax({
                     url:url, // Url to which the request is send
                     type: "POST",             // Type of request to be send, called as method
@@ -209,6 +209,7 @@
                                 window.location.href = '{{route('appointment.index')}}';
                             },1000);
                         }else{
+                            $btn.prop('disabled', false);
                             if(data['statusCode']=='101'){
                                 $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                             }else if(data['statusCode']=='102'){
@@ -217,10 +218,14 @@
                                 $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                             }
                         }
+                    },
+                    error: function() {
+                        $btn.prop('disabled', false);
+                        $.NotificationApp.send("Error !", "Something went wrong. Please try again.", "top-right", "#3b98b5", "error");
                     }
                 });
             }
-        }));
+        });
     </script>
 
 @endsection

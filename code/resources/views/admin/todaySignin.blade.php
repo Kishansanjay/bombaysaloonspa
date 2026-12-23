@@ -3,26 +3,27 @@
     <div class="wrapper">
         <div class="container-fluid">
 
-            <br>
+            <!-- Page Header -->
+            <div class="row align-items-center mb-4">
+                <div class="col-sm-8">
+                    <h4 class="page-title mb-0">Today's SignIn List</h4>
+                </div>
+                <div class="col-sm-4 text-sm-right mt-2 mt-sm-0">
+                    <a href="{{ route('signin.index') }}" class="btn btn-light border waves-effect">
+                        <i class="fe-list mr-1"></i> All SignIn List
+                    </a>
+                </div>
+            </div>
             <!-- end page title -->
 
             <div class="row">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <div class="row mb-2">
-                                <div class="col-lg-12">
-                                    <div class="header-section mb-0">
-                                        <h4>SignIn List</h4>
-                                    </div>
-                                </div>
-                            </div>
 
-                             
-                                        <div class="table-responsive" >
-                              <table class="table table-centered table-bordered mb-0" >
-                                    {{--                                <table id="demo-foo-filtering" class="table table-bordered toggle-circle mb-0" data-page-size="50">--}}
-                                    <thead class="thead">
+                            <div class="table-responsive">
+                                <table class="table table-centered table-bordered table-hover mb-0">
+                                    <thead class="thead-light">
                                     <tr>
                                         <th>#</th>
                                         <th>CHECKIN DATE</th>
@@ -37,68 +38,65 @@
                                         <th>STORE</th>
                                         <th>STATUS</th>
                                         <th>ACTION</th>
-                                        <th>#</th>
+                                        <th>PRINT</th>
                                     </tr>
                                     </thead>
                                     <tbody>
-                                        
-                                         <?php $i=1;?>
-                                             @if(isset($data1))
-                                              @foreach($data1 as $dt)
-                                              <tr>
-                                              <td width="2%" class="text-center">{{$i}}</td>
-                                              <td width="5%" class="text-center">{{date('d-m-Y', strtotime($dt->res_date)).' '.$dt->res_time}}</td>
-                                              <td width="10%" class="text-center">{{$dt->name}}</td>
-                                              <td width="5%" class="text-center">{{$dt->zipcode}}</td>
-                                               <td width="5%" class="text-center">{{$dt->phone_number}}</td>
+                                        <?php $i=1;?>
+                                        @if(isset($data1))
+                                            @foreach($data1 as $dt)
+                                            <tr>
+                                                <td width="2%" class="text-center">{{$i}}</td>
+                                                <td width="5%" class="text-center">{{date('d-m-Y', strtotime($dt->res_date)).' '.$dt->res_time}}</td>
+                                                <td width="10%" class="text-center">{{$dt->name}}</td>
+                                                <td width="5%" class="text-center">{{$dt->zipcode}}</td>
+                                                <td width="5%" class="text-center">{{$dt->phone_number}}</td>
                                                 <td width="2%" class="text-center"></td>
-                                                 <td width="15%" class="text-center">
-                                                    @foreach(json_decode($dt->new_services, true) as $st)
-                                                    <?php
-
-                                                    $stname = \App\Helper\Helper::getServicesName($st);
+                                                <td width="15%" class="text-center">
+                                                    @foreach((json_decode($dt->new_services, true) ?? []) as $st)
+                                                        <?php
+                                                        $stname = \App\Helper\Helper::getServicesName($st);
                                                         if(count($stname)>0)
                                                         {
-                                                    ?>
-                                                    <?php echo $stname[0]->title;?>
-                              
-                                                    <?php                
-                                                    } 
-                                                    ?>
-                                                    <br>
+                                                            echo $stname[0]->title;
+                                                        }
+                                                        ?>
+                                                        <br>
                                                     @endforeach
                                                 </td>
-                                                 <td width="5%" class="text-center">{{$dt->howknow}}</td>
+                                                <td width="5%" class="text-center">{{$dt->howknow}}</td>
                                                 <td width="5%" class="text-center">{{$dt->stylist}}</td>
                                                 <td width="5%" class="text-center"></td>
-                                                 <td width="3%" class="text-center">{{\App\Helper\Helper::getStoreName($dt->store)->store_no}}</td>
-                                                  <td width="3%" class="text-center">
+                                                <td width="3%" class="text-center">{{ optional(\App\Helper\Helper::getStoreName($dt->store))->store_no }}</td>
+                                                <td width="3%" class="text-center">
                                                     <div class="custom-control custom-switch">
                                                         <input type="checkbox" class="custom-control-input status" id="status{{$dt->id}}" value="{{$dt->id}}" @if($dt->userID==1) checked @endif>
                                                         <label class="custom-control-label" for="status{{$dt->id}}"></label>
                                                     </div>
-                                                    <td width="5%" class="text-center">
-                                                    <a href="{{route('signin.edit',[$dt->id])}}" class="action-icon btn btn-icons EditButton"> <i class="mdi mdi-square-edit-outline mr-0"></i></a>
+                                                </td>
+                                                <td width="5%" class="text-center text-nowrap">
+                                                    <a href="{{route('signin.edit',[$dt->id])}}" class="action-icon btn btn-icons EditButton" title="Edit"> <i class="mdi mdi-square-edit-outline mr-0"></i></a>
 
                                                     <form class="DELETEFORM" style="display:inline-block;">
                                                         @method('DELETE')
                                                         @csrf
                                                         <input type="hidden" name="url" value="{{URL::route('signin.destroy',$dt->id)}}">
-                                                        <button type="submit" class="action-icon btn btn-icons"><i class="mdi mdi-delete mr-0"></i></button>
+                                                        <button type="submit" class="action-icon btn btn-icons" title="Delete"><i class="mdi mdi-delete mr-0"></i></button>
                                                     </form>
                                                 </td>
-                                                 <td width="2%" class="text-center"><a href="{{ route('signinPrint',[$dt->id]) }}" target="_blank" style="float: right;" class="btn btn-info waves-effect waves-light"><i class="mdi mdi-printer"></i></a></td>
-                                              </tr>
-                                         <?php $i++;?>       
-                                               @endforeach
-                                              @endif
-                                         
-                                        </tbody>
-                                        </table>
-                                        </div>
-                                         <ul class="pagination pagination-rounded justify-content-end my-2">
+                                                <td width="2%" class="text-center">
+                                                    <a href="{{ route('signinPrint',[$dt->id]) }}" target="_blank" class="btn btn-sm btn-info waves-effect waves-light" title="Print"><i class="mdi mdi-printer"></i></a>
+                                                </td>
+                                            </tr>
+                                            <?php $i++;?>
+                                            @endforeach
+                                        @endif
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="d-flex justify-content-end mt-3">
                                 {{ $data1->links() }}
-                            </ul>
+                            </div>
 
                         </div> <!-- end card-body-->
                     </div> <!-- end card-->
@@ -141,16 +139,16 @@
     <script src="{{asset('panel/assets/libs/custombox/custombox.min.js')}}"></script>
     <script>
 
-        $(".status").on('change',function(e){
+        $(document).on('change', '.status', function(e){
             $.post('{{route('signin.status')}}',{id:$(this).val(),_token:'{{ csrf_token() }}'},function(data) {
+            }).fail(function() {
+                $.NotificationApp.send("Error !", "Failed to update status.", "top-right", "#3b98b5", "error");
             });
         });
 
         var keys={};
         $(document).keydown(function (e) {
-            //alert(e.which);
             if(e.which==27){ location.href='{{route('Dashboard')}}'; }
-            // Shortcut Link
             keys[e.which] = true;
             if(keys[18] && keys[78]){
                 $("#ModalButtonId").click();
@@ -159,27 +157,25 @@
             }
         });
 
-
-
-        $(".DELETEFORM").on('submit',(function(e) { debugger;
-            //console.log(e);
-            if(e.isDefaultPrevented())
-            {}
-            else
+        $(".DELETEFORM").on('submit', function(e) {
+            if(!e.isDefaultPrevented())
             {
                 if(!confirm('Are sure you want to delete ?')){
                     return false;
                 }
-                var url = $(this).find("input[name=url]").val();
+                var $form = $(this);
+                var $btn = $form.find('button[type="submit"]');
+                var url = $form.find("input[name=url]").val();
                 e.preventDefault();
+                $btn.prop('disabled', true);
                 $.ajax({
-                    url:url, // Url to which the request is send
-                    type: "POST",             // Type of request to be send, called as method
-                    data:new FormData(this), // Data sent to server, a set of key/value pairs (i.e. form fields and values)
-                    contentType: false,       // The content type used when sending data to the server.
-                    cache:false,             // To unable request pages to be cached
-                    processData:false,        // To send DOMDocument or non processed data file it is set to false
-                    success: function(data)   // A function to be called if request succeeds
+                    url:url,
+                    type: "POST",
+                    data:new FormData(this),
+                    contentType: false,
+                    cache:false,
+                    processData:false,
+                    success: function(data)
                     {
                         if(data['status']){
                             $.NotificationApp.send("Congratulation !", data.message, "top-right", "#3b98b5", "success");
@@ -187,6 +183,7 @@
                                 window.location.href = '{{route('signin.index')}}';
                             },1000);
                         }else{
+                            $btn.prop('disabled', false);
                             if(data['statusCode']=='101'){
                                 $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                             }else if(data['statusCode']=='102'){
@@ -196,12 +193,13 @@
                             }
                         }
                     },
-                    error:function(data){
-                        console.log(data)
+                    error: function(data){
+                        $btn.prop('disabled', false);
+                        $.NotificationApp.send("Error !", "Something went wrong. Please try again.", "top-right", "#3b98b5", "error");
                     }
                 });
             }
-        }));
+        });
 
 
         setTimeout(function(){

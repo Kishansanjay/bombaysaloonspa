@@ -3,32 +3,35 @@
     <div class="wrapper">
         <div class="container-fluid">
 
-            <br>
+            <!-- Page Header -->
+            <div class="row align-items-center mb-4">
+                <div class="col-sm-8">
+                    <h4 class="page-title mb-0">SignIn List</h4>
+                </div>
+                <div class="col-sm-4 text-sm-right mt-2 mt-sm-0">
+                    <a href="{{ route('today.signinlist') }}" class="btn btn-light border waves-effect">
+                        <i class="fe-clock mr-1"></i> Today's SignIn
+                    </a>
+                </div>
+            </div>
             <!-- end page title -->
 
             <div class="row">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <div class="row mb-2">
-                                <div class="col-lg-12">
-                                    <div class="header-section mb-0">
-                                        <h4>SignIn List</h4>
-                                    </div>
-                                </div>
-                            </div>
 
-                            <div class="form-group row">
+                            <div class="form-row align-items-end mb-3">
                                 <div class="form-group col-md-2">
-                                    <label for="inputCity" class="col-form-label">FROM DATE<span style="color:red;">*</span></label>
+                                    <label for="from_date" class="col-form-label">FROM DATE <span class="text-danger">*</span></label>
                                     <input type="date" name="from_date" id="from_date" class="form-control" value="{{date("Y-m-01")}}" required>
                                 </div>
                                 <div class="form-group col-md-2">
-                                    <label for="inputZip" class="col-form-label">TO DATE<span style="color:red;">*</span></label>
+                                    <label for="to_date" class="col-form-label">TO DATE <span class="text-danger">*</span></label>
                                     <input type="date" name="to_date" id="to_date" class="form-control" value="{{date("Y-m-t")}}" required>
                                 </div>
                                 <div class="form-group col-md-2">
-                                    <label for="inputZip" class="col-form-label">STORE</label>
+                                    <label for="store" class="col-form-label">STORE</label>
                                     <select class="form-control" name="store" id="store">
                                         <option value="">---Select Store---</option>
                                         @foreach(\App\Helper\Helper::getStoreList() as $st)
@@ -37,10 +40,11 @@
                                     </select>
                                 </div>
 
-                                <div class="form-group col-md-3" style="margin: 25px 0px 0px 5px;">
-                                    <button type="button" class="btn btn-info waves-effect waves-light dateSearch" >Search</button>
+                                <div class="form-group col-md-3">
+                                    <button type="button" class="btn btn-info waves-effect waves-light dateSearch">
+                                        <i class="fe-search mr-1"></i> Search
+                                    </button>
                                 </div>
-
                             </div>
 
                             <div class="table-responsive" id="Loaddata">
@@ -90,8 +94,10 @@
     <script src="{{asset('panel/assets/libs/custombox/custombox.min.js')}}"></script>
     <script>
 
-        $(".status").on('change',function(e){
+        $(document).on('change', '.status', function(e){
             $.post('{{route('signin.status')}}',{id:$(this).val(),_token:'{{ csrf_token() }}'},function(data) {
+            }).fail(function() {
+                $.NotificationApp.send("Error !", "Failed to update status.", "top-right", "#3b98b5", "error");
             });
         });
 
@@ -110,32 +116,38 @@
 
         var all = [];
         $(document).on('click','.dateSearch',function(e){
+            var $btn = $(this);
+            $btn.prop('disabled', true).html('<i class="fa fa-spinner fa-spin mr-1"></i> Searching...');
             var date1 = $("#from_date").val();
             var date2  = $("#to_date").val();
             var storeid  = $("#store").val();
             var arr2 = [];
             arr2.push(date1);
             arr2.push(date2);
-            // alert(arr2);
             fetch_data(1,'storeid',arr2,storeid);
             all.length=0;
             all.push('storeid'); all.push(arr2); all.push(storeid);
         });
 
         $(document).on('click', '.pagination a', function (e) {
-            event.preventDefault();
+            e.preventDefault();
             var page = $(this).attr('href').split('page=')[1];
-            // alert(all[0]);
             fetch_data(page,all[0],all[1],all[2]);
         });
 
         function fetch_data(page,text,filter,storeid) {
-            var url = window.location.href;
+            var url = window.location.href.split('?')[0];
             url = url.replace('signin','');
             $.ajax({
                 url: url+"signin/pagination/fetch_data?page=" + page +"&text="+text+"&filter="+filter+"&storeid="+storeid,
                 success: function (data) {
                     $('#Loaddata').html(data);
+                },
+                error: function () {
+                    $.NotificationApp.send("Error !", "Failed to load sign-in records.", "top-right", "#3b98b5", "error");
+                },
+                complete: function () {
+                    $('.dateSearch').prop('disabled', false).html('<i class="fe-search mr-1"></i> Search');
                 }
             });
         }

@@ -3,44 +3,48 @@
     <div class="wrapper">
         <div class="container-fluid">
 
-            <br>
+            <!-- Page Header -->
+            <div class="row align-items-center mb-4">
+                <div class="col-sm-8">
+                    <h4 class="page-title mb-0">Wallet List</h4>
+                </div>
+            </div>
             <!-- end page title -->
 
             <div class="row">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <div class="row mb-2">
-                                <div class="col-lg-12">
-                                    <div class="header-section mb-0">
-                                        <h4>Wallet List</h4>
-                                    </div>
+
+                            @if(isset($error) && count($error) > 0)
+                                <div class="alert alert-warning mb-3" role="alert">
+                                    {{ implode(', ', $error) }}
                                 </div>
-                            </div>
+                            @endif
 
                             <form id="SearchForm" method="post" action="{{ route('admin.walletSearch') }}">
                                 @csrf
-                            <div class="form-group row">
+                                <div class="form-row align-items-center mb-3">
+                                    <div class="form-group col-md-4 mb-md-0">
+                                        <select class="form-control select2" name="appuser" id="appuser">
+                                            <option value="">---Search Customer---</option>
+                                            @foreach(\App\Helper\Helper::getUserAppName() as $st)
+                                                <option value="{{$st->id}}">{{$st->firstname.' '.$st->lastname}}</option>
+                                            @endforeach
+                                        </select>
+                                    </div>
 
-                                <div class="form-group col-md-2">
-                                    <select class="form-control select2" name="appuser" id="appuser">
-                                        <option value="">---Search Customer---</option>
-                                        @foreach(\App\Helper\Helper::getUserAppName() as $st)
-                                            <option value="{{$st->id}}">{{$st->firstname.' '.$st->lastname}}</option>
-                                        @endforeach
-                                    </select>
+                                    <div class="form-group col-md-3 mb-0">
+                                        <button type="submit" class="btn btn-info waves-effect waves-light">
+                                            <i class="fe-search mr-1"></i> Search
+                                        </button>
+                                    </div>
                                 </div>
-
-                                <div class="form-group col-md-3">
-                                    <button type="submit" class="btn btn-info waves-effect waves-light" >Search</button>
-                                </div>
-                            </div>
                             </form>
 
                             <div class="table-responsive">
-                                <table class="table table-centered table-bordered mb-0" >
-                                    {{--                                <table id="demo-foo-filtering" class="table table-bordered toggle-circle mb-0" data-page-size="50">--}}
-                                    <thead class="thead">
+                                <table class="table table-centered table-bordered table-hover mb-0">
+                                    <thead class="thead-light">
                                     <tr>
                                         <th>#</th>
                                         <th>FIRSTNAME</th>
@@ -64,14 +68,7 @@
                                                 <td width="5%" class="text-center">{{\App\Helper\Helper::getUserAvlPoint($dt->id)}}</td>
 
                                                 <td width="5%" class="text-center">
-                                                    <a href="{{route('wallet.edit',[$dt->id])}}" class="action-icon btn btn-icons EditButton"> <i class="mdi mdi-square-edit-outline mr-0"></i></a>
-
-{{--                                                    <form class="DELETEFORM" style="display:inline-block;">--}}
-{{--                                                        @method('DELETE')--}}
-{{--                                                        @csrf--}}
-{{--                                                        <input type="hidden" name="url" value="{{URL::route('wallet.destroy',$dt->id)}}">--}}
-{{--                                                        <button type="submit" class="action-icon btn btn-icons"><i class="mdi mdi-delete mr-0"></i></button>--}}
-{{--                                                    </form>--}}
+                                                    <a href="{{route('wallet.edit',[$dt->id])}}" class="action-icon btn btn-icons EditButton" title="View Wallet"> <i class="mdi mdi-square-edit-outline mr-0"></i></a>
                                                 </td>
                                             </tr>
                                             <?php $i++;?>
@@ -81,9 +78,11 @@
                                 </table>
                             </div>
 
-                            <ul class="pagination pagination-rounded justify-content-end my-2">
-                                {{ $data->links() }}
-                            </ul>
+                            @if(isset($data))
+                                <div class="d-flex justify-content-end mt-3">
+                                    {{ $data->links() }}
+                                </div>
+                            @endif
 
                         </div> <!-- end card-body-->
                     </div> <!-- end card-->
@@ -145,25 +144,25 @@
         });
 
         /////////////////////////////////////// Delete Form ///////////////////////////////////////
-        $(".DELETEFORM").on('submit',(function(e) {
-            //console.log(e);
-            if(e.isDefaultPrevented())
-            {}
-            else
+        $(document).on('submit', '.DELETEFORM', function(e) {
+            if(!e.isDefaultPrevented())
             {
                 if(!confirm('Are sure you want to delete ?')){
                     return false;
                 }
-                var url = $(this).find("input[name=url]").val();
+                var $form = $(this);
+                var $btn = $form.find('button[type="submit"]');
+                var url = $form.find("input[name=url]").val();
                 e.preventDefault();
+                $btn.prop('disabled', true);
                 $.ajax({
-                    url:url, // Url to which the request is send
-                    type: "POST",             // Type of request to be send, called as method
-                    data:new FormData(this), // Data sent to server, a set of key/value pairs (i.e. form fields and values)
-                    contentType: false,       // The content type used when sending data to the server.
-                    cache:false,             // To unable request pages to be cached
-                    processData:false,        // To send DOMDocument or non processed data file it is set to false
-                    success: function(data)   // A function to be called if request succeeds
+                    url:url,
+                    type: "POST",
+                    data:new FormData(this),
+                    contentType: false,
+                    cache:false,
+                    processData:false,
+                    success: function(data)
                     {
                         if(data['status']){
                             $.NotificationApp.send("Congratulation !", data.message, "top-right", "#3b98b5", "success");
@@ -171,6 +170,7 @@
                                 //window.location.href = '{{route('signin.index')}}';
                             },1000);
                         }else{
+                            $btn.prop('disabled', false);
                             if(data['statusCode']=='101'){
                                 $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                             }else if(data['statusCode']=='102'){
@@ -179,10 +179,14 @@
                                 $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                             }
                         }
+                    },
+                    error: function() {
+                        $btn.prop('disabled', false);
+                        $.NotificationApp.send("Error !", "Something went wrong. Please try again.", "top-right", "#3b98b5", "error");
                     }
                 });
             }
-        }));
+        });
     </script>
 
 @endsection

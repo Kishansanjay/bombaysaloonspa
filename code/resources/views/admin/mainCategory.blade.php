@@ -4,30 +4,23 @@
     <div class="wrapper">
         <div class="container-fluid">
 
-            <br>
+            <div class="row align-items-center mb-4">
+                <div class="col-sm-8">
+                    <h4 class="page-title mb-1">Main Category</h4>
+                    <p class="text-muted mb-0" style="font-size: 13.5px;">Manage primary service categories and visibility.</p>
+                </div>
+                <div class="col-sm-4 text-sm-right mt-2 mt-sm-0">
+                    <button id="mainCategoryId" type="button" class="btn btn-secondary waves-effect waves-light">
+                        <i class="fas fa-plus-square mr-1"></i> Add Category
+                    </button>
+                </div>
+            </div>
             <!-- end page title -->
 
             <div class="row">
                 <div class="col-12">
                     <div class="card">
                         <div class="card-body">
-                            <div class="header-section mb-0">
-                                <h4 class="header-title mb-0">Main Category</h4>
-                                <!--  <p class="sub-header">You can <b>see / pick</b> Website Orders from here.</p> -->
-                            </div>
-                            <div class="row mb-2">
-                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
-
-                                </div>
-                                <div class="col-lg-8"></div>
-                                <div class="col-lg-4">
-                                    <div class="text-lg-right">
-                                        <button id="mainCategoryId" type="button" class="btn btn-secondary waves-effect waves-light mb-2 mr-2"><i class="fas fa-plus-square mr-1"></i> Add Category</button>
-                                    </div>
-                                </div><!-- end col-->
-                            </div>
-
-
                             <div class="table-responsive">
                                 <table class="table table-centered table-bordered mb-0">
                                     <thead class="thead">
@@ -45,7 +38,9 @@
                                         @foreach($data as $dt)
                                             <tr>
                                                 <td width="3%" class="text-center"> {{$i}} </td>
-                                                <td width="5%" class="text-center"> <img src="{{asset('uploads/category')}}/{{$dt->image}}" alt="brand-img" height="75" title="img"  /> </td>
+                                                <td width="5%" class="text-center">
+                                                    <img src="{{asset('uploads/category')}}/{{$dt->image}}" alt="{{$dt->title}}" height="75" class="rounded" style="object-fit: cover;" title="{{$dt->title}}" />
+                                                </td>
                                                 <td width="20%" class="text-center"> {{$dt->title}} </td>
                                                 <td width="5%" class="text-center">
                                                     <div class="custom-control custom-switch">
@@ -54,12 +49,12 @@
                                                     </div>
                                                 </td>
                                                 <td width="5%" class="text-center">
-                                                    <button type="button" class="action-icon btn btn-icons CategoryEdit" link="{{route('maincategory.edit',[$dt->id])}}"> <i class="mdi mdi-square-edit-outline mr-0"></i></button>
+                                                    <button type="button" class="action-icon btn btn-icons CategoryEdit" link="{{route('maincategory.edit',[$dt->id])}}" title="Edit"> <i class="mdi mdi-square-edit-outline mr-0"></i></button>
                                                     <form class="DELETEFORM" style="display:inline-block;">
                                                         @method('DELETE')
                                                         @csrf
                                                         <input type="hidden" name="url" value="{{URL::route('maincategory.destroy',$dt->id)}}">
-                                                        <button type="submit" class="action-icon btn btn-icons"><i class="mdi mdi-delete mr-0"></i></button>
+                                                        <button type="submit" class="action-icon btn btn-icons" title="Delete"><i class="mdi mdi-delete mr-0"></i></button>
                                                     </form>
                                                 </td>
                                             </tr>
@@ -69,11 +64,6 @@
                                     </tbody>
                                 </table>
                             </div>
-
-                            <ul class="pagination pagination-rounded justify-content-end my-2">
-
-                            </ul>
-
                         </div> <!-- end card-body-->
                     </div> <!-- end card-->
                 </div> <!-- end col -->
@@ -93,14 +83,6 @@
 
 @endsection
 @section('stylesheetsection')
-    <style>
-        .subcategory{
-            cursor: pointer;
-        }
-        .dropify-wrapper {
-            height: 135px !important;
-        }
-    </style>
     <!-- Plugins css -->
     <link href="{{asset('/panel/assets/libs/dropzone/dropzone.min.css')}}" rel="stylesheet" type="text/css" />
     <link href="{{asset('/panel/assets/libs/dropify/dropify.min.css')}}" rel="stylesheet" type="text/css" />
@@ -127,16 +109,19 @@
             // Back Link
             if(e.which==27){ location.href='{{route('Dashboard')}}'; }
             // Shortcut Link
-
             keys[e.which] = true;
             if(keys[18] && keys[78]){
                 $("#mainCategoryId").click();
                 delete keys[78];
             }
+        }).keyup(function (e) {
+            delete keys[e.which];
         });
 
         $(".status").on('change',function(e){
             $.post('{{route('maincategory.status')}}',{id:$(this).val(),_token:'{{ csrf_token() }}'},function(data) {
+            }).fail(function () {
+                $.NotificationApp.send("Error !", "Unable to update status. Please try again.", "top-right", "#3b98b5", "error");
             });
         });
 
@@ -171,7 +156,6 @@
                     $("#title").focus();
                 },1000);
             });
-
         });
 
         /////////////////////////////// SubCategory Edit data /////////////////////////////
@@ -200,48 +184,53 @@
                             $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                         }
                     }
+                }).fail(function () {
+                    $.NotificationApp.send("Error !", "Internal Server Error. Please try again.", "top-right", "#3b98b5", "error");
                 });
             }
         }
 
-        $(".DELETEFORM").on('submit',(function(e) {
-            //console.log(e);
-            if(e.isDefaultPrevented())
-            {}
-            else
-            {
-                if(!confirm('Are sure you want to delete ?')){
-                    return false;
-                }
-                var url = $(this).find("input[name=url]").val();
-                e.preventDefault();
-                $.ajax({
-                    url:url, // Url to which the request is send
-                    type: "POST",             // Type of request to be send, called as method
-                    data:new FormData(this), // Data sent to server, a set of key/value pairs (i.e. form fields and values)
-                    contentType: false,       // The content type used when sending data to the server.
-                    cache:false,             // To unable request pages to be cached
-                    processData:false,        // To send DOMDocument or non processed data file it is set to false
-                    success: function(data)   // A function to be called if request succeeds
-                    {
-                        if(data['status']){
-                            $.NotificationApp.send("Congratulation !", data.message, "top-right", "#3b98b5", "success");
-                            setTimeout(function(e){
-                                window.location.href = '{{route('maincategory.index')}}';
-                            },1000);
+        $(".DELETEFORM").on('submit',function(e) {
+            e.preventDefault();
+            if(!confirm('Are sure you want to delete ?')){
+                return false;
+            }
+            var $form = $(this);
+            var $btn = $form.find('button[type="submit"]');
+            var url = $form.find("input[name=url]").val();
+            $btn.prop('disabled', true);
+
+            $.ajax({
+                url:url,
+                type: "POST",
+                data:new FormData(this),
+                contentType: false,
+                cache:false,
+                processData:false,
+                success: function(data)
+                {
+                    if(data['status']){
+                        $.NotificationApp.send("Congratulation !", data.message, "top-right", "#3b98b5", "success");
+                        setTimeout(function(e){
+                            window.location.href = '{{route('maincategory.index')}}';
+                        },1000);
+                    }else{
+                        $btn.prop('disabled', false);
+                        if(data['statusCode']=='101'){
+                            $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
+                        }else if(data['statusCode']=='102'){
+                            $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5", "error");
                         }else{
-                            if(data['statusCode']=='101'){
-                                $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
-                            }else if(data['statusCode']=='102'){
-                                $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5", "error");
-                            }else{
-                                $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
-                            }
+                            $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
                         }
                     }
-                });
-            }
-        }));
+                },
+                error: function() {
+                    $btn.prop('disabled', false);
+                    $.NotificationApp.send("Error !", "Unable to delete category. Please try again.", "top-right", "#3b98b5", "error");
+                }
+            });
+        });
 
     </script>
 

@@ -15,10 +15,33 @@ class SubscribeController extends Controller
      *
      * @return \Illuminate\Http\Response
      */
-    public function index()
+    public function index(Request $request)
     {
-        $data = DB::table('tb_subscribe')->whereNull('deleted_at')->paginate('10');
-        return view('admin.subscribeList',compact('data'));
+        $query = DB::table('tb_subscribe')->whereNull('deleted_at');
+
+        if ($request->filled('search')) {
+            $search = trim($request->input('search'));
+            $query->where('email', 'like', '%' . $search . '%');
+        }
+
+        if ($request->filled('date_from')) {
+            $query->whereDate('created_at', '>=', $request->input('date_from'));
+        }
+
+        if ($request->filled('date_to')) {
+            $query->whereDate('created_at', '<=', $request->input('date_to'));
+        }
+
+        $perPage = (int) $request->input('per_page', 10);
+        if (!in_array($perPage, [10, 25, 50, 100], true)) {
+            $perPage = 10;
+        }
+
+        $data = $query->orderBy('id', 'desc')
+            ->paginate($perPage)
+            ->appends($request->query());
+
+        return view('admin.subscribeList', compact('data'));
     }
 
     /**
