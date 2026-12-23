@@ -43,11 +43,12 @@ class BlogController extends Controller
     {
         $validator = \Validator::make($request->all(), [
             'title' => 'required',
-            'blogFile' => 'required',
+            'blogFile' => 'required|file|max:1024',
             'description' => 'required',
         ],[
             'title.required' => 'Enter Blog Title !!!<br>',
             'blogFile.required' => 'Enter Blog Image !!!<br>',
+            'blogFile.max' => 'Blog Image must not be greater than 1 MB !!!<br>',
         ]);
 
         if ($validator->fails())
@@ -136,9 +137,11 @@ class BlogController extends Controller
     {
         $validator = \Validator::make($request->all(), [
             'title' => 'required',
+            'blogFile' => 'nullable|file|max:1024',
             'description' => 'required',
         ],[
             'title.required' => 'Enter Blog Title !!!<br>',
+            'blogFile.max' => 'Blog Image must not be greater than 1 MB !!!<br>',
         ]);
 
         if ($validator->fails())

@@ -24,6 +24,10 @@
     <meta property="og:image:width" content="600">
     <meta property="og:image:height" content="400">
 
+    <!-- Preload LCP Hero Banner & Preconnect CDN -->
+    <link rel="preload" as="image" href="{{ asset('web_site/images/banner/eyebrow.webp') }}" fetchpriority="high">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+
     <!-- Meta Name & Property Ends Here -->
     <style>
         .txtleft {
@@ -105,16 +109,16 @@
                     <img src="{{ asset('web_site/images/banner/gift-offer.webp') }}" loading="auto" alt="gift">
                 </li> --}}
                 <li class="ls cover-image">
-                    <img src="{{ asset('web_site/images/banner/eyebrow.webp') }}" loading="auto" alt="eyebrow">
+                    <img src="{{ asset('web_site/images/banner/eyebrow.webp') }}" loading="eager" fetchpriority="high" decoding="sync" alt="eyebrow">
                 </li>
                 <li class="ls cover-image">
-                    <img src="{{ asset('web_site/images/banner/eyelashes.webp') }}" loading="auto" alt="eyelashes">
+                    <img src="{{ asset('web_site/images/banner/eyelashes.webp') }}" loading="lazy" decoding="async" alt="eyelashes">
                 </li>
                 <li class="ls cover-image">
-                    <img src="{{ asset('web_site/images/banner/hair.webp') }}" loading="auto" alt="hair">
+                    <img src="{{ asset('web_site/images/banner/hair.webp') }}" loading="lazy" decoding="async" alt="hair">
                 </li>
                 <li class="ls cover-image">
-                    <img src="{{ asset('web_site/images/banner/facial.webp') }}" loading="auto" alt="facial">
+                    <img src="{{ asset('web_site/images/banner/facial.webp') }}" loading="lazy" decoding="async" alt="facial">
                 </li>
             </ul>
         </div>
@@ -1162,6 +1166,14 @@
 
         .step.finish {
             background-color: #4CAF50;
+        }
+
+        /* Defer offscreen section layout/paint for faster initial load */
+        section.service,
+        section.s-parallax,
+        section.ls.s-py-60 {
+            content-visibility: auto;
+            contain-intrinsic-size: 1px 550px;
         }
 
         /* =========================================================
@@ -2925,21 +2937,28 @@
 @endsection
 @section('scriptcontent')
     <!-- current page only scripts -->
-    <script src="{{ asset('website/js/typed.js') }}"></script>
-    <script src="{{ asset('website/js/typed-custom.js') }}"></script>
+    <script src="{{ asset('website/js/typed.js') }}" defer></script>
+    <script src="{{ asset('website/js/typed-custom.js') }}" defer></script>
     <!-- File Upload -->
-    <script src="{{ asset('website/js/validator.min.js') }}"></script>
+    <script src="{{ asset('website/js/validator.min.js') }}" defer></script>
     <link rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/jquery-timepicker/1.13.18/jquery.timepicker.min.css"
-        crossorigin="anonymous" />
-    <script type="text/javascript" src="{{ asset('website/js/clockpicker/jquery.timepicker.js') }}"></script>
+        media="print" onload="this.media='all'" crossorigin="anonymous" />
+    <noscript>
+        <link rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/jquery-timepicker/1.13.18/jquery.timepicker.min.css"
+            crossorigin="anonymous" />
+    </noscript>
+    <script type="text/javascript" src="{{ asset('website/js/clockpicker/jquery.timepicker.js') }}" defer></script>
     <script type="text/javascript">
-        $(function() {
-            $('.timepicker').timepicker({
-                'minTime': '10:00',
-                'maxTime': '18:00',
-                'timeFormat': 'H:i'
-            });
+        document.addEventListener('DOMContentLoaded', function() {
+            if (window.jQuery && $.fn.timepicker) {
+                $('.timepicker').timepicker({
+                    'minTime': '10:00',
+                    'maxTime': '18:00',
+                    'timeFormat': 'H:i'
+                });
+            }
             var dtToday = new Date();
             var month = dtToday.getMonth() + 1;
             var day = dtToday.getDate();
@@ -2949,10 +2968,11 @@
             if (day < 10)
                 day = '0' + day.toString();
             var minDate = year + '-' + month + '-' + day;
-            $('#startdate1').attr('min', minDate);
-            $('.startdate2').attr('min', minDate);
-            $('.startdate3').attr('min', minDate);
-            $('.startdate4').attr('min', minDate);
+            ['#startdate1', '.startdate2', '.startdate3', '.startdate4'].forEach(function(sel) {
+                document.querySelectorAll(sel).forEach(function(el) {
+                    el.setAttribute('min', minDate);
+                });
+            });
         });
 
         /* Christmas Holiday Offer Popup */
@@ -3235,9 +3255,13 @@
                 });
             }
 
-            window.addEventListener('load', function() {
-                setTimeout(openPopup, 350);
-            });
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', function() {
+                    setTimeout(openPopup, 180);
+                });
+            } else {
+                setTimeout(openPopup, 180);
+            }
         })();
     </script>
 @endsection

@@ -79,9 +79,12 @@
                                 <h5 class="text-uppercase mt-0 mb-3 bg-light p-2 rounded">Images</h5>
 
                                 <div class="form-group">
-                                    <label for="blogFile">Image</label>
+                                    <label for="blogFile">Image <small class="text-muted">(Max 1 MB)</small></label>
                                     <input type="file" class="dropify" id="blogFile" name="blogFile"
+                                        data-max-file-size="1M"
+                                        accept="image/jpeg,image/png,image/webp"
                                         data-default-file="{{ asset('/uploads/blog') }}/{{ isset($data) ? $data->blog_photo : 'default.png' }}" />
+                                    <small class="form-text text-muted">Maximum allowed file size: 1 MB.</small>
                                 </div>
 
                                 <div class="form-group mb-3">
@@ -206,8 +209,28 @@
             delete keys[e.which];
         });
 
+        $("#blogFile").on('change', function() {
+            var file = this.files && this.files[0];
+            if (file && file.size > 1048576) {
+                $(this).val('');
+                var drEvent = $(this).data('dropify');
+                if (drEvent && typeof drEvent.resetPreview === 'function') {
+                    drEvent.resetPreview();
+                    drEvent.clearElement();
+                }
+                $.NotificationApp.send("Warning !", "Image size must not exceed 1 MB.", "top-right",
+                    "#3b98b5", "warning");
+            }
+        });
+
         $("#BLOGFORM").on('submit', function(e) {
             e.preventDefault();
+            var blogInput = document.getElementById('blogFile');
+            if (blogInput && blogInput.files && blogInput.files[0] && blogInput.files[0].size > 1048576) {
+                $.NotificationApp.send("Warning !", "Image size must not exceed 1 MB.", "top-right",
+                    "#3b98b5", "warning");
+                return;
+            }
             if (typeof CKEDITOR !== 'undefined') {
                 for (var instance in CKEDITOR.instances) {
                     CKEDITOR.instances[instance].updateElement();

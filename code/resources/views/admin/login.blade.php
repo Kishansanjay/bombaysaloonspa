@@ -14,7 +14,9 @@
     <!-- Modern Typography -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+        rel="stylesheet">
 
     <!-- Jquery Toast css -->
     <link href="{{ asset('panel/assets/libs/jquery-toast/jquery.toast.min.css') }}" rel="stylesheet" type="text/css" />
@@ -30,13 +32,14 @@
     <div class="account-pages">
         <div class="container">
             <div class="row justify-content-center">
-                <div class="col-md-8 col-lg-5 col-xl-4">
+                <div class="col-md-8 col-lg-5 ">
                     <div class="card bg-pattern">
                         <div class="card-body p-4 p-sm-5">
 
                             <div class="text-center mb-4">
                                 <a href="{{ route('Login') }}" class="d-inline-block mb-3">
-                                    <img src="{{ asset('panel/assets/images/logoms.png') }}" alt="Bombay Salon & Spa" style="max-height: 64px; width: auto;" loading="lazy">
+                                    <img src="{{ asset('panel/assets/images/logoms.png') }}" alt="Bombay Salon & Spa"
+                                        style="max-height: 64px; width: auto;" loading="lazy">
                                 </a>
                                 <h4 class="mb-1 font-weight-bold">Welcome Back</h4>
                                 <p class="text-muted mb-0" style="font-size: 13.5px;">
@@ -55,7 +58,8 @@
                                 <div class="form-group mb-4">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <label for="password" class="font-weight-medium mb-1">Password</label>
-                                        <a href="{{ URL('/admin/forgotPassword') }}" class="text-muted" style="font-size: 12.5px;">
+                                        <a href="{{ URL('/admin/forgotPassword') }}" class="text-muted"
+                                            style="font-size: 12.5px;">
                                             Forgot password?
                                         </a>
                                     </div>
@@ -75,7 +79,8 @@
                                     <button class="btn btn-primary btn-block py-2" type="submit" id="btnSub">
                                         Log In
                                     </button>
-                                    <button class="btn btn-primary btn-block py-2" type="button" style="display:none;" id="btnSub2" disabled>
+                                    <button class="btn btn-primary btn-block py-2" type="button" style="display:none;"
+                                        id="btnSub2" disabled>
                                         <i class="fa fa-spinner fa-spin mr-1"></i> Logging you in...
                                     </button>
                                 </div>
@@ -106,7 +111,7 @@
     <script>
         $("#emailaddress").focus();
 
-        $("#LOGINFORM").on('submit', function (e) {
+        $("#LOGINFORM").on('submit', function(e) {
             if (!e.isDefaultPrevented()) {
                 $("#btnSub").hide();
                 $("#btnSub2").show();
@@ -118,25 +123,29 @@
                     contentType: false,
                     cache: false,
                     processData: false,
-                    success: function (data) {
+                    success: function(data) {
                         if (data['status']) {
-                            $.NotificationApp.send("Congratulation !", data.message, "top-right", "#3b98b5", "success");
-                            setTimeout(function () {
+                            $.NotificationApp.send("Congratulation !", data.message, "top-right",
+                                "#3b98b5", "success");
+                            setTimeout(function() {
                                 window.location.href = '{{ route('Dashboard') }}';
                             }, 900);
                         } else {
                             if (data['statusCode'] == '101') {
-                                $.NotificationApp.send("Warning !", data.message, "top-right", "#3b98b5", "warning");
+                                $.NotificationApp.send("Warning !", data.message, "top-right",
+                                    "#3b98b5", "warning");
                                 $("#emailaddress").focus();
                             } else if (data['statusCode'] == '102') {
-                                $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5", "error");
+                                $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5",
+                                    "error");
                             }
                             $("#btnSub").show();
                             $("#btnSub2").hide();
                         }
                     },
-                    error: function () {
-                        $.NotificationApp.send("Error !", 'Unable to sign in. Please try again.', "top-right", "#3b98b5", "error");
+                    error: function() {
+                        $.NotificationApp.send("Error !", 'Unable to sign in. Please try again.',
+                            "top-right", "#3b98b5", "error");
                         $("#btnSub").show();
                         $("#btnSub2").hide();
                     }
@@ -144,7 +153,7 @@
             }
         });
 
-        $(".toggle-password").on("click", function () {
+        $(".toggle-password").on("click", function() {
             var icon = $(this).find("i");
             icon.toggleClass("fa-eye fa-eye-slash");
             var input = $($(this).attr("toggle"));
