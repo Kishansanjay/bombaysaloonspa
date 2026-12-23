@@ -83,7 +83,7 @@
                             <div class="entry-content">
                                 <div class="bss-article-meta">
                                     <span class="bss-meta-item">
-                                        <i class="fab fa-user-o" aria-hidden="true"></i>
+                                        <i class="fa fa-user" aria-hidden="true"></i>
                                         <span>Admin</span>
                                     </span>
                                     <span class="bss-meta-sep" aria-hidden="true">&bull;</span>

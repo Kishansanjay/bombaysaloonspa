@@ -79,12 +79,12 @@
                                 <h5 class="text-uppercase mt-0 mb-3 bg-light p-2 rounded">Images</h5>
 
                                 <div class="form-group">
-                                    <label for="blogFile">Image <small class="text-muted">(Max 1 MB)</small></label>
+                                    <label for="blogFile">Image <small class="text-muted">(JPEG, JPG, PNG, WEBP)</small></label>
                                     <input type="file" class="dropify" id="blogFile" name="blogFile"
-                                        data-max-file-size="1M"
-                                        accept="image/jpeg,image/png,image/webp"
+                                        data-max-file-size="10M"
+                                        accept=".jpeg,.jpg,.png,.webp,image/jpeg,image/png,image/webp"
                                         data-default-file="{{ asset('/uploads/blog') }}/{{ isset($data) ? $data->blog_photo : 'default.png' }}" />
-                                    <small class="form-text text-muted">Maximum allowed file size: 1 MB.</small>
+                                    <small class="form-text text-muted">Supports JPEG, JPG, PNG, WEBP — automatically compressed and saved as WebP.</small>
                                 </div>
 
                                 <div class="form-group mb-3">
@@ -209,28 +209,59 @@
             delete keys[e.which];
         });
 
-        $("#blogFile").on('change', function() {
-            var file = this.files && this.files[0];
-            if (file && file.size > 1048576) {
-                $(this).val('');
-                var drEvent = $(this).data('dropify');
-                if (drEvent && typeof drEvent.resetPreview === 'function') {
-                    drEvent.resetPreview();
-                    drEvent.clearElement();
+        function compressImageToWebp(file) {
+            return new Promise(function(resolve) {
+                var allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+                if (!file || allowed.indexOf(file.type) === -1) {
+                    resolve(file);
+                    return;
                 }
-                $.NotificationApp.send("Warning !", "Image size must not exceed 1 MB.", "top-right",
-                    "#3b98b5", "warning");
-            }
-        });
+                var reader = new FileReader();
+                reader.onload = function(ev) {
+                    var img = new Image();
+                    img.onload = function() {
+                        var maxDim = 1600;
+                        var w = img.width;
+                        var h = img.height;
+                        if (w > maxDim || h > maxDim) {
+                            if (w >= h) {
+                                h = Math.round((h * maxDim) / w);
+                                w = maxDim;
+                            } else {
+                                w = Math.round((w * maxDim) / h);
+                                h = maxDim;
+                            }
+                        }
+                        var canvas = document.createElement('canvas');
+                        canvas.width = w;
+                        canvas.height = h;
+                        var ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, w, h);
+                        if (canvas.toBlob) {
+                            canvas.toBlob(function(blob) {
+                                if (!blob) {
+                                    resolve(file);
+                                    return;
+                                }
+                                var baseName = (file.name || 'blog-image').replace(/\.[^.]+$/, '');
+                                var webpFile = new File([blob], baseName + '.webp', { type: 'image/webp' });
+                                resolve(webpFile);
+                            }, 'image/webp', 0.8);
+                        } else {
+                            resolve(file);
+                        }
+                    };
+                    img.onerror = function() { resolve(file); };
+                    img.src = ev.target.result;
+                };
+                reader.onerror = function() { resolve(file); };
+                reader.readAsDataURL(file);
+            });
+        }
 
         $("#BLOGFORM").on('submit', function(e) {
             e.preventDefault();
-            var blogInput = document.getElementById('blogFile');
-            if (blogInput && blogInput.files && blogInput.files[0] && blogInput.files[0].size > 1048576) {
-                $.NotificationApp.send("Warning !", "Image size must not exceed 1 MB.", "top-right",
-                    "#3b98b5", "warning");
-                return;
-            }
+            var formEl = this;
             if (typeof CKEDITOR !== 'undefined') {
                 for (var instance in CKEDITOR.instances) {
                     CKEDITOR.instances[instance].updateElement();
@@ -241,43 +272,53 @@
             var originalText = $btn.html();
             $btn.prop('disabled', true).html('<i class="mdi mdi-loading mdi-spin mr-1"></i> Saving...');
 
-            $.ajax({
-                url: @if (isset($data))
-                    '{{ URL::route('blog.update', $data->id) }}'
-                @else
-                    '{{ URL::route('blog.store') }}'
-                @endif,
-                type: "POST",
-                data: new FormData(this),
-                contentType: false,
-                cache: false,
-                processData: false,
-                success: function(data) {
-                    if (data['status']) {
-                        $.NotificationApp.send("Congratulation !", data.message, "top-right",
-                            "#3b98b5", "success");
-                        setTimeout(function() {
-                            window.location.href = '{{ route('blog.index') }}';
-                        }, 1000);
-                    } else {
-                        $btn.prop('disabled', false).html(originalText);
-                        if (data['statusCode'] == '101') {
-                            $.NotificationApp.send("Warning !", data.message, "top-right",
-                                "#3b98b5", "warning");
-                        } else if (data['statusCode'] == '102') {
-                            $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5",
-                                "error");
-                        } else {
-                            $.NotificationApp.send("Warning !", data.message, "top-right",
-                                "#3b98b5", "warning");
-                        }
-                    }
-                },
-                error: function(xhr) {
-                    $btn.prop('disabled', false).html(originalText);
-                    var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : "Something went wrong. Please try again.";
-                    $.NotificationApp.send("Error !", msg, "top-right", "#3b98b5", "error");
+            var formData = new FormData(formEl);
+            var blogInput = document.getElementById('blogFile');
+            var rawFile = (blogInput && blogInput.files && blogInput.files[0]) ? blogInput.files[0] : null;
+
+            compressImageToWebp(rawFile).then(function(processedFile) {
+                if (processedFile) {
+                    formData.set('blogFile', processedFile, processedFile.name);
                 }
+
+                $.ajax({
+                    url: @if (isset($data))
+                        '{{ URL::route('blog.update', $data->id) }}'
+                    @else
+                        '{{ URL::route('blog.store') }}'
+                    @endif,
+                    type: "POST",
+                    data: formData,
+                    contentType: false,
+                    cache: false,
+                    processData: false,
+                    success: function(data) {
+                        if (data['status']) {
+                            $.NotificationApp.send("Congratulation !", data.message, "top-right",
+                                "#3b98b5", "success");
+                            setTimeout(function() {
+                                window.location.href = '{{ route('blog.index') }}';
+                            }, 1000);
+                        } else {
+                            $btn.prop('disabled', false).html(originalText);
+                            if (data['statusCode'] == '101') {
+                                $.NotificationApp.send("Warning !", data.message, "top-right",
+                                    "#3b98b5", "warning");
+                            } else if (data['statusCode'] == '102') {
+                                $.NotificationApp.send("Error !", data.message, "top-right", "#3b98b5",
+                                    "error");
+                            } else {
+                                $.NotificationApp.send("Warning !", data.message, "top-right",
+                                    "#3b98b5", "warning");
+                            }
+                        }
+                    },
+                    error: function(xhr) {
+                        $btn.prop('disabled', false).html(originalText);
+                        var msg = (xhr.responseJSON && xhr.responseJSON.message) ? xhr.responseJSON.message : "Something went wrong. Please try again.";
+                        $.NotificationApp.send("Error !", msg, "top-right", "#3b98b5", "error");
+                    }
+                });
             });
         });
     </script>

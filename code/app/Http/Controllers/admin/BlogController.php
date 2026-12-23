@@ -34,6 +34,76 @@ class BlogController extends Controller
     }
 
     /**
+     * Compress and save an uploaded JPEG, PNG, or WEBP image as a lightweight .webp file.
+     */
+    private function saveCompressedWebp($file, $destinationPath)
+    {
+        $mime = $file->getMimeType();
+        $allowed = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
+        if (!in_array($mime, $allowed, true)) {
+            return null;
+        }
+
+        if (!is_dir($destinationPath)) {
+            mkdir($destinationPath, 0755, true);
+        }
+
+        $filename = time() . '_' . uniqid() . '.webp';
+        $targetPath = rtrim($destinationPath, '/') . '/' . $filename;
+        $tmpPath = $file->getPathname();
+
+        if (!function_exists('imagewebp')) {
+            $ext = $file->getClientOriginalExtension() ?: 'webp';
+            $filename = time() . '_' . uniqid() . '.' . $ext;
+            $file->move($destinationPath, $filename);
+            return $filename;
+        }
+
+        $src = null;
+        if ($mime === 'image/png') {
+            $src = @imagecreatefrompng($tmpPath);
+            if ($src) {
+                imagepalettetotruecolor($src);
+                imagealphablending($src, false);
+                imagesavealpha($src, true);
+            }
+        } elseif ($mime === 'image/webp') {
+            $src = @imagecreatefromwebp($tmpPath);
+        } else {
+            $src = @imagecreatefromjpeg($tmpPath);
+        }
+
+        if (!$src) {
+            return null;
+        }
+
+        $origW = imagesx($src);
+        $origH = imagesy($src);
+        $maxDim = 1600;
+
+        if ($origW > $maxDim || $origH > $maxDim) {
+            if ($origW >= $origH) {
+                $newW = $maxDim;
+                $newH = (int) round(($origH * $maxDim) / $origW);
+            } else {
+                $newH = $maxDim;
+                $newW = (int) round(($origW * $maxDim) / $origH);
+            }
+            $dst = imagecreatetruecolor($newW, $newH);
+            imagealphablending($dst, false);
+            imagesavealpha($dst, true);
+            imagecopyresampled($dst, $src, 0, 0, 0, 0, $newW, $newH, $origW, $origH);
+            imagedestroy($src);
+            $src = $dst;
+        }
+
+        $saved = imagewebp($src, $targetPath, 80);
+        imagedestroy($src);
+
+        return $saved ? $filename : null;
+    }
+
+    /**
      * Store a newly created resource in storage.
      *
      * @param  \Illuminate\Http\Request  $request
@@ -43,12 +113,13 @@ class BlogController extends Controller
     {
         $validator = \Validator::make($request->all(), [
             'title' => 'required',
-            'blogFile' => 'required|file|max:1024',
+            'blogFile' => 'required|image|mimes:jpeg,jpg,png,webp|max:10240',
             'description' => 'required',
         ],[
             'title.required' => 'Enter Blog Title !!!<br>',
             'blogFile.required' => 'Enter Blog Image !!!<br>',
-            'blogFile.max' => 'Blog Image must not be greater than 1 MB !!!<br>',
+            'blogFile.mimes' => 'Upload JPEG, JPG, PNG, or WEBP Image !!!<br>',
+            'blogFile.max' => 'Blog Image must not be greater than 10 MB !!!<br>',
         ]);
 
         if ($validator->fails())
@@ -57,19 +128,14 @@ class BlogController extends Controller
         }else{
             $data = new Blog();
 
-            //print_r($request->hasFile('blogFile'));
-
-            $filename = "";
             $destinationPath = 'uploads/blog';
             $status = true;
             if ($request->hasFile('blogFile')) {
-                $files = $request->file('blogFile');
-                if($files->getMimeType()=="image/png" || $files->getMimeType()=="image/jpeg"){
-                    $filename=strtotime(date('d-m-Y h:i:s')).".".$files->getClientOriginalExtension();
-                    $data->blog_photo = $filename;
-                    $files->move($destinationPath,$filename);
-                }else{
-                    $status=false;
+                $savedName = $this->saveCompressedWebp($request->file('blogFile'), $destinationPath);
+                if ($savedName) {
+                    $data->blog_photo = $savedName;
+                } else {
+                    $status = false;
                 }
             }
 
@@ -98,7 +164,7 @@ class BlogController extends Controller
                     return(array("status"=>false,"statusCode"=>'104',"data"=>'','message'=>'Something Wrong! Try Again'));
                 }
             }else {
-                return (array("status" => false,"statusCode"=>'103', "data" => '', "message" => 'Upload jpeg or Png Image!'));
+                return (array("status" => false,"statusCode"=>'103', "data" => '', "message" => 'Upload JPEG, JPG, PNG, or WEBP Image!'));
             }
         }
     }
@@ -137,11 +203,12 @@ class BlogController extends Controller
     {
         $validator = \Validator::make($request->all(), [
             'title' => 'required',
-            'blogFile' => 'nullable|file|max:1024',
+            'blogFile' => 'nullable|image|mimes:jpeg,jpg,png,webp|max:10240',
             'description' => 'required',
         ],[
             'title.required' => 'Enter Blog Title !!!<br>',
-            'blogFile.max' => 'Blog Image must not be greater than 1 MB !!!<br>',
+            'blogFile.mimes' => 'Upload JPEG, JPG, PNG, or WEBP Image !!!<br>',
+            'blogFile.max' => 'Blog Image must not be greater than 10 MB !!!<br>',
         ]);
 
         if ($validator->fails())
@@ -151,20 +218,17 @@ class BlogController extends Controller
 
             $data = Blog::find($id);
 
-            $filename = "";
             $destinationPath = 'uploads/blog';
             $status = true;
             if ($request->hasFile('blogFile')) {
-                $files = $request->file('blogFile');
-                if($files->getMimeType()=="image/png" || $files->getMimeType()=="image/jpeg"){
-                    $filename=strtotime(date('d-m-Y h:i:s')).".".$files->getClientOriginalExtension();
-                    if(!empty($data->blog_photo)){
-                        unlink($destinationPath.'/'.$data->blog_photo);
+                $savedName = $this->saveCompressedWebp($request->file('blogFile'), $destinationPath);
+                if ($savedName) {
+                    if (!empty($data->blog_photo) && file_exists($destinationPath . '/' . $data->blog_photo)) {
+                        @unlink($destinationPath . '/' . $data->blog_photo);
                     }
-                    $data->blog_photo = $filename;
-                    $files->move($destinationPath,$filename);
-                }else{
-                    $status=false;
+                    $data->blog_photo = $savedName;
+                } else {
+                    $status = false;
                 }
             }
 
@@ -191,7 +255,7 @@ class BlogController extends Controller
                     return(array("status"=>false,"statusCode"=>'104',"data"=>'','message'=>'Something Wrong! Try Again'));
                 }
             }else {
-                return (array("status" => false,"statusCode"=>'103', "data" => '', "message" => 'Upload jpeg or Png Image!'));
+                return (array("status" => false,"statusCode"=>'103', "data" => '', "message" => 'Upload JPEG, JPG, PNG, or WEBP Image!'));
             }
         }
     }
@@ -225,25 +289,35 @@ class BlogController extends Controller
     public function blogSearch(Request $request){
         if($request->ajax())
         {
-            if(isset($request->text)){
-                $text = $request->text;
+            $query = DB::table('blog')->whereNull('deleted_at');
 
-                $arr1 = explode(",", $request->filter);
-                $date1 = $arr1[0];
-                $date2 = $arr1[1];
-                $category = $request->category;
+            $arr1 = $request->filter ? explode(",", $request->filter) : [];
+            $date1 = isset($arr1[0]) ? trim($arr1[0]) : '';
+            $date2 = isset($arr1[1]) ? trim($arr1[1]) : '';
+            $category = trim((string) $request->category);
+            $search = trim((string) $request->search);
 
-                if ($category == "" || $category == null) {
-                    $data = db::table("blog")->whereBetween("blog_date", [$date1, $date2])->paginate('15');
-                }else{
-                    $data = db::table("blog")->where(['blog_cat'=>$category])->whereBetween("blog_date", [$date1, $date2])->paginate('15');
-                }
-
-                return view('admin.forms.BlogSearch', compact('data'))->render();
-            }else{
-                $data = DB::table('blog')->orderBy('blog_date','desc')->paginate('15');
-                return view('admin.forms.BlogSearch', compact('data'))->render();
+            if ($category !== '') {
+                $query->where('blog_cat', $category);
             }
+
+            if ($date1 !== '' && $date2 !== '') {
+                $query->whereBetween('blog_date', [$date1, $date2]);
+            } elseif ($date1 !== '') {
+                $query->where('blog_date', '>=', $date1);
+            } elseif ($date2 !== '') {
+                $query->where('blog_date', '<=', $date2);
+            }
+
+            if ($search !== '') {
+                $query->where(function ($q) use ($search) {
+                    $q->where('blog_title', 'like', '%' . $search . '%')
+                      ->orWhere('author', 'like', '%' . $search . '%');
+                });
+            }
+
+            $data = $query->orderBy('id', 'desc')->paginate('15');
+            return view('admin.forms.BlogSearch', compact('data'))->render();
         }
     }
 }

@@ -25,12 +25,17 @@
 
                             <div class="form-row align-items-end mb-3">
                                 <div class="form-group col-md-3 mb-2 mb-md-0">
-                                    <label for="from_date" class="col-form-label">From Date <span class="text-danger">*</span></label>
-                                    <input type="date" name="from_date" id="from_date" class="form-control" value="{{ date('Y-m-01') }}" required>
+                                    <label for="blog_search" class="col-form-label">Search</label>
+                                    <input type="search" name="search" id="blog_search" class="form-control"
+                                        placeholder="Search title or author...">
                                 </div>
-                                <div class="form-group col-md-3 mb-2 mb-md-0">
-                                    <label for="to_date" class="col-form-label">To Date <span class="text-danger">*</span></label>
-                                    <input type="date" name="to_date" id="to_date" class="form-control" value="{{ date('Y-m-t') }}" required>
+                                <div class="form-group col-md-2 mb-2 mb-md-0">
+                                    <label for="from_date" class="col-form-label">From Date</label>
+                                    <input type="date" name="from_date" id="from_date" class="form-control" value="">
+                                </div>
+                                <div class="form-group col-md-2 mb-2 mb-md-0">
+                                    <label for="to_date" class="col-form-label">To Date</label>
+                                    <input type="date" name="to_date" id="to_date" class="form-control" value="">
                                 </div>
                                 <div class="form-group col-md-3 mb-2 mb-md-0">
                                     <label for="category" class="col-form-label">Category</label>
@@ -41,8 +46,8 @@
                                         @endforeach
                                     </select>
                                 </div>
-                                <div class="form-group col-md-3 mb-0">
-                                    <button type="button" class="btn btn-info waves-effect waves-light dateSearch">
+                                <div class="form-group col-md-2 mb-0">
+                                    <button type="button" class="btn btn-info btn-block waves-effect waves-light dateSearch">
                                         <i class="fe-search mr-1"></i> Search
                                     </button>
                                 </div>
@@ -92,15 +97,28 @@
             });
         });
 
-        var all = [];
+        var searchDebounce = null;
+        function runBlogFilter(page, $btn) {
+            var date1 = $("#from_date").val() || '';
+            var date2 = $("#to_date").val() || '';
+            var category = $("#category").val() || '';
+            var search = $("#blog_search").val() || '';
+            fetch_data(page || 1, 'category', [date1, date2], category, search, $btn);
+        }
+
         $(document).on('click', '.dateSearch', function() {
-            var $btn = $(this);
-            var date1 = $("#from_date").val();
-            var date2 = $("#to_date").val();
-            var category = $("#category").val();
-            var arr2 = [date1, date2];
-            fetch_data(1, 'category', arr2, category, $btn);
-            all = ['category', arr2, category];
+            runBlogFilter(1, $(this));
+        });
+
+        $(document).on('change', '#from_date, #to_date, #category, #blog_search', function() {
+            runBlogFilter(1);
+        });
+
+        $(document).on('input', '#blog_search', function() {
+            clearTimeout(searchDebounce);
+            searchDebounce = setTimeout(function() {
+                runBlogFilter(1);
+            }, 300);
         });
 
         $(document).on('click', '.pagination a', function(e) {
@@ -109,11 +127,11 @@
             if (!href || href.indexOf('page=') === -1) {
                 return;
             }
-            var page = href.split('page=')[1];
-            fetch_data(page, all[0], all[1], all[2]);
+            var page = href.split('page=')[1].split('&')[0];
+            runBlogFilter(page);
         });
 
-        function fetch_data(page, text, filter, category, $btn) {
+        function fetch_data(page, text, filter, category, search, $btn) {
             var originalHtml = null;
             if ($btn && $btn.length) {
                 originalHtml = $btn.html();
@@ -121,7 +139,14 @@
             }
 
             $.ajax({
-                url: "{{ route('blog.index') }}/pagination/fetch_data?page=" + page + "&text=" + text + "&filter=" + filter + "&category=" + category,
+                url: "{{ route('blog.index') }}/pagination/fetch_data",
+                data: {
+                    page: page,
+                    text: text,
+                    filter: Array.isArray(filter) ? filter.join(',') : (filter || ''),
+                    category: category || '',
+                    search: search || ''
+                },
                 success: function(data) {
                     $('#Loaddata').html(data);
                 },
@@ -136,11 +161,6 @@
             });
         }
 
-        var date1 = $("#from_date").val();
-        var date2 = $("#to_date").val();
-        var category = $("#category").val();
-        var arr2 = [date1, date2];
-        fetch_data(1, 'category', arr2, category);
-        all = ['category', arr2, category];
+        runBlogFilter(1);
     </script>
 @endsection

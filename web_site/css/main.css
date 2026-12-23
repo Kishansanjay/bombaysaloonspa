@@ -26963,7 +26963,7 @@ body.active-side-header.slide-right .page_header_side {
     margin-left: auto;
     margin-right: auto;
     margin-top: -30px;
-    max-width: 92%;
+    max-width: 100%;
     padding: 50px;
     padding-bottom: 48px;
     position: relative;
@@ -31872,4 +31872,8 @@ ul.list1 {
     .bss-locpage-book-cta-row {
         padding-left: 0;
     }
+}
+
+#blogResults .vertical-item.post {
+    padding: 8px;
 }

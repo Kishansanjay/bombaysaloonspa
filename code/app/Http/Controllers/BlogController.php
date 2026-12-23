@@ -8,20 +8,40 @@ use Illuminate\Support\Facades\DB;
 
 class BlogController extends Controller
 {
-    public function showBlog(){
+    public function showBlog(Request $request){
+        $search = trim((string) $request->get('search', ''));
 
-        $data = DB::table('blog')->whereNull('deleted_at')->where('blog_date','<=',date('Y-m-d'))->where(['status'=>1])->orderBy('blog_date','desc')->paginate(500);
-        $blogcount = count($data);
+        $query = DB::table('blog')
+            ->whereNull('deleted_at')
+            ->where('blog_date', '<=', date('Y-m-d'))
+            ->where(['status' => 1]);
 
-        $blog = DB::table('blog')->whereNull('deleted_at')->where('blog_date','<=',date('Y-m-d'))->where(['status'=>1])->limit(500)->orderBy('blog_date','desc')->get();
-        //$cate = DB::table('blog1')->select('id','blog_cat')->whereNull('deleted_at')->groupBy('blog_cat')->get();
-
-        if($blogcount == 0){
-            return redirect('/');
-        } else {
-            return view('blog',compact('data','blog'));
+        if ($search !== '') {
+            $query->where(function ($q) use ($search) {
+                $q->where('blog_title', 'like', '%' . $search . '%')
+                  ->orWhere('blog_text', 'like', '%' . $search . '%')
+                  ->orWhere('author', 'like', '%' . $search . '%');
+            });
         }
 
+        $data = $query->orderBy('blog_date', 'desc')
+            ->orderBy('id', 'desc')
+            ->paginate(10)
+            ->appends($search !== '' ? ['search' => $search] : []);
+
+        $blog = DB::table('blog')
+            ->whereNull('deleted_at')
+            ->where('blog_date', '<=', date('Y-m-d'))
+            ->where(['status' => 1])
+            ->limit(10)
+            ->orderBy('blog_date', 'desc')
+            ->get();
+
+        if ($search === '' && $data->total() === 0) {
+            return redirect('/');
+        }
+
+        return view('blog', compact('data', 'blog', 'search'));
     }
 
     public function DetailView($id){
