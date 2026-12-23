@@ -46,10 +46,10 @@
                     <div class="logo-box">
                         <a href="{{route('Store.Dashboard')}}" class="logo text-center">
                            <span class="logo-lg">
-                                <img src="{{asset('panel/assets/images/logo-light.png')}}" alt="" height="60">
+                                <img src="{{asset('panel/assets/images/logo-light.png')}}" alt="" height="60" loading="lazy">
                             </span>
                             <span class="logo-sm">
-                                <img src="{{asset('panel/assets/images/logo-light.png')}}" alt="" height="24">
+                                <img src="{{asset('panel/assets/images/logo-light.png')}}" alt="" height="24" loading="lazy">
                             </span>
                         </a>
                     </div>
@@ -137,7 +137,7 @@
 
                             <li class="dropdown notification-list">
                                 <a class="nav-link dropdown-toggle nav-user mr-0 waves-effect" data-toggle="dropdown" href="#" role="button" aria-haspopup="false" aria-expanded="false">
-                                    <img src="{{asset('uploads/user')}}/{{Session::get('StoreLogin')['image']}}" class="rounded-circle">
+                                    <img src="{{asset('uploads/user')}}/{{Session::get('StoreLogin')['image']}}" class="rounded-circle" loading="lazy">
                                     <span class="pro-user-name ml-1">
                                         {{Session::get('StoreLogin')['username']}}<i class="mdi mdi-chevron-down"></i>
                                     </span>
@@ -190,7 +190,7 @@
     <div class="container-fluid">
         <div class="row">
             <div class="col-md-6">
-                Copyright © 2019 - 2019 MSquare Beauty | Develped by <a href="https://www.xirainfotech.com" target="_blank"><img src="https://www.xirainfotech.com/xlogo.png" width="18" alt=""></a>
+                Copyright © 2019 - 2019 MSquare Beauty | Develped by <a href="https://www.xirainfotech.com" target="_blank"><img src="https://www.xirainfotech.com/xlogo.png" width="18" alt="" loading="lazy"></a>
             </div>
             <!--<div class="col-md-6">
                 <div class="text-md-right footer-links d-none d-sm-block">
@@ -216,7 +216,7 @@
         {{--<!-- User box -->--}}
         {{--<div class="user-box">--}}
             {{--<div class="user-img">--}}
-                {{--<img src="{{asset('panel/assets/images/users/user-1.jpg')}}" alt="user-img" title="Mat Helme" class="rounded-circle img-fluid">--}}
+                {{--<img src="{{asset('panel/assets/images/users/user-1.jpg')}}" alt="user-img" title="Mat Helme" class="rounded-circle img-fluid" loading="lazy">--}}
                 {{--<a href="javascript:void(0);" class="user-edit"><i class="mdi mdi-pencil"></i></a>--}}
             {{--</div>--}}
 
@@ -269,28 +269,28 @@
         {{--<div class="p-3">--}}
             {{--<div class="inbox-widget">--}}
                 {{--<div class="inbox-item">--}}
-                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-2.jpg')}}" class="rounded-circle" alt=""></div>--}}
+                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-2.jpg')}}" class="rounded-circle" alt="" loading="lazy"></div>--}}
                     {{--<p class="inbox-item-author"><a href="javascript: void(0);" class="text-dark">Tomaslau</a></p>--}}
                     {{--<p class="inbox-item-text">I've finished it! See you so...</p>--}}
                 {{--</div>--}}
                 {{--<div class="inbox-item">--}}
-                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-3.jpg')}}'" class="rounded-circle" alt=""></div>--}}
+                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-3.jpg')}}'" class="rounded-circle" alt="" loading="lazy"></div>--}}
                     {{--<p class="inbox-item-author"><a href="javascript: void(0);" class="text-dark">Stillnotdavid</a></p>--}}
                     {{--<p class="inbox-item-text">This theme is awesome!</p>--}}
                 {{--</div>--}}
                 {{--<div class="inbox-item">--}}
-                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-4.jpg')}}" class="rounded-circle" alt=""></div>--}}
+                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-4.jpg')}}" class="rounded-circle" alt="" loading="lazy"></div>--}}
                     {{--<p class="inbox-item-author"><a href="javascript: void(0);" class="text-dark">Kurafire</a></p>--}}
                     {{--<p class="inbox-item-text">Nice to meet you</p>--}}
                 {{--</div>--}}
 
                 {{--<div class="inbox-item">--}}
-                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-5.jpg')}}" class="rounded-circle" alt=""></div>--}}
+                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-5.jpg')}}" class="rounded-circle" alt="" loading="lazy"></div>--}}
                     {{--<p class="inbox-item-author"><a href="javascript: void(0);" class="text-dark">Shahedk</a></p>--}}
                     {{--<p class="inbox-item-text">Hey! there I'm available...</p>--}}
                 {{--</div>--}}
                 {{--<div class="inbox-item">--}}
-                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-6.jpg')}}" class="rounded-circle" alt=""></div>--}}
+                    {{--<div class="inbox-item-img"><img src="{{asset('panel/assets/images/users/user-6.jpg')}}" class="rounded-circle" alt="" loading="lazy"></div>--}}
                     {{--<p class="inbox-item-author"><a href="javascript: void(0);" class="text-dark">Adhamdannaway</a></p>--}}
                     {{--<p class="inbox-item-text">This theme is awesome!</p>--}}
                 {{--</div>--}}

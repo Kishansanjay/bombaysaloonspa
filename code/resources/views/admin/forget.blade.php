@@ -32,7 +32,7 @@
                         <div class="card-body p-4 p-sm-5">
                             <div class="text-center mb-4">
                                 <a href="{{ route('Dashboard') }}" class="d-inline-block mb-3">
-                                    <img src="{{ asset('panel/assets/images/logoms.png') }}" alt="Bombay Salon & Spa" style="max-height: 64px; width: auto;">
+                                    <img src="{{ asset('panel/assets/images/logoms.png') }}" alt="Bombay Salon & Spa" style="max-height: 64px; width: auto;" loading="lazy">
                                 </a>
                                 <h4 class="mb-1 font-weight-bold">Reset Password</h4>
                                 <p class="text-muted mb-0" style="font-size: 13.5px;">

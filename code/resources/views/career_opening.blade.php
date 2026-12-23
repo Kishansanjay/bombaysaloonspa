@@ -101,47 +101,47 @@
                         data-loop="true">
                         <a href="{{ asset('web_site/images/square/01.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/01.webp') }}" alt="Waxing">
+                            <img src="{{ asset('web_site/images/square/01.webp') }}" alt="Waxing" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/02.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/02.webp') }}" alt="Threading">
+                            <img src="{{ asset('web_site/images/square/02.webp') }}" alt="Threading" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/03.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/03.webp') }}" alt="Facial">
+                            <img src="{{ asset('web_site/images/square/03.webp') }}" alt="Facial" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/04.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/04.webp') }}" alt="Hairstyle">
+                            <img src="{{ asset('web_site/images/square/04.webp') }}" alt="Hairstyle" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/05.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/05.webp') }}" alt="skin care">
+                            <img src="{{ asset('web_site/images/square/05.webp') }}" alt="skin care" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/06.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/06.webp') }}" alt="Facial">
+                            <img src="{{ asset('web_site/images/square/06.webp') }}" alt="Facial" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/07.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/07.webp') }}" alt="heena">
+                            <img src="{{ asset('web_site/images/square/07.webp') }}" alt="heena" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/08.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/08.webp') }}" alt="Eyebrow">
+                            <img src="{{ asset('web_site/images/square/08.webp') }}" alt="Eyebrow" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/09.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/09.webp') }}" alt="eyelashes">
+                            <img src="{{ asset('web_site/images/square/09.webp') }}" alt="eyelashes" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/10.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/10.webp') }}" alt="Waxing">
+                            <img src="{{ asset('web_site/images/square/10.webp') }}" alt="Waxing" loading="lazy">
                         </a>
                         <a href="{{ asset('web_site/images/square/11.webp') }}" class="photoswipe-link" data-width="800"
                             data-height="800">
-                            <img src="{{ asset('web_site/images/square/11.webp') }}" alt="Threading">
+                            <img src="{{ asset('web_site/images/square/11.webp') }}" alt="Threading" loading="lazy">
                         </a>
                     </div>
                 </div>

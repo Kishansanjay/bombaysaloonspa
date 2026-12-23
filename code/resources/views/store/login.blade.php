@@ -31,7 +31,7 @@
 
                         <div class="text-center w-75 m-auto">
                             <a href="index.html">
-                                <span><img src="{{asset('panel/assets/images/logoms.png')}}" alt="" height="100%"></span>
+                                <span><img src="{{asset('panel/assets/images/logoms.png')}}" alt="" height="100%" loading="lazy"></span>
                             </a>
                             <p class="text-muted mb-2 mt-2">Enter your username and password to access Store panel.</p>
                         </div>

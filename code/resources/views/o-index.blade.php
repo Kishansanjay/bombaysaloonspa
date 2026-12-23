@@ -99,10 +99,10 @@
         <div class="flexslider nav-true">
             <ul class="slides">
                 {{-- <li class="ls cover-image">
-                    <img src="{{ asset('web_site/images/banner/o-gift-offer.png') }}" loading="auto" alt="gift">
+                    <img src="{{ asset('web_site/images/banner/o-gift-offer.webp') }}" loading="auto" alt="gift">
                 </li>
                 <li class="ls cover-image">
-                    <img src="{{ asset('web_site/images/banner/gift-offer.png') }}" loading="auto" alt="gift">
+                    <img src="{{ asset('web_site/images/banner/gift-offer.webp') }}" loading="auto" alt="gift">
                 </li> --}}
                 <li class="ls cover-image">
                     <img src="{{ asset('web_site/images/banner/eyebrow.webp') }}" loading="auto" alt="eyebrow">
@@ -230,7 +230,7 @@
             <div class="row">
                 <div class="col-4 d-none d-md-block">
                     <img data-src="{{ asset('web_site/images/parallax/about-us.webp') }}" class="lazy"
-                        alt="threading service in atlanta">
+                        alt="threading service in atlanta" loading="lazy">
                 </div>
                 <div class="col-md-8 col-12">
                     <div class="divider-60 d-none d-xl-block"></div>
@@ -262,7 +262,7 @@
                                     <div class="hello-img text-center">
                                         <img class="lazy"
                                             data-src="{{ asset('web_site/images/home/threading_thumb.webp') }}"
-                                            width="200" height="200" alt="Threading salon in atlanta">
+                                            width="200" height="200" alt="Threading salon in atlanta" loading="lazy">
                                         <span>Threading</span>
                                     </div>
                                     <div class="hello-content text-center">
@@ -277,7 +277,7 @@
                                         <div class="hello-img text-center">
                                             <img class="lazy"
                                                 data-src="{{ asset('web_site/images/home/wax_thumb.webp') }}"
-                                                width="200" height="200" alt="Waxing service in atlanta">
+                                                width="200" height="200" alt="Waxing service in atlanta" loading="lazy">
                                             <span>Waxing</span>
                                         </div>
                                         <div class="hello-content text-center">
@@ -293,7 +293,7 @@
                                         <div class="hello-img text-center">
                                             <img class="lazy"
                                                 data-src="{{ asset('web_site/images/home/skin_thumb.webp') }}"
-                                                width="200" height="200" alt="Skin Care service in atlanta">
+                                                width="200" height="200" alt="Skin Care service in atlanta" loading="lazy">
                                             <span>Skin Care</span>
                                         </div>
                                         <div class="hello-content text-center">
@@ -309,7 +309,7 @@
                                         <div class="hello-img text-center">
                                             <img class="lazy"
                                                 data-src="{{ asset('web_site/images/home/hair_thumb.webp') }}"
-                                                width="200" height="200" alt="Hairstyle service in atlanta">
+                                                width="200" height="200" alt="Hairstyle service in atlanta" loading="lazy">
                                             <span>Hair </span>
                                         </div>
                                         <div class="hello-content text-center">
@@ -325,7 +325,7 @@
                                         <div class="hello-img text-center">
                                             <img class="lazy"
                                                 data-src="{{ asset('web_site/images/home/heena_thumb.webp') }}"
-                                                width="200" height="200" alt="Heena & Piercing service in atlanta">
+                                                width="200" height="200" alt="Heena & Piercing service in atlanta" loading="lazy">
                                             <span>Heena & Piercing</span>
                                         </div>
                                         <div class="hello-content text-center">
@@ -342,7 +342,7 @@
                                             <img class="lazy"
                                                 data-src="{{ asset('web_site/images/home/eye_thumb.webp') }}"
                                                 width="200" height="200"
-                                                alt="Eyelashes extension service in atlanta">
+                                                alt="Eyelashes extension service in atlanta" loading="lazy">
                                             <span>Eyelashes</span>
                                         </div>
                                         <div class="hello-content text-center">
@@ -375,7 +375,7 @@
                                 data-iframe="{{ asset('web_site/images/parallax/eyebrow-bombay.mp4') }}">
                                 <img class="lazy"
                                     data-src="{{ asset('web_site/images/parallax/video_background.webp') }}"
-                                    alt="heena salon in atlanta">
+                                    alt="heena salon in atlanta" loading="lazy">
                             </a>
                         </div>
                         <div class="video-simple">
@@ -384,7 +384,7 @@
                                 data-iframe="@if (isset($vlink)) {{ $vlink[0]->vlink }} @endif">
                                 <img class="lazy"
                                     data-src="{{ asset('web_site/images/parallax/video_background.webp') }}"
-                                    alt="best threading salon in atlanta">
+                                    alt="best threading salon in atlanta" loading="lazy">
                             </a>
                         </div>
                     </div>
@@ -398,7 +398,7 @@
             <div class="row">
                 <div class="col-12 col-md-6 col-xl-6 d-none d-md-block">
                     <img class="lazy" data-src="{{ asset('web_site/images/parallax/appointmenet-bg.webp') }}"
-                        alt=" book an appointment now for threading">
+                        alt=" book an appointment now for threading" loading="lazy">
                 </div>
                 <div class="col-12 col-md-6 col-xl-6">
                     <form name="reservationForm" id="reservation_form" method="post"
@@ -574,8 +574,8 @@
                 </div>
                 <div class="col-lg-6 animate" data-animation="slideRight" data-delay="150">
                     <div class="item-media">
-                        <img class="lazy" data-src="{{ asset('web_site/images/home/reward.jpg') }}"
-                            alt="Brazilian waxing at bombay salon & spa">
+                        <img class="lazy" data-src="{{ asset('web_site/images/home/reward.webp') }}"
+                            alt="Brazilian waxing at bombay salon & spa" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -588,7 +588,7 @@
                 <div class="col-lg-6">
                     <div class="item-media">
                         <img class="lazy" data-src="{{ asset('uploads/blog/1590837013.jpeg') }}"
-                            alt="Safety Guidelines During Covid-19">
+                            alt="Safety Guidelines During Covid-19" loading="lazy">
                     </div>
                 </div>
                 <div class="col-lg-6">
@@ -708,7 +708,7 @@
         <div class="post-thumbnail">
             <a href="{{ url('/') }}">
                 <img class="lazy" data-src="{{ asset('web_site/images/parallax/review-background.webp') }}"
-                    alt="waxing" style="height: 500px;">
+                    alt="waxing" style="height: 500px;" loading="lazy">
             </a>
         </div>
         <div class="item-content">
@@ -754,7 +754,7 @@
                                         <a
                                             href="{{ route('blog.detail', ['name' => str_replace(' ', '-', $bg->blog_title)]) }}">
                                             <img data-src="{{ asset('uploads/blog/' . $bg->blog_photo) }}" class="lazy"
-                                                height="550" width="370" alt="{{ $bg->img_alt }}">
+                                                height="550" width="370" alt="{{ $bg->img_alt }}" loading="lazy">
                                         </a>
                                     </div>
                                     <div class="item-content">
@@ -799,7 +799,7 @@
 
             <div class="hol-top">
                 <span class="foot-logo-hat hol-logo">
-                    <img src="{{ asset('web_site/images/bombay-white-logo.png') }}" alt="Bombay Salon and Spa">
+                    <img src="{{ asset('web_site/images/bombay-white-logo.webp') }}" alt="Bombay Salon and Spa" loading="lazy">
                     <svg class="logo-hat" aria-hidden="true" focusable="false">
                         <use href="#xm-hat" />
                     </svg>
@@ -823,10 +823,10 @@
                 <!-- Slide 1: Season of Giving Hero (Crimson Velvet + Snowbank + PNG Shapes) -->
                 <section class="hol-slide is-active hol-s1 hol-s1-season" aria-roledescription="slide"
                     aria-label="1 of 4">
-                    <img src="{{ asset('web_site/images/holiday/christmas-ornaments.png') }}" alt=""
-                        class="hol-garland hol-garland-left" aria-hidden="true">
-                    <img src="{{ asset('web_site/images/holiday/christmas-ornaments.png') }}" alt=""
-                        class="hol-garland hol-garland-right" aria-hidden="true">
+                    <img src="{{ asset('web_site/images/holiday/christmas-ornaments.webp') }}" alt=""
+                        class="hol-garland hol-garland-left" aria-hidden="true" loading="lazy">
+                    <img src="{{ asset('web_site/images/holiday/christmas-ornaments.webp') }}" alt=""
+                        class="hol-garland hol-garland-right" aria-hidden="true" loading="lazy">
 
                     <div class="hol-season-body">
                         {{-- <div class="hol-season-pill">
@@ -876,7 +876,7 @@
                     <!-- Rolling Snowbank Landscape + PNG Gift Box & Christmas Trees -->
                     <div class="hol-snowbank" aria-hidden="true">
                         <img class="hol-snowbank-svg"
-                            src="{{ asset('web_site/images/holiday/christmas-ornaments-snow.png') }}" alt="">
+                            src="{{ asset('web_site/images/holiday/christmas-ornaments-snow.webp') }}" alt="" loading="lazy">
                         {{-- <svg class="hol-snowbank-svg" viewBox="0 0 1200 130" preserveAspectRatio="none">
                             <path d="M0,78 C180,25 340,95 540,62 C740,28 930,96 1200,52 L1200,130 L0,130 Z"
                                 fill="rgba(255,255,255,0.45)" />
@@ -885,28 +885,28 @@
                             <path d="M0,108 C280,74 510,122 820,90 C1000,72 1110,106 1200,92 L1200,130 L0,130 Z"
                                 fill="#ffffff" />
                         </svg> --}}
-                        {{-- <img src="{{ asset('web_site/images/holiday/christmas-tree.png') }}" alt=""
-                            class="hol-bank-tree hol-bank-tree-l">
-                        <img src="{{ asset('web_site/images/holiday/holiday-gift-box.png') }}" alt=""
-                            class="hol-bank-box hol-bank-box-l">
-                        <img src="{{ asset('web_site/images/holiday/holiday-gift-box.png') }}" alt=""
-                            class="hol-bank-box hol-bank-box-r">
-                        <img src="{{ asset('web_site/images/holiday/christmas-tree.png') }}" alt=""
-                            class="hol-bank-tree hol-bank-tree-r"> --}}
+                        {{-- <img src="{{ asset('web_site/images/holiday/christmas-tree.webp') }}" alt=""
+                            class="hol-bank-tree hol-bank-tree-l" loading="lazy">
+                        <img src="{{ asset('web_site/images/holiday/holiday-gift-box.webp') }}" alt=""
+                            class="hol-bank-box hol-bank-box-l" loading="lazy">
+                        <img src="{{ asset('web_site/images/holiday/holiday-gift-box.webp') }}" alt=""
+                            class="hol-bank-box hol-bank-box-r" loading="lazy">
+                        <img src="{{ asset('web_site/images/holiday/christmas-tree.webp') }}" alt=""
+                            class="hol-bank-tree hol-bank-tree-r" loading="lazy"> --}}
                     </div>
                 </section>
 
                 <!-- Slide 2: Give the Gift of Beauty & Relaxation -->
                 <section class="hol-slide hol-s2 hol-theme-ivory" aria-roledescription="slide" aria-label="2 of 4">
-                    <img src="{{ asset('web_site/images/holiday/christmas-ornaments.png') }}" alt=""
-                        class="hol-corner-ornament" aria-hidden="true">
+                    <img src="{{ asset('web_site/images/holiday/christmas-ornaments.webp') }}" alt=""
+                        class="hol-corner-ornament" aria-hidden="true" loading="lazy">
                     <div class="hol-specials-wrap">
                         <div class="hol-tree-col">
                             <div class="hol-tree-halo" aria-hidden="true"></div>
-                            <img src="{{ asset('web_site/images/holiday/christmas-tree-with-happyness.png') }}"
-                                alt="Christmas Tree" class="hol-tree-png">
-                            <img src="{{ asset('web_site/images/holiday/holiday-gift-box.png') }}" alt=""
-                                class="hol-tree-gift-png" aria-hidden="true">
+                            <img src="{{ asset('web_site/images/holiday/christmas-tree-with-happyness.webp') }}"
+                                alt="Christmas Tree" class="hol-tree-png" loading="lazy">
+                            <img src="{{ asset('web_site/images/holiday/holiday-gift-box.webp') }}" alt=""
+                                class="hol-tree-gift-png" aria-hidden="true" loading="lazy">
                         </div>
                         <div class="hol-content hol-specials-content">
                             <div class="hol-eyebrow">
@@ -976,8 +976,8 @@
 
                 <!-- Slide 3: Your Holiday Gift Card Is Waiting! -->
                 <section class="hol-slide hol-s4 hol-theme-ivory" aria-roledescription="slide" aria-label="3 of 3">
-                    <img src="{{ asset('web_site/images/holiday/christmas-ornaments.png') }}" alt=""
-                        class="hol-corner-ornament" aria-hidden="true">
+                    <img src="{{ asset('web_site/images/holiday/christmas-ornaments.webp') }}" alt=""
+                        class="hol-corner-ornament" aria-hidden="true" loading="lazy">
                     <div class="hol-content hol-content-full">
                         <div class="hol-eyebrow">
                             <span>Our 6 Convenient Memphis-Area Locations</span>

@@ -54,7 +54,7 @@
                                         @foreach($data as $dt)
                                             <tr>
                                                 <td width="3%" class="text-center"> {{$i}} </td>
-                                                <td width="5%" class="text-center"> <img src="{{asset('uploads/category')}}/{{$dt->image}}" alt="brand-img" height="75" title="img"  /> </td>
+                                                <td width="5%" class="text-center"> <img src="{{asset('uploads/category')}}/{{$dt->image}}" alt="brand-img" height="75" title="img" loading="lazy" /> </td>
                                                 <td width="20%" class="text-center"> {{$dt->title}} </td>
                                                 <td width="5%" class="text-center">
                                                     <?php

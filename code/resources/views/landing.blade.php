@@ -76,15 +76,15 @@
     <!-- Wrapper for slides -->
     <div class="carousel-inner">
       <div class="item active">
-        <img src="{{ asset('landing/img/01.jpg') }}"  style="width:100%;">
+        <img src="{{ asset('landing/img/01.jpg') }}"  style="width:100%;" loading="lazy">
       </div>
 
       <div class="item">
-        <img src="{{ asset('landing/img/01.jpg') }}"  style="width:100%;">
+        <img src="{{ asset('landing/img/01.jpg') }}"  style="width:100%;" loading="lazy">
       </div>
     
       <div class="item">
-        <img src="{{ asset('landing/img/01.jpg') }}"  style="width:100%;">
+        <img src="{{ asset('landing/img/01.jpg') }}"  style="width:100%;" loading="lazy">
       </div>
     </div>
 
@@ -112,7 +112,7 @@
         <div class="container">
           <div class="row">
             <div class="col-12">
-              <img class="advanced-feature-img-left" src="{{ asset('landing/img/about.jpg') }}" alt="">
+              <img class="advanced-feature-img-left" src="{{ asset('landing/img/about.jpg') }}" alt="" loading="lazy">
               <div data-aos="fade-left">
                 <h2>About Us</h2>
                 <span class="section-divider"></span>
@@ -160,7 +160,7 @@
         <div class="row" data-aos="fade-up">
           <div class="col-lg-4 col-md-4">
             <div class="member">
-              <div class="pic"><img src="{{ asset('landing/img/service/01.jpg') }}" alt=""></div>
+              <div class="pic"><img src="{{ asset('landing/img/service/01.jpg') }}" alt="" loading="lazy"></div>
               <h4>Threading</h4>
               
               
@@ -169,7 +169,7 @@
 
           <div class="col-lg-4 col-md-4">
             <div class="member">
-              <div class="pic"><img src="{{ asset('landing/img/service/02.jpg') }}" alt=""></div>
+              <div class="pic"><img src="{{ asset('landing/img/service/02.jpg') }}" alt="" loading="lazy"></div>
               <h4>Waxing</h4>
            
               
@@ -178,7 +178,7 @@
 
           <div class="col-lg-4 col-md-4">
             <div class="member">
-              <div class="pic"><img src="{{ asset('landing/img/service/03.jpg') }}" alt=""></div>
+              <div class="pic"><img src="{{ asset('landing/img/service/03.jpg') }}" alt="" loading="lazy"></div>
               <h4>Skin Care</h4>
               
               
@@ -187,7 +187,7 @@
 
           <div class="col-lg-4 col-md-4">
             <div class="member">
-              <div class="pic"><img src="{{ asset('landing/img/service/04.jpg') }}" alt=""></div>
+              <div class="pic"><img src="{{ asset('landing/img/service/04.jpg') }}" alt="" loading="lazy"></div>
               <h4>Hair Services</h4>
              
               
@@ -195,7 +195,7 @@
           </div>
            <div class="col-lg-4 col-md-4">
             <div class="member">
-              <div class="pic"><img src="{{ asset('landing/img/service/05.jpg') }}" alt=""></div>
+              <div class="pic"><img src="{{ asset('landing/img/service/05.jpg') }}" alt="" loading="lazy"></div>
               <h4>Heena & Piercing</h4>
              
               
@@ -203,7 +203,7 @@
           </div>
            <div class="col-lg-4 col-md-4">
             <div class="member">
-              <div class="pic"><img src="{{ asset('landing/img/service/06.jpg') }}" alt=""></div>
+              <div class="pic"><img src="{{ asset('landing/img/service/06.jpg') }}" alt="" loading="lazy"></div>
               <h4>Eyelashes</h4>
              
               
@@ -228,7 +228,7 @@
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/01.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/01.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/01.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
@@ -236,7 +236,7 @@
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/02.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/02.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/02.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
@@ -244,7 +244,7 @@
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/03.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/03.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/03.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
@@ -252,7 +252,7 @@
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/04.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/04.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/04.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
@@ -260,7 +260,7 @@
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/05.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/05.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/05.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
@@ -268,49 +268,49 @@
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/06.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/06.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/06.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/07.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/07.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/07.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/08.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/08.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/08.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/09.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/09.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/09.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/10.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/10.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/10.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/11.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/11.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/11.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>
           <div class="col-lg-2 col-md-2">
             <div class="gallery-item" data-aos="fade-up">
               <a href="{{ asset('landing/img/gallery/12.jpg') }}" class="gallery-popup">
-                <img src="{{ asset('landing/img/gallery/12.jpg') }}" alt="">
+                <img src="{{ asset('landing/img/gallery/12.jpg') }}" alt="" loading="lazy">
               </a>
             </div>
           </div>

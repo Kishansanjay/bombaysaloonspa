@@ -30,7 +30,7 @@
 
                                 <div class="card-box">
                                     <img src="https://www.bombaysalonspa.com/website/images/logo.png" alt=""
-                                        style=" height: 90px;">
+                                        style=" height: 90px;" loading="lazy">
                                     <h4 class="header-title m-t-0" style="font-size: 20px;font-weight: 700;">WAXING
                                         CONSENT FORM</h4>
                                     <br>

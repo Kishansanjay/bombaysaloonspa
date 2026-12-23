@@ -238,7 +238,7 @@
 
        <center class="wrapper">
            <div class="">
-               <img src="http://bombaysalonspa.com/website/images/logo.png" alt="" />
+               <img src="http://bombaysalonspa.com/website/images/logo.png" alt="" loading="lazy" />
            </div>
            <table class="top-panel center" width="602" border="0" cellspacing="0" cellpadding="0">
                <tbody>
@@ -327,7 +327,7 @@
                    </td>
                    <!--<td class="subscription" width="300">
                        <div class="logo-image">
-                           <a href="https://zavoloklom.github.io/material-design-iconic-font/" target="_blank"><img src="https://zavoloklom.github.io/material-design-iconic-font/icons/mstile-70x70.png" alt="logo-alt" width="70" height="70"></a>
+                           <a href="https://zavoloklom.github.io/material-design-iconic-font/" target="_blank"><img src="https://zavoloklom.github.io/material-design-iconic-font/icons/mstile-70x70.png" alt="logo-alt" width="70" height="70" loading="lazy"></a>
                        </div>
                        <p>
                            <a class="strong block" href="#" target="_blank">

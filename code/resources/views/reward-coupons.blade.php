@@ -46,7 +46,7 @@
             <div class="owl-carousel" data-loop="true" data-margin="30" data-nav="true" data-dots="true" data-center="false" data-items="1" data-autoplay="true" data-responsive-xs="1" data-responsive-sm="1" data-responsive-md="1" data-responsive-lg="1">
                <div class="quote-item">
                   <div class="quote__image">
-                     <img src="{{asset('web_site/images/square/cash_back_1.webp')}}" alt="">
+                     <img src="{{asset('web_site/images/square/cash_back_1.webp')}}" alt="" loading="lazy">
                   </div>
                   <blockquote>
                      <footer>
@@ -59,7 +59,7 @@
                </div>
                <div class="quote-item">
                   <div class="quote__image">
-                     <img src="{{asset('web_site/images/square/cash_back_2.webp')}}" alt="">
+                     <img src="{{asset('web_site/images/square/cash_back_2.webp')}}" alt="" loading="lazy">
                   </div>
                   <blockquote>
                      <footer>
@@ -72,7 +72,7 @@
                </div>
                <div class="quote-item">
                   <div class="quote__image">
-                     <img src="{{asset('web_site/images/square/cash_back_3.webp')}}" alt="">
+                     <img src="{{asset('web_site/images/square/cash_back_3.webp')}}" alt="" loading="lazy">
                   </div>
                   <blockquote>
                      <footer>

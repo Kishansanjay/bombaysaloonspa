@@ -39,7 +39,7 @@
                                         @foreach($data as $dt)
                                             <tr>
                                                 <td width="10%" class="text-center">
-                                                    <img src="{{ asset('uploads/test') }}/{{ $dt->image }}" alt="test-img" height="50" title="{{ $dt->name }}" class="rounded-circle" />
+                                                    <img src="{{ asset('uploads/test') }}/{{ $dt->image }}" alt="test-img" height="50" title="{{ $dt->name }}" class="rounded-circle" loading="lazy" />
                                                 </td>
                                                 <td width="12%"><h5 class="m-0 font-weight-normal">{{ $dt->name }}</h5></td>
                                                 <td width="12%"><h5 class="m-0 font-weight-normal">{{ $dt->designation }}</h5></td>

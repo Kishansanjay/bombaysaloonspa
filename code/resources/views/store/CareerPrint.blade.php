@@ -167,7 +167,7 @@
                 </tr>
                 <tr>
                     <td valign="top">&nbsp;Signature : </td>
-                    <td>&nbsp;@if($data->signature != "") <img src="{{asset('uploads/career')}}/{{$data->signature}}" width="90" height="60"/> @endif</td>
+                    <td>&nbsp;@if($data->signature != "") <img src="{{asset('uploads/career')}}/{{$data->signature}}" width="90" height="60" loading="lazy" /> @endif</td>
             </table>
         </td>
     </tr>

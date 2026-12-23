@@ -15,8 +15,8 @@
 <meta name="description" content="Get henna tattoos or piercing at our salon in Memphis, Southaven and Corova. Check out our prices.">
 <meta property="og:description" content="Get henna tattoos or piercing at our salon in Memphis, Southaven and Corova. Check out our prices." />
 <meta name="keywords" content="henna tattoo in memphis, henna tattoo in southaven, henna tattoo in cordova, piercing in memphis, memphis in southaven, memphis in cordova, nose piercing, ear piercing">
-<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/heena_thumb.jpg" />
-<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/heena_thumb.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/heena_thumb.webp" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/heena_thumb.webp" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -27,7 +27,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "http://bombaysalonspa.test/web_site/images/home/heena_thumb.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/home/heena_thumb.webp",
   "address": [
     {
       "@type": "PostalAddress",
@@ -126,7 +126,7 @@
              <div class="vertical-item">
                  <div class="item-media">
                    <div class="media-image mt-3">
-                       <img src="{{asset('web_site/images/home/heena_thumb.jpg')}}" width="500" height="600" alt="waxing">
+                       <img src="{{asset('web_site/images/home/heena_thumb.webp')}}" width="500" height="600" alt="waxing" loading="lazy">
                    </div>
                 </div>
             
@@ -155,7 +155,7 @@
                <p class="text-justify services"><b>LOBE PIERCING:</b><br>Lobe piercing is piercing in the ear lobe. It’s one of the least painful among every piercing as it’s done on the bottom part of the ear. The healing time is also the quickest. A safe bit maybe three or four. It is basically three otherwise if you have a large lobe then you can go for four. Lobe piercing is flexible and versatile, so feel free to try with different styles!</p>
             </div>
             <div class="col-md-5">
-               <img src="{{asset('web_site/images/services/heena-1.jpg')}}">
+               <img src="{{asset('web_site/images/services/heena-1.webp')}}" loading="lazy">
             </div>
          </div>
 

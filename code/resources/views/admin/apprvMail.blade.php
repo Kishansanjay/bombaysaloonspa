@@ -101,7 +101,7 @@
                             <div style="width:100% !important;">
                                 <div style="padding-top:28px; padding-bottom:16px; padding-right: 38px; padding-left: 38px;">
                                     <div align="left" class="img-container left autowidth">
-                                        <img alt="Bombay Salon &amp; Spa" border="0" class="left autowidth" src="https://www.bombaysalonspa.com/website/images/email_logo.png" style="text-decoration: none;-ms-interpolation-mode: bicubic;border: 0;height: auto;width: 100%;max-width: 154px;display: block;" title="Bombay Salon &amp; Spa" width="154"/>
+                                        <img alt="Bombay Salon &amp; Spa" border="0" class="left autowidth" src="https://www.bombaysalonspa.com/website/images/email_logo.png" style="text-decoration: none;-ms-interpolation-mode: bicubic;border: 0;height: auto;width: 100%;max-width: 154px;display: block;" title="Bombay Salon &amp; Spa" width="154" loading="lazy" />
                                     </div>
                                 </div>
                             </div>

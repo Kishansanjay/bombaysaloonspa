@@ -299,7 +299,7 @@
                 <td class="label-cell">Signature :</td>
                 <td class="value-cell">
                     @if($data->signature != "")
-                        <img src="{{asset('uploads/career')}}/{{$data->signature}}" class="signature-img" alt="Signature"/>
+                        <img src="{{asset('uploads/career')}}/{{$data->signature}}" class="signature-img" alt="Signature" loading="lazy" />
                     @endif
                 </td>
             </tr>

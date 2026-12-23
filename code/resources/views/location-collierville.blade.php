@@ -40,7 +40,7 @@
 
                     <div class="bss-locpage-hours-box">
                         <div class="bss-locpage-hero-bg"
-                            style="background-image: url('{{ asset('web_site/images/locations/collierville.jpg') }}');"
+                            style="background-image: url('{{ asset('web_site/images/locations/collierville.webp') }}');"
                             aria-hidden="true"></div>
                         <div class="bss-locpage-hours-inner">
                             <div class="bss-loc-hours-head">
@@ -208,7 +208,7 @@
             <!-- 5. Book Your Appointment CTA Banner -->
             <div class="bss-locpage-book">
                 <div class="bss-locpage-book-bg"
-                    style="background-image: url('{{ asset('web_site/images/locations/book-towels.jpg') }}');"
+                    style="background-image: url('{{ asset('web_site/images/locations/book-towels.webp') }}');"
                     aria-hidden="true"></div>
 
                 <div class="bss-locpage-book-inner bss-locpage-book-cta-row">

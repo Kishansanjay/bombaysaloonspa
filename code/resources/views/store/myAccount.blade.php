@@ -77,7 +77,7 @@
 
                             <div class="form-group row">
                                 <div class="form-group col-md-3">
-                                    <img src="@if(isset($data)){{asset('uploads/user/'.$data[0]->image)}}@endif" height="75">
+                                    <img src="@if(isset($data)){{asset('uploads/user/'.$data[0]->image)}}@endif" height="75" loading="lazy">
                                 </div>
                             </div>
 

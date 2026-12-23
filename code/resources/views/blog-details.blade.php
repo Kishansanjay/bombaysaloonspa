@@ -77,7 +77,7 @@
                         class="vertical-item post text-left type-post status-publish format-standard has-post-thumbnail">
                         <div class="item-media post-thumbnail">
                             <img src="{{ asset('uploads/blog/' . $data[0]->blog_photo) }}" title="{{ $data[0]->img_title }}"
-                                alt="{{ $data[0]->img_alt }}" class="blogimg">
+                                alt="{{ $data[0]->img_alt }}" class="blogimg" loading="lazy">
                         </div>
                         <div class="item-content bss-article-content border-0 text-left">
                             <div class="entry-content">

@@ -140,7 +140,7 @@
             <div class="vertical-item">
                <div class="item-media">
                   <div class="media-image">
-                     <img src="{{asset('web_site/images/services/threading.webp')}}" width="500" height="600" alt="threading">
+                     <img src="{{asset('web_site/images/services/threading.webp')}}" width="500" height="600" alt="threading" loading="lazy">
                   </div>
                   <div class="media-links">
                      <a class="abs-link" title="" href="#"></a>
@@ -159,7 +159,7 @@
             <div class="vertical-item">
                <div class="item-media">
                   <div class="media-image">
-                     <img src="{{asset('web_site/images/services/waxing.webp')}}" width="500" height="600" alt="waxing">
+                     <img src="{{asset('web_site/images/services/waxing.webp')}}" width="500" height="600" alt="waxing" loading="lazy">
                   </div>
                   <div class="media-links">
                      <a class="abs-link" title="" href="#"></a>
@@ -180,7 +180,7 @@
             <div class="vertical-item">
                <div class="item-media">
                   <div class="media-image">
-                     <img src="{{asset('web_site/images/services/skincare.webp')}}" width="500" height="600" alt="skincare">
+                     <img src="{{asset('web_site/images/services/skincare.webp')}}" width="500" height="600" alt="skincare" loading="lazy">
                   </div>
                   <div class="media-links">
                      <a class="abs-link" title="" href="#"></a>
@@ -205,7 +205,7 @@
             <div class="vertical-item">
                <div class="item-media">
                   <div class="media-image">
-                     <img src="{{asset('web_site/images/services/hairstyle.webp')}}" width="500" height="600" alt="hairstyle">
+                     <img src="{{asset('web_site/images/services/hairstyle.webp')}}" width="500" height="600" alt="hairstyle" loading="lazy">
                   </div>
                   <div class="media-links">
                      <a class="abs-link" title="" href="#"></a>
@@ -226,7 +226,7 @@
             <div class="vertical-item">
                <div class="item-media">
                   <div class="media-image">
-                     <img src="{{asset('web_site/images/services/heena.webp')}}" width="500" height="600" alt="heena">
+                     <img src="{{asset('web_site/images/services/heena.webp')}}" width="500" height="600" alt="heena" loading="lazy">
                   </div>
                   <div class="media-links">
                      <a class="abs-link" title="" href="#"></a>
@@ -247,7 +247,7 @@
             <div class="vertical-item">
                <div class="item-media">
                   <div class="media-image">
-                     <img src="{{asset('web_site/images/services/eyelash.webp')}}" width="500" height="600" alt="eyelash">
+                     <img src="{{asset('web_site/images/services/eyelash.webp')}}" width="500" height="600" alt="eyelash" loading="lazy">
                   </div>
                   <div class="media-links">
                      <a class="abs-link" title="" href="#"></a>

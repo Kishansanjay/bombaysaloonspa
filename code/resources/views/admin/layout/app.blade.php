@@ -42,10 +42,10 @@
                     <div class="logo-box">
                         <a href="{{ route('Dashboard') }}" class="logo">
                             <span class="logo-lg">
-                                <img src="{{ asset('panel/assets/images/logo-light.png') }}" alt="Bombay Salon & Spa">
+                                <img src="{{ asset('panel/assets/images/logo-light.png') }}" alt="Bombay Salon & Spa" loading="lazy">
                             </span>
                             <span class="logo-sm">
-                                <img src="{{ asset('panel/assets/images/logo-light.png') }}" alt="Bombay Salon & Spa">
+                                <img src="{{ asset('panel/assets/images/logo-light.png') }}" alt="Bombay Salon & Spa" loading="lazy">
                             </span>
                         </a>
                     </div>
@@ -172,7 +172,7 @@
                             <a class="nav-link dropdown-toggle nav-user nav-user-pill mr-0 waves-effect"
                                 data-toggle="dropdown" href="#" role="button" aria-haspopup="true"
                                 aria-expanded="false">
-                                <img src="{{ $avatarUrl }}" alt="{{ $authUser ? $authUser->name : 'Admin' }}" class="rounded-circle">
+                                <img src="{{ $avatarUrl }}" alt="{{ $authUser ? $authUser->name : 'Admin' }}" class="rounded-circle" loading="lazy">
                                 <span class="nav-user-meta">
                                     <span class="nav-user-name">{{ $authUser ? $authUser->name : 'Admin' }}</span>
                                     <span class="nav-user-role">Administrator</span>
@@ -229,7 +229,7 @@
                     <span>Copyright &copy; 2019 - {{ date('Y') }} <strong>Bombay Salon &amp; Spa</strong>.</span>
                     <span class="ml-1">Developed by</span>
                     <a href="https://www.xirainfotech.com" target="_blank" rel="noopener noreferrer" title="Xira Infotech">
-                        <img src="https://www.xirainfotech.com/xlogo.png" width="18" alt="Xira Infotech">
+                        <img src="https://www.xirainfotech.com/xlogo.png" width="18" alt="Xira Infotech" loading="lazy">
                     </a>
                 </div>
             </div>

@@ -46,7 +46,7 @@
             <table class="center" width="602" border="0" cellspacing="0" cellpadding="0" style="margin: 0 auto; width: 602px; max-width: 602px;">
                 <tr>
                     <td align="center" style="padding: 8px 0 18px;">
-                        <img src="http://bombaysalonspa.com/website/images/logo.png" alt="Bombay Salon &amp; Spa" style="display: block; max-width: 180px; height: auto; border: 0;" />
+                        <img src="http://bombaysalonspa.com/website/images/logo.png" alt="Bombay Salon &amp; Spa" style="display: block; max-width: 180px; height: auto; border: 0;" loading="lazy" />
                     </td>
                 </tr>
             </table>

@@ -159,7 +159,7 @@
                                 </tr>
                                 </thead>
                                 <tbody id="LoadOrder">
-                                    <img src="{{ asset('panel/assets/images/order_loader.png') }}" id="loadimg" />
+                                    <img src="{{ asset('panel/assets/images/order_loader.png') }}" id="loadimg" loading="lazy" />
                                 </tbody>
                             </table>
                         </div> <!-- end .table-responsive-->

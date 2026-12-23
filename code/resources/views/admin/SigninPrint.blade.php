@@ -185,7 +185,7 @@
 
 <div class="mainDiv">
     <div class="logo-wrap">
-        <img src="{{ asset('web_site/images/bombaysalon.png') }}" alt="Bombay Salon &amp; Spa"/>
+        <img src="{{ asset('web_site/images/bombaysalon.webp') }}" alt="Bombay Salon &amp; Spa" loading="lazy" />
     </div>
 
     <div class="style1">AGREEMENT</div>
@@ -297,7 +297,7 @@
             <td width="50%">
                 <div class="sign">
                     @if(isset($data) && !empty($data->signature))
-                        <img src="{{$data->signature}}" height="75" alt="Customer Signature">
+                        <img src="{{$data->signature}}" height="75" alt="Customer Signature" loading="lazy">
                     @endif
                 </div>
             </td>

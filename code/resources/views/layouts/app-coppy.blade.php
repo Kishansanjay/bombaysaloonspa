@@ -81,7 +81,7 @@
 
     <noscript>
         <p><img src="https://bombaysalonspa.matomo.cloud/matomo.php?idsite=1&amp;rec=1" style="border:0;"
-                alt="threading" /></p>
+                alt="threading" loading="lazy" /></p>
     </noscript>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css"
         integrity="sha512-iBBXm8fW90+nuLcSKlbmrPcLa0OT92xO1BIsZ+ywDWZCvqsWgccV3gFoRBv0z+8dLJgyAHIhR35VZc2oM/gI1w=="
@@ -108,7 +108,7 @@
                         <div class="col-sm-4 col-6 text-center">
                             <a href="{{ url('/') }}" class="logo">
                                 <img data-src="{{ asset('web_site/images/bombaysalon.webp') }}" class="lazy"
-                                    alt="bombaysalon">
+                                    alt="bombaysalon" loading="lazy">
                             </a>
                         </div>
                         <div class="col-sm-4 col-6 text-right">
@@ -187,13 +187,13 @@
             <footer class="bss-footer">
                 <div class="bss-footer-media" aria-hidden="true">
                     <div class="bss-footer-media-img"
-                        style="background-image: url('{{ asset('web_site/images/footer-salon.jpg') }}');"></div>
+                        style="background-image: url('{{ asset('web_site/images/footer-salon.webp') }}');"></div>
                 </div>
                 <div class="bss-footer-container">
                     <div class="bss-footer-content">
                         <div class="bss-footer-top">
                             <div class="bss-footer-brand">
-                                <img src="{{ asset('web_site/images/bombay-white-logo.png') }}" alt="">
+                                <img src="{{ asset('web_site/images/bombay-white-logo.webp') }}" alt="" loading="lazy">
                                 {{-- <h4 class="bss-footer-brand-title">BOMBAY</h4>
                            <p class="bss-footer-brand-sub">SALON &amp; SPA</p>
                            <div class="bss-footer-brand-line"></div> --}}
@@ -584,7 +584,7 @@
          * MIT License (http://www.opensource.org/licenses/mit-license.html)
          *
          * expects a list of:  
-         * `<img src="blank.gif" data-src="my_image.png" width="600" height="400" class="lazy">`
+         * `<img src="blank.gif" data-src="my_image.png" width="600" height="400" class="lazy" loading="lazy">`
          */
 
         ! function(window) {

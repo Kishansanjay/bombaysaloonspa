@@ -14,8 +14,8 @@
 <meta name="description" content="Need a new look? Get your hair styled at our salon located across Memphis, Southaven, and Cordova. Choose from hair cuts, hair color, and hair treatments.">
 <meta property="og:description" content="Need a new look? Get your hair styled at our salon located across Memphis, Southaven, and Cordova. Choose from hair cuts, hair color, and hair treatments." />
 <meta name="keywords" content="hair color, hair cut, hair treatment, hair highlights, hair lowlights, keratine treatment, protien treatment">
-<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/hair_thumb.jpg" />
-<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/hair_thumb.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/hair_thumb.webp" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/hair_thumb.webp" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -28,7 +28,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "http://bombaysalonspa.test/web_site/images/home/hair_thumb.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/home/hair_thumb.webp",
   "address": [
     {
       "@type": "PostalAddress",
@@ -118,7 +118,7 @@
          <div class="vertical-item">
             <div class="item-media">
                <div class="media-image mt-4">
-                  <img src="{{asset('web_site/images/home/hair_thumb.jpg')}}" width="500" height="600" alt="waxing">
+                  <img src="{{asset('web_site/images/home/hair_thumb.webp')}}" width="500" height="600" alt="waxing" loading="lazy">
                </div>
             </div>
             <div class="item-content">
@@ -141,12 +141,12 @@
                </ul>
             </div>
             <div class="col-md-4">
-               <img src="{{asset('web_site/images/services/hair-1.jpg')}}">
+               <img src="{{asset('web_site/images/services/hair-1.webp')}}" loading="lazy">
             </div>
          </div>
          <div class="row mt-60">
             <div class="col-md-4">
-               <img src="{{asset('web_site/images/services/hair-2.jpg')}}">
+               <img src="{{asset('web_site/images/services/hair-2.webp')}}" loading="lazy">
             </div>
             <div class="col-md-8 mt-25">
                <h3>WHAT IS THE DIFFERENCE BETWEEN PROTEIN TREATMENT AND KERATIN TREATMENT?</h3>

@@ -43,7 +43,7 @@
                                                     <?php $pimg = json_decode($dt->image, true); ?>
                                                     @if(is_array($pimg))
                                                         @foreach($pimg as $image)
-                                                            <img alt="gallery-img" height="70" title="gallery-img" src="{{ asset('uploads/gallery') }}/{{ $image }}" class="rounded m-1" />
+                                                            <img alt="gallery-img" height="70" title="gallery-img" src="{{ asset('uploads/gallery') }}/{{ $image }}" class="rounded m-1" loading="lazy" />
                                                         @endforeach
                                                     @endif
                                                 </td>

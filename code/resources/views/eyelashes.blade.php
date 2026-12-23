@@ -15,8 +15,8 @@
 <meta name="description" content="Our lash & brow services include lash lift, lash tint, lash extension, brow lamination and microblading. Visit our salons in Memphis, Southaven and Cordova.">
 <meta property="og:description" content="Our lash & brow services include lash lift, lash tint, lash extension, brow lamination and microblading. Visit our salons in Memphis, Southaven and Cordova.." />
 <meta name="keywords" content="lash lift, lash tint, lash extension, brow lamination, microblading, microshading">
-<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/services/eyelash-2.jpg" />
-<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/services/eyelash-2.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/services/eyelash-2.webp" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/services/eyelash-2.webp" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -29,7 +29,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "http://bombaysalonspa.test/web_site/images/services/eyelash-2.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/services/eyelash-2.webp",
   "address": [
     {
       "@type": "PostalAddress",
@@ -119,7 +119,7 @@
             <div class="item-media">
                <div class="media-image">
                   <div class="d-none d-xl-block"></div>
-                  <img src="{{asset('web_site/images/home/eye_thumb.jpg')}}" width="500" height="600" alt="waxing">
+                  <img src="{{asset('web_site/images/home/eye_thumb.webp')}}" width="500" height="600" alt="waxing" loading="lazy">
                </div>
             </div>
             <div class="item-content mt-25">
@@ -144,7 +144,7 @@
                </ul>
             </div>
             <div class="col-md-4">
-               <img src="{{asset('web_site/images/services/eyelash-1.jpg')}}">
+               <img src="{{asset('web_site/images/services/eyelash-1.webp')}}" loading="lazy">
             </div>
          </div>
 
@@ -159,7 +159,7 @@
 
          <div class="row mt-60">
             <div class="col-md-4">
-               <img src="{{asset('web_site/images/services/eyelash-2.jpg')}}">
+               <img src="{{asset('web_site/images/services/eyelash-2.webp')}}" loading="lazy">
             </div>
             <div class="col-md-8">
                <h3><a href="https://www.bombaysalonspa.com/contact">BEST EYELASH EXTENSION NEAR ME </a></h3>

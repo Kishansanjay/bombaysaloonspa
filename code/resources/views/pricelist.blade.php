@@ -71,7 +71,7 @@
                      @foreach($service as $sr)
                      <div class="tab-pane fade show" id="tab{{$sr->id}}">
                         <div class="media">
-                           <img src="{{asset('uploads/category/'.$sr->image)}}" alt="Threading">
+                           <img src="{{asset('uploads/category/'.$sr->image)}}" alt="Threading" loading="lazy">
                            <div class="media-body">
                               <h5>{{$sr->title}}</h5>
                               <?php echo $sr->description; ?>

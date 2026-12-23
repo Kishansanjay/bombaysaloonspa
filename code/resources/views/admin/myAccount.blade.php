@@ -37,7 +37,7 @@
                             <div class="card-body text-center d-flex flex-column justify-content-center p-4">
                                 <div class="profile-avatar-wrap">
                                     <img id="avatarPreview" src="{{ $avatarUrl }}"
-                                        alt="{{ $user ? $user->name : 'Admin' }}" class="profile-avatar-img">
+                                        alt="{{ $user ? $user->name : 'Admin' }}" class="profile-avatar-img" loading="lazy">
                                 </div>
 
                                 <h5 class="mb-1 font-weight-bold">{{ $user ? $user->name : 'Administrator' }}</h5>

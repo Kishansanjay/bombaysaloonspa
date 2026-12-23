@@ -52,7 +52,7 @@
                   <article class="text-center text-md-left vertical-item post type-post status-publish format-standard">
                      <div class="item-media post-thumbnail">
                         <a href="{{route('blog.detail',['name'=>str_replace(" ","-",$dt->blog_title)])}}">
-                        <img src="{{asset('uploads/blog/'.$dt->blog_photo)}}" alt="img">
+                        <img src="{{asset('uploads/blog/'.$dt->blog_photo)}}" alt="img" loading="lazy">
                         </a>
                      </div>
                      <div class="item-content">

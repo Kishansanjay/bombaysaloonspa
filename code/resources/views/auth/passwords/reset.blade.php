@@ -34,7 +34,7 @@
                     <div class="card">
                         <div class="text-center w-75 m-auto p-2">
                             <a href="{{route('Dashboard')}}">
-                                <span><img src="{{asset('panel/assets/images/logo-dark.png')}}" alt="" height="100%"></span>
+                                <span><img src="{{asset('panel/assets/images/logo-dark.png')}}" alt="" height="100%" loading="lazy"></span>
                             </a>
                             <h4 class="text-muted mb-1 mt-2">Reset password</h4>
                         </div>

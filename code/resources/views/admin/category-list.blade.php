@@ -37,7 +37,7 @@
                                         @foreach($data as $dt)
                                             <tr>
                                                 <td width="15%">
-                                                    <img src="{{asset('uploads/category')}}/{{$dt->image}}" alt="{{$dt->title}}" height="80" class="rounded" style="object-fit: cover;" title="{{$dt->title}}" />
+                                                    <img src="{{asset('uploads/category')}}/{{$dt->image}}" alt="{{$dt->title}}" height="80" class="rounded" style="object-fit: cover;" title="{{$dt->title}}" loading="lazy" />
                                                 </td>
                                                 <td width="20%">
                                                     <h5 class="m-0 font-weight-normal">{{$dt->title}}</h5>

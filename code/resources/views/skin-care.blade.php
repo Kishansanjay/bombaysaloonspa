@@ -14,8 +14,8 @@
 <meta name="description" content="Looking for facial services in Memphis, Southaven, or Cordova? We offer Microneedling, Dermaplane, Microdermabrasion, and other facials for your skin concerns.">
 <meta property="og:description" content="Looking for facial services in Memphis, Southaven, or Cordova? We offer Microneedling, Dermaplane, Microdermabrasion, and other facials for your skin concerns." />
 <meta name="keywords" content="facial service in memphis, facial service in cordova, facial service in southaven, microneedling, dermaplane, microdermabrasion">
-<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/skin_thumb.jpg" />
-<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/skin_thumb.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/skin_thumb.webp" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/skin_thumb.webp" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -28,7 +28,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "http://bombaysalonspa.test/web_site/images/home/skin_thumb.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/home/skin_thumb.webp",
   "address": [
     {
       "@type": "PostalAddress",
@@ -117,7 +117,7 @@
          <div class="vertical-item">
             <div class="item-media">
                <div class="media-image mt-3">
-                  <img src="{{asset('web_site/images/home/skin_thumb.jpg')}}" width="500" height="600" alt="waxing">
+                  <img src="{{asset('web_site/images/home/skin_thumb.webp')}}" width="500" height="600" alt="waxing" loading="lazy">
                </div>
             </div>
             <div class="item-content">
@@ -148,7 +148,7 @@
                With oily skin, you need to get facials more frequently. Since your skin is more prone to breakout and acne. It also helps in keeping blackheads and whiteheads at bay. so, scheduling a <a class="services-i" href="http://bombaysalonspa.test/blog/benefits-of-getting-a-facial-in-memphis-once-a-month">facial appointment once a month</a> can help you overcome all your skin problems. And after being consistent for some time you may reduce the frequency.</p>
             </div>
             <div class="col-md-5">
-               <img src="{{asset('web_site/images/services/skin-1.jpg')}}">
+               <img src="{{asset('web_site/images/services/skin-1.webp')}}" loading="lazy">
             </div>
          </div>
 
@@ -162,7 +162,7 @@
 
          <div class="row mt-60">
             <div class="col-md-4">
-               <img src="{{asset('web_site/images/services/skin-2.jpg')}}">
+               <img src="{{asset('web_site/images/services/skin-2.webp')}}" loading="lazy">
             </div>
             <div class="col-md-8">
                <h3>WHY FACIALS SERVICE AND SKINCARE TREATMENTS AT BOMBAY SALON & SPA ARE BETTER THAN A DIY AT HOME?</h3>

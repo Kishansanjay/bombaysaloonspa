@@ -14,8 +14,8 @@
 <meta name="description" content="Best eyebrow threading salon located in Memphis, Southaven, and Cordova. We offer professional threading services at Bombay Salon & Spa.">
 <meta property="og:description" content="Best eyebrow threading salon located in Memphis, Southaven, and Cordova. We offer professional threading services at Bombay Salon & Spa." />
 <meta name="keywords" content="eyebrow threading in memphis, eyebrow threading in cordova, eyebrow threading in southaven, full face threading, lower lip threading, upper lip threading, chin threading, cheeks threading, brow threading">
-<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/threading_thumb.jpg" />
-<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/threading_thumb.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/threading_thumb.webp" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/threading_thumb.webp" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -29,7 +29,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "http://bombaysalonspa.test/web_site/images/home/threading_thumb.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/home/threading_thumb.webp",
   "address": [
     {
       "@type": "PostalAddress",
@@ -118,7 +118,7 @@
             <div class="item-media">
                <div class="media-image">
                   <div class="d-none d-xl-block"></div>
-                  <img src="{{asset('web_site/images/home/threading_thumb.jpg')}}" width="500" height="600" alt="threading">
+                  <img src="{{asset('web_site/images/home/threading_thumb.webp')}}" width="500" height="600" alt="threading" loading="lazy">
                </div>
             </div>
             <div class="item-content">
@@ -135,7 +135,7 @@
          
          <div class="row mt-60">
             <div class="col-md-5">
-               <img src="{{asset('web_site/images/services/threading-1.jpg')}}">
+               <img src="{{asset('web_site/images/services/threading-1.webp')}}" loading="lazy">
             </div>
             <div class="col-md-7">
                   <h3>EYEBROW TINTING AND MICROBLADING <br>SERVICES AT BOMBAY SALON & SPA</h3>
@@ -157,7 +157,7 @@
                   <p class="text-justify services">Microblading is a semi-permanent cosmetic procedure that fills in thin brow areas with pigments to make them appear fuller. Microblading can last anywhere between a year to three years. Using handheld microblade tools with needles, our experts will make hair-like strokes with a medical-grade pigment on the outer layer of your skin. We also recommend trying eyelash tinting(interlink) along with eyebrow tinting a paring that looks absolutely gorgeous!</p>
             </div>
             <div class="col-md-5">
-               <img src="{{asset('web_site/images/services/threading-2.jpg')}}">
+               <img src="{{asset('web_site/images/services/threading-2.webp')}}" loading="lazy">
             </div>
          </div>
          

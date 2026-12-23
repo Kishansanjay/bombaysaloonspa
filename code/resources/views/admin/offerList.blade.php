@@ -41,7 +41,7 @@
                                             <tr>
                                                 <td class="text-center" width="2%">{{ $i }}</td>
                                                 <td class="text-center" width="10%">
-                                                    <img src="{{ asset('uploads/offer') }}/{{ $dt->image }}" alt="offer-img" height="70" title="{{ $dt->offer_name }}" class="rounded" />
+                                                    <img src="{{ asset('uploads/offer') }}/{{ $dt->image }}" alt="offer-img" height="70" title="{{ $dt->offer_name }}" class="rounded" loading="lazy" />
                                                 </td>
                                                 <td class="text-center" width="15%">{{ $dt->offer_name }}</td>
                                                 <td class="text-center" width="10%">{{ $dt->sdate }}</td>

@@ -78,7 +78,7 @@
                                                         <div id="ProductDiv{{ $fkey }}">
                                                             <img class="product-images"
                                                                 src="{{ asset('uploads/gallery') }}/{{ $fvalue }}"
-                                                                alt="Gallery image">
+                                                                alt="Gallery image" loading="lazy">
                                                             <span class="previmg">
                                                                 <i class="fa fa-times productIcon"
                                                                     position="{{ $fkey }}"
@@ -249,7 +249,7 @@
                     picReader.addEventListener("load", function(e) {
                         var picFile = e.target;
                         var div = document.createElement("div");
-                        div.innerHTML = "<img class='product-images' height='75' src='" + picFile.result + "' title='" + picFile.name + "'/>";
+                        div.innerHTML = "<img class='product-images' height='75' src='" + picFile.result + "' title='" + picFile.name + "' loading="lazy" />";
                         output.insertBefore(div, null);
                     });
                     picReader.readAsDataURL(file);

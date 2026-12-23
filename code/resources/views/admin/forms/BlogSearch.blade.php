@@ -18,7 +18,7 @@
                     <td width="5%" class="text-center">{{ $i }}</td>
                     <td width="10%" class="text-center">
                         <img src="{{ asset('uploads/blog') }}/{{ $dt->blog_photo }}" alt="{{ $dt->blog_title }}"
-                            height="70" title="{{ $dt->blog_title }}" class="rounded" />
+                            height="70" title="{{ $dt->blog_title }}" class="rounded" loading="lazy" />
                     </td>
                     <td width="15%" class="text-center">
                         {{ optional(\App\Helper\Helper::getMainCategoryName($dt->blog_cat))->title }}

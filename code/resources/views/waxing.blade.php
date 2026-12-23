@@ -14,8 +14,8 @@
 <meta name="description" content="Visit our waxing salon located in Memphis, Southaven, and Cordova. We offer brazilian waxing, bikini waxing, full body waxing and more.">
 <meta property="og:description" content="Visit our waxing salon located in Memphis, Southaven, and Cordova. We offer brazilian waxing, bikini waxing, full body waxing and more." />
 <meta name="keywords" content="waxing in memphis, waxing in southaven, waxing in cordova, brazilian waxing, bikini waxing, eyebrow waxing, men brow waxing, chest waxing ">
-<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/wax_thumb.jpg" />
-<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/wax_thumb.jpg" />
+<meta property="og:image" content="http://bombaysalonspa.test/web_site/images/home/wax_thumb.webp" />
+<meta property="og:image:secure_url" content="http://bombaysalonspa.test/web_site/images/home/wax_thumb.webp" />
 <meta property="og:image:width" content="600">
 <meta property="og:image:height" content="400">
 
@@ -28,7 +28,7 @@
   "@context": "http://schema.org",
   "@type": "BeautySalon",
   "name": "Bombay Salon & Spa",
-  "image": "http://bombaysalonspa.test/web_site/images/home/wax_thumb.jpg",
+  "image": "http://bombaysalonspa.test/web_site/images/home/wax_thumb.webp",
   "address": [
     {
       "@type": "PostalAddress",
@@ -116,7 +116,7 @@
          <div class="vertical-item">
             <div class="item-media">
                <div class="media-image">
-                  <img src="{{asset('web_site/images/home/wax_thumb.jpg')}}" width="500" height="600" alt="waxing">
+                  <img src="{{asset('web_site/images/home/wax_thumb.webp')}}" width="500" height="600" alt="waxing" loading="lazy">
                </div>
             </div>
             <div class="item-content mt-15">
@@ -143,13 +143,13 @@
                </p>
             </div>
             <div class="col-md-5 mt-3">
-               <img src="{{asset('web_site/images/services/waxing-1.jpg')}}">
+               <img src="{{asset('web_site/images/services/waxing-1.webp')}}" loading="lazy">
             </div>
          </div>
 
          <div class="row mt-60">
             <div class="col-md-4">
-               <img src="{{asset('web_site/images/services/waxing-2.jpg')}}">
+               <img src="{{asset('web_site/images/services/waxing-2.webp')}}" loading="lazy">
             </div>
             <div class="col-md-8 mt-5">
                <h3>BEST WAXING SALON NEAR ME</h3>

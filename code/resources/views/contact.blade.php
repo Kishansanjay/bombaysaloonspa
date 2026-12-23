@@ -60,7 +60,7 @@
                             'phone' => '(901) 737-2123',
                             'tel' => '+19017372123',
                             'url' => route('location.memphis.one'),
-                            'image' => asset('web_site/images/locations/hackcross.jpg'),
+                            'image' => asset('web_site/images/locations/hackcross.webp'),
                             'hours' => [['Mon – Sat', '10:00 AM – 7:00 PM'], ['Sun', '12:00 PM – 6:00 PM']],
                         ],
                         [
@@ -69,7 +69,7 @@
                             'phone' => '(901) 756-7078',
                             'tel' => '+19017567078',
                             'url' => route('location.cordova'),
-                            'image' => asset('web_site/images/locations/cordova.jpg'),
+                            'image' => asset('web_site/images/locations/cordova.webp'),
                             'hours' => [['Mon – Sat', '10:00 AM – 7:00 PM'], ['Sun', 'Closed']],
                         ],
                         [
@@ -78,7 +78,7 @@
                             'phone' => '(901) 363-5577',
                             'tel' => '+19013635577',
                             'url' => route('location.memphis.two'),
-                            'image' => asset('web_site/images/locations/perkins.jpg'),
+                            'image' => asset('web_site/images/locations/perkins.webp'),
                             'hours' => [['Mon – Sat', '10:00 AM – 7:00 PM'], ['Sun', 'Closed']],
                         ],
                         [
@@ -87,7 +87,7 @@
                             'phone' => '(662) 510-5360',
                             'tel' => '+16625105360',
                             'url' => route('location.southaven'),
-                            'image' => asset('web_site/images/locations/southaven.jpg'),
+                            'image' => asset('web_site/images/locations/southaven.webp'),
                             'hours' => [
                                 ['Mon', '10:00 AM – 6:00 PM'],
                                 ['Tue – Sat', '10:00 AM – 7:00 PM'],
@@ -100,7 +100,7 @@
                             'phone' => '(901) 207-3620',
                             'tel' => '+19012073620',
                             'url' => route('location.memphis.three'),
-                            'image' => asset('web_site/images/locations/spottswood.jpg'),
+                            'image' => asset('web_site/images/locations/spottswood.webp'),
                             'hours' => [
                                 ['Mon', '10:00 AM – 6:00 PM'],
                                 ['Tue – Sat', '10:00 AM – 7:00 PM'],
@@ -113,7 +113,7 @@
                             'phone' => '(901) 457-7300',
                             'tel' => '+19014577300',
                             'url' => route('location.collierville'),
-                            'image' => asset('web_site/images/locations/collierville.jpg'),
+                            'image' => asset('web_site/images/locations/collierville.webp'),
                             'hours' => [['Mon – Sat', '10:00 AM – 7:00 PM'], ['Sun', '12:00 PM – 6:00 PM']],
                         ],
                     ];

@@ -164,7 +164,7 @@
                                     <td>
                                         @if ($data->signature != '')
                                             <img src="{{ asset('uploads/career') }}/{{ $data->signature }}"
-                                                alt="Signature" width="90" height="60" class="img-thumbnail" />
+                                                alt="Signature" width="90" height="60" class="img-thumbnail" loading="lazy" />
                                         @endif
                                     </td>
                                 </tr>
